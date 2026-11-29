@@ -73,7 +73,7 @@ def chart_growth():
         while j + 1 < n and rows[j + 1][2] == rows[i][2]: j += 1
         pts = [(px(k), py(stay[k])) for k in range(i, j + 2)]
         poly = ' '.join(f'{a:.1f},{b:.1f}' for a, b in pts)
-        s.raw(f'<polygon points="{px(i):.1f},{bottom} {poly} {px(j+1):.1f},{bottom}" fill="{PC[rows[i][2]]}" fill-opacity="0.2"/>')
+        s.raw(f'<polygon points="{px(i):.1f},{bottom} {poly} {px(j+1):.1f},{bottom}" fill="{PC[rows[i][2]]}" fill-opacity="0.36"/>')
         s.raw(f'<path d="M' + 'L'.join(f'{a:.1f},{b:.1f}' for a, b in pts) + f'" stroke="{PC[rows[i][2]]}" stroke-width="2.5" fill="none" stroke-linejoin="round"/>')
         i = j + 1
     ex, ey = px(n), py(stay[-1])
@@ -133,22 +133,26 @@ def chart_congress():
     s.l(bx, 4, bx, y - 6, CHAR, 1.2)
     return s.out()
 
-# ---------- Chart 4: cost of sitting out ----------
+# ---------- Chart 4: cost of sitting out (ordinary dollar scale so the gap shows at full size) ----------
 def chart_cost():
     s = S(720, 330, 'Growth of $100 from 1928 through 2025: staying invested versus holding stocks only under one party')
-    x0, x1, top, bottom = 62, 500, 12, 292
-    px, py = log_frame(s, x0, x1, top, bottom)
-    series = [('Stayed invested', stay, GREEN, 3.4), ('Stocks only under Democrats', donly, BLUE, 2.4), ('Stocks only under Republicans', ronly, RED, 2.4)]
-    last = -1e9
+    x0, x1, top, bottom = 70, 500, 12, 292
+    ymax = 1.25e6
+    px = lambda i: x0 + (x1 - x0) * i / n
+    py = lambda v: bottom - (bottom - top) * v / ymax
+    for v, lab in [(0, '$0'), (250e3, '$250,000'), (500e3, '$500,000'), (750e3, '$750,000'), (1e6, '$1,000,000'), (1.25e6, '$1,250,000')]:
+        yy = py(v); s.l(x0, yy, x1, yy, CHAR if v == 0 else GRID, 1.2 if v == 0 else 1); s.t(x0 - 8, yy + 4, lab, 12, SLATE, 'end')
+    for yr in (1928, 1950, 1975, 2000, 2025):
+        i = yr - 1928 + (1 if yr == 2025 else 0)
+        s.t(px(i), bottom + 20, str(yr), 12, SLATE, 'middle')
+    series = [('Stayed invested', stay, GREEN, 3.4), ('Stocks only under Democrats', donly, BLUE, 2.6), ('Stocks only under Republicans', ronly, RED, 2.6)]
     for name, arr, c, w in series:
         s.raw(f'<path d="M' + 'L'.join(f'{px(k):.1f},{py(v):.1f}' for k, v in enumerate(arr)) + f'" stroke="{c}" stroke-width="{w}" fill="none" stroke-linejoin="round"/>')
         ex, ey = px(n), py(arr[-1])
-        s.raw(f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="4" fill="{c}" stroke="{PAPER}" stroke-width="2"/>')
-        ly = max(ey - 8, last + 40)
-        if ly - ey > 12: s.l(ex + 5, ey, ex + 10, ly - 6, c, 1.1)
-        s.t(ex + 12, ly - 3, name, 13.5, CHAR, weight=600)
+        s.raw(f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="4.5" fill="{c}" stroke="{PAPER}" stroke-width="2"/>')
+        ly = min(ey + 5, bottom - 14)
+        s.t(ex + 12, ly - 3, name, 13.5, c, weight=600)
         s.t(ex + 12, ly + 13, f'{money(arr[-1])}, {cagr(arr)*100:.1f}% a year', 12.5, SLATE)
-        last = ly
     hover_years(s, px, top, bottom, lambda i, r: f'{r[0]}: {r[1]} ({r[2]}). Stayed invested {money(stay[i+1])}; Democrats only {money(donly[i+1])}; Republicans only {money(ronly[i+1])}.')
     return s.out()
 
@@ -167,6 +171,6 @@ FIGS = {
         'Lighter bars rest on fewer than 10 years of data. Split Congress means the House and Senate were controlled by different parties. 2001-02 is omitted because Senate control changed mid-Congress.'),
     4: ('Sitting out cost money under either rule', 'Growth of $100, 1928 through 2025. Switching portfolios hold Treasury bills while the other party holds the White House.',
         '', chart_cost(),
-        'Switching portfolios earn Treasury bill interest while out of stocks. In 65 of the 69 thirty-year stretches in this period, staying invested beat even the better switching rule. It beat the other rule in all 69.'),
+        'Unlike chart 1, this chart uses an ordinary dollar scale, so the gap shows at full size. In 65 of the 69 thirty-year stretches in this period, staying invested beat even the better switching rule. It beat the other rule in all 69.'),
 }
 

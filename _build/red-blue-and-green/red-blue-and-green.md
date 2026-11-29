@@ -1,10 +1,8 @@
 # Red, Blue, and Green: The Conversation I Have Every Election Year
 
-Every two years, once the votes are counted, some version of the same conversation finds its way into my office. The other party won. They're going to wreck the economy and take the stock market down with it. Shouldn't we move to cash?
+On election night in 2016, as the returns turned toward Donald Trump, stock futures fell so fast that trading hit its overnight limit. Plenty of investors went to bed expecting a crash. By the close the next afternoon, the Dow was up more than 250 points. Four years later the other party won and the S&P 500 had its best election week since 1932.
 
-{{placeholder: One real, anonymized client moment goes here. Jordan to supply.}}
-
-The question comes from Republicans and Democrats alike and I understand why they ask. If you're a year from retirement, a bad stretch in the market could reopen decisions you thought were settled: working longer, spending less, or drawing income from a smaller portfolio.
+Every two years I hear some version of the same question from clients: the other party won, so shouldn't we get out of stocks until things settle down? It comes from Republicans and Democrats alike and I understand why they ask. If you're a year from retirement, a bad stretch in the market could reopen decisions you thought were settled: working longer, spending less, or drawing income from a smaller portfolio.
 
 So I start with the money. When do you expect to retire? How much will you need from the portfolio in the first year? Are you still planning to help your daughter buy a house? A dollar you'll need next spring has a different job from one set aside for a cause twenty years from now. The first has to be there on time, while the second may need decades of growth just to keep its purchasing power. Both can belong in the same portfolio.
 
@@ -18,7 +16,7 @@ Some investors did act on those expectations. A study of actual investment accou
 
 {{chart:1}}
 
-A hypothetical $100 invested in U.S. stocks at the start of 1928, with dividends reinvested, grew to about $1.16 million by the end of 2025 before taxes and inflation. The White House changed hands a dozen times along the way and the long stretches of growth came under both colors.
+Over those 98 years, $100 in U.S. stocks grew to about $1.16 million before taxes and inflation. The White House changed hands a dozen times along the way and the long stretches of growth came under both colors.
 
 {{chart:2}}
 
@@ -26,7 +24,7 @@ Losses came under both parties too and year-end figures understate the worst of 
 
 {{chart:3}}
 
-Bringing Congress into the picture produces some striking averages, but the highest of them rests on just six calendar years. A bar chart can tell us what happened during those years. It takes more evidence to say why.
+Bringing Congress into the picture produces some striking averages, but the highest of them rests on just six calendar years. That is too few years to say whether Congress had anything to do with it.
 
 ## What it costs to sit out
 
@@ -36,7 +34,7 @@ To put a price on the decision, I compared three hypothetical portfolios over th
 
 Holding stocks only under Democratic presidents finished far ahead, but I don't think the gap says much about either party. The Republicans-only investor sat in bills through the recoveries that followed the crashes of 1929 and 2008, both of which began under Republican presidents. Economists who have studied the pattern point largely to timing: frightened voters tend to change parties after a crash and frightened markets tend to be priced for better returns ahead. Nobody casting a ballot in 1928 could have known which rule would look smarter a century later. Neither one beat staying put.
 
-Bills did have their years. In 2022, a fresh $100,000 would have ended the year at about $102,000 in bills and $82,000 in stocks. If you needed that money in December, the difference mattered. Over decades of spending, repeatedly stepping out of stocks carried a cost of its own.
+Bills did have their years. In 2022 they earned about 2% while stocks lost about 18%, which mattered a great deal to anyone who needed the money that December. Over decades of spending, repeatedly stepping out of stocks carried a cost of its own.
 
 A move to cash also leaves you with a second decision. If stocks rise after you sell, what would persuade you to buy them back at a higher price? If they fall, would you buy while the headlines are getting worse? Those questions are worth answering while you still own the stocks.
 
