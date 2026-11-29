@@ -6,9 +6,7 @@ By the close the next afternoon, the S&P 500 was up 1.1%. The election had remov
 
 I've fielded some version of the same call every election since: the other party won, so shouldn't we get out of stocks until things settle down? It comes from Republicans and Democrats alike and I understand why they ask. If you're a year from retirement, a bad stretch in the market could reopen decisions you thought were settled: working longer, spending less, or drawing income from a smaller portfolio.
 
-So I start with the money. When do you expect to retire? How much will you need from the portfolio in the first year? Are you still planning to help your daughter buy a house? A dollar you'll need next spring has a different job from one set aside for a cause twenty years from now. The first has to be there on time, while the second may need decades of growth just to keep its purchasing power. Both can belong in the same portfolio.
-
-The time between hearing a result and placing a trade is the one part of an election you fully control. It is worth spending on those questions instead of the headlines.
+So I start with your cash flow: what your portfolio needs to produce, and when. When do you expect to retire? How much will you need from the portfolio in the first year? Are you still planning to help your daughter buy a house? A dollar you'll need next spring has a different job from one set aside for a cause twenty years from now. The first has to be there on time, while the second may need decades of growth just to keep its purchasing power. Both can belong in the same portfolio.
 
 ## What the market has done under both parties
 
