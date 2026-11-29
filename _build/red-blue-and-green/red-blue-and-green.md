@@ -22,11 +22,11 @@ Every president since Hoover has watched the market fall at least 17% on his wat
 
 ## What it costs to sit out
 
-I compared three hypothetical portfolios from 1953 through 2025. One stayed in stocks the whole time. The other two moved to Treasury bills, or T-bills, whenever the party they distrusted held the White House and earned interest while they waited.
+Picture three investors who each start with $100 in 1953. The first stays invested no matter who wins. The second owns stocks only while a Democrat is president and holds Treasury bills, or T-bills, the rest of the time. The third does the opposite, owning stocks only while a Republican is president.
 
 {{chart:4}}
 
-The green bar belongs to the investor who never let the color of the White House decide anything. It finished well ahead of both switching portfolios. Holding stocks only under Democratic presidents beat holding them only under Republicans, but I don't think the gap says much about either party. The Republicans-only investor sat in T-bills through the long bull markets of the 1960s and 1990s and through the recovery that followed the 2008 crash, which began under a Republican president. Economists who have studied the pattern point largely to timing. Frightened voters tend to change parties after a crash, which is also when stocks are cheapest and future returns tend to be best.
+The investor who ignored the election results finished with more than five times what either of the others did. The Democrats-only investor did better than the Republicans-only investor, but I don't think the gap says much about either party. The Republicans-only investor sat in T-bills through the long bull markets of the 1960s and 1990s and through the recovery that followed the 2008 crash, which began under a Republican president. Economists who have studied the pattern point largely to timing. Frightened voters tend to change parties after a crash, which is also when stocks are cheapest and future returns tend to be best.
 
 A move to cash also leaves you with a second decision. If stocks rise after you sell, what would persuade you to buy them back at a higher price? If they fall, would you buy while the headlines are getting worse? Those questions are worth answering while you still own the stocks.
 
