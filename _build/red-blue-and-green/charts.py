@@ -15,7 +15,7 @@ groups = meta['congress_year_groups']
 # site tokens (from jordanwhitledge.com :root)
 PAPER, CHAR, SLATE, NAVY, GOLD = '#F8F3EA', '#46403A', '#6F675C', '#1B2A4A', '#B5823F'
 GRID, GRID2 = '#E4DBCB', '#ECE2CE'
-BLUE, RED, GREEN = '#2C5A8F', '#B04A3A', '#4E9A62'   # validated against #F8F3EA
+BLUE, RED, GREEN = '#1A5FC4', '#D23B2A', '#1E9E4F'   # brighter set; >=3:1 on #FBF8F2, separation checked for deut/prot/trit
 PC = {'D': BLUE, 'R': RED}
 PNAME = {'D': 'Democratic', 'R': 'Republican'}
 SANS = "'Source Sans 3', -apple-system, sans-serif"
@@ -73,8 +73,8 @@ def chart_growth():
         while j + 1 < n and rows[j + 1][2] == rows[i][2]: j += 1
         pts = [(px(k), py(stay[k])) for k in range(i, j + 2)]
         poly = ' '.join(f'{a:.1f},{b:.1f}' for a, b in pts)
-        s.raw(f'<polygon points="{px(i):.1f},{bottom} {poly} {px(j+1):.1f},{bottom}" fill="{PC[rows[i][2]]}" fill-opacity="0.13"/>')
-        s.raw(f'<path d="M' + 'L'.join(f'{a:.1f},{b:.1f}' for a, b in pts) + f'" stroke="{PC[rows[i][2]]}" stroke-width="2" fill="none" stroke-linejoin="round"/>')
+        s.raw(f'<polygon points="{px(i):.1f},{bottom} {poly} {px(j+1):.1f},{bottom}" fill="{PC[rows[i][2]]}" fill-opacity="0.2"/>')
+        s.raw(f'<path d="M' + 'L'.join(f'{a:.1f},{b:.1f}' for a, b in pts) + f'" stroke="{PC[rows[i][2]]}" stroke-width="2.5" fill="none" stroke-linejoin="round"/>')
         i = j + 1
     ex, ey = px(n), py(stay[-1])
     s.raw(f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="4" fill="{NAVY}" stroke="{PAPER}" stroke-width="2"/>')
@@ -122,7 +122,7 @@ def chart_congress():
     for pres, cong in order:
         rs = gmap[(pres, cong)]; vals = [r for _, r in rs]
         avg = sum(vals) / len(vals) * 100; w = avg * ppx
-        op = '1' if len(vals) >= 10 else '0.42'
+        op = '1' if len(vals) >= 10 else '0.55'
         s.t(0, y + 16, f'{PNAME[pres]} president, {cn[cong]}', 13.5, CHAR)
         tip = f'{PNAME[pres]} president, {cn[cong]}: {avg:.1f}% average over {len(vals)} years (' + ', '.join(str(a) for a, _ in rs) + ')'
         s.raw(f'<path d="M{bx},{y+3}L{bx+w-3:.1f},{y+3}Q{bx+w:.1f},{y+3} {bx+w:.1f},{y+6}L{bx+w:.1f},{y+19}Q{bx+w:.1f},{y+22} {bx+w-3:.1f},{y+22}L{bx},{y+22}Z" '
@@ -138,7 +138,7 @@ def chart_cost():
     s = S(720, 330, 'Growth of $100 from 1928 through 2025: staying invested versus holding stocks only under one party')
     x0, x1, top, bottom = 62, 500, 12, 292
     px, py = log_frame(s, x0, x1, top, bottom)
-    series = [('Stayed invested', stay, GREEN, 2.8), ('Stocks only under Democrats', donly, BLUE, 2), ('Stocks only under Republicans', ronly, RED, 2)]
+    series = [('Stayed invested', stay, GREEN, 3.4), ('Stocks only under Democrats', donly, BLUE, 2.4), ('Stocks only under Republicans', ronly, RED, 2.4)]
     last = -1e9
     for name, arr, c, w in series:
         s.raw(f'<path d="M' + 'L'.join(f'{px(k):.1f},{py(v):.1f}' for k, v in enumerate(arr)) + f'" stroke="{c}" stroke-width="{w}" fill="none" stroke-linejoin="round"/>')

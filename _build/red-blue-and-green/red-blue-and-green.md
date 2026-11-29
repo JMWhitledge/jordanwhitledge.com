@@ -1,10 +1,10 @@
 # Red, Blue, and Green: The Conversation I Have Every Election Year
 
-Every two years, around election time, I have some version of the same conversation with a client. The other party won. They're going to tank the economy and the stock market. Should we move to cash?
+Every two years, once the votes are counted, some version of the same conversation finds its way into my office. The other party won. They're going to wreck the economy and take the stock market down with it. Shouldn't we move to cash?
 
 {{placeholder: One real, anonymized client moment goes here. Jordan to supply.}}
 
-I've heard it from people on both sides and I understand why they ask. If you're a year from retirement, a bad stretch in the market could reopen decisions you thought were settled: working longer, spending less, or drawing income from a smaller portfolio.
+The question comes from Republicans and Democrats alike and I understand why they ask. If you're a year from retirement, a bad stretch in the market could reopen decisions you thought were settled: working longer, spending less, or drawing income from a smaller portfolio.
 
 So I start with the money. When do you expect to retire? How much will you need from the portfolio in the first year? Are you still planning to help your daughter buy a house? A dollar you'll need next spring has a different job from one set aside for a cause twenty years from now. The first has to be there on time, while the second may need decades of growth just to keep its purchasing power. Both can belong in the same portfolio.
 
