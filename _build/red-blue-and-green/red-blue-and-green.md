@@ -26,7 +26,7 @@ I compared three hypothetical portfolios over the same period. One stayed in sto
 
 {{chart:4}}
 
-The green line belongs to the investor who never let the color of the White House decide anything. Holding stocks only under Democratic presidents finished far ahead, but I don't think the gap says much about either party. The Republicans-only investor sat in T-bills through the recoveries that followed the crashes of 1929 and 2008, both of which began under Republican presidents. Economists who have studied the pattern point largely to timing. Frightened voters tend to change parties after a crash, which is also when stocks are cheapest and future returns tend to be best. Neither switching rule beat staying put.
+The green line belongs to the investor who never let the color of the White House decide anything. It finished well ahead of both switching portfolios. Holding stocks only under Democratic presidents beat holding them only under Republicans, but I don't think the gap says much about either party. The Republicans-only investor sat in T-bills through the recoveries that followed the crashes of 1929 and 2008, both of which began under Republican presidents. Economists who have studied the pattern point largely to timing. Frightened voters tend to change parties after a crash, which is also when stocks are cheapest and future returns tend to be best.
 
 A move to cash also leaves you with a second decision. If stocks rise after you sell, what would persuade you to buy them back at a higher price? If they fall, would you buy while the headlines are getting worse? Those questions are worth answering while you still own the stocks.
 
