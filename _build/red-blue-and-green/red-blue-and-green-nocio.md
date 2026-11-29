@@ -1,6 +1,6 @@
 # Red, Blue, and Green: The Conversation I Have Every Election Year
 
-In 2016 I was a freshly minted MBA cutting my teeth as a portfolio manager and analyst at a wealth management firm, helping decide what our clients owned and when to buy or sell it. On election night, as the returns turned toward Donald Trump, S&P 500 futures fell 5%, the most the exchange allows overnight, which halted further selling until morning. Plenty of investors went to bed expecting a crash.
+In 2016 I was a freshly minted MBA cutting my teeth as a portfolio manager and analyst at a wealth management firm, helping decide what our clients owned and when to buy or sell it. On election night, as the returns turned toward Donald Trump, S&P 500 futures fell 5%, the most the exchange allowed overnight, which halted further selling until morning. Plenty of investors went to bed expecting a crash.
 
 By the close the next afternoon, the S&P 500 was up 1.1%. The day taught me something I've leaned on in every election since: markets dislike not knowing far more than they dislike any particular answer. Overnight the biggest unknown of the year had been settled. Investors would argue for years about what it meant, but they could at least start pricing it. Warren Buffett described the other side of that coin in 1979: "Uncertainty actually is the friend of the buyer of long-term values." Four years later the other party won and the S&P 500 had its best election week since 1932.
 
