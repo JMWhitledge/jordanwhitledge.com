@@ -38,7 +38,7 @@ The green line belongs to the investor who never let the color of the White Hous
 
 T-bills did have their years. In 2022 they earned about 2% while stocks lost about 18%, which mattered a great deal to anyone who needed the money that December. Over decades of spending, repeatedly stepping out of stocks carried a cost of its own.
 
-A move to cash also leaves you with a second decision. If stocks rise after you sell, what would persuade you to buy them back at a higher price? If they fall, would you buy while the headlines are getting worse? Those questions are worth answering while you still own the stocks.
+A move to cash also leaves you with a second decision. Selling on an election means betting you know what will happen and how markets will react to it. Howard Marks, the veteran investor and co-founder of Oaktree Capital, pointed to 2016 as proof that neither is knowable: "we don't know what's going to happen and . . . we don't know how the markets will react to what actually does happen." If stocks rise after you sell, what would persuade you to buy them back at a higher price? If they fall, would you buy while the headlines are getting worse? Those questions are worth answering while you still own the stocks.
 
 ## What would make me change the portfolio?
 
