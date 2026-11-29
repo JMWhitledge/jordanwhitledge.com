@@ -10,7 +10,7 @@ So I start with your cash flow: what your portfolio needs to produce, and when. 
 
 ## What the market has done under both parties
 
-History has rewarded patience after elections. Since 1928, the S&P 500 has been higher a year after Election Day in 36 of 49 elections, with a typical gain of about 12%, not counting dividends. Since 1980 it has been higher after 21 of 23. The two exceptions, 1980 and 2000, line up with record interest rates and the end of the dot-com bubble. Part of the reason is the one I learned in 2016: once the result is known, prices can start adjusting to it. The rest is that earnings and economic growth answer to far more than one person in the White House, while policy moves slowly through Congress and the courts.
+History has rewarded patience after elections. Since 1928, the S&P 500 has been higher a year after Election Day in 36 of 49 elections, with a typical gain of about 12%, not counting dividends. Since 1980 it has been higher after 21 of 23. The two exceptions, 1980 and 2000, line up with record interest rates and the end of the dot-com bubble. Earnings and economic growth answer to far more than one person in the White House, while policy moves slowly through Congress and the courts.
 
 {{chart:1}}
 
@@ -22,13 +22,11 @@ Every president since Hoover has watched the market fall at least 17% on his wat
 
 ## What it costs to sit out
 
-To put a price on the decision, I compared three hypothetical portfolios over the same period. One stayed in stocks the whole time. The other two moved to Treasury bills, or T-bills, whenever the party they distrusted held the White House and earned interest while they waited.
+I compared three hypothetical portfolios over the same period. One stayed in stocks the whole time. The other two moved to Treasury bills, or T-bills, whenever the party they distrusted held the White House and earned interest while they waited.
 
 {{chart:4}}
 
-The green line belongs to the investor who never let the color of the White House decide anything. Holding stocks only under Democratic presidents finished far ahead, but I don't think the gap says much about either party. The Republicans-only investor sat in T-bills through the recoveries that followed the crashes of 1929 and 2008, both of which began under Republican presidents. Economists who have studied the pattern point largely to timing. Frightened voters tend to change parties after a crash, which is also when stocks are cheapest and future returns tend to be best. Nobody casting a ballot in 1928 could have known which rule would look smarter a century later. Neither one beat staying put.
-
-T-bills did have their years. In 2022 they earned about 2% while stocks lost about 18%, which mattered a great deal to anyone who needed the money that December. Over decades of spending, repeatedly stepping out of stocks carried a cost of its own.
+The green line belongs to the investor who never let the color of the White House decide anything. Holding stocks only under Democratic presidents finished far ahead, but I don't think the gap says much about either party. The Republicans-only investor sat in T-bills through the recoveries that followed the crashes of 1929 and 2008, both of which began under Republican presidents. Economists who have studied the pattern point largely to timing. Frightened voters tend to change parties after a crash, which is also when stocks are cheapest and future returns tend to be best. Neither one beat staying put.
 
 A move to cash also leaves you with a second decision. If stocks rise after you sell, what would persuade you to buy them back at a higher price? If they fall, would you buy while the headlines are getting worse? Those questions are worth answering while you still own the stocks.
 
