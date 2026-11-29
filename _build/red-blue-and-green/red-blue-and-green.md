@@ -8,13 +8,7 @@ I've fielded some version of the same call every election since: the other party
 
 So I start with the money. When do you expect to retire? How much will you need from the portfolio in the first year? Are you still planning to help your daughter buy a house? A dollar you'll need next spring has a different job from one set aside for a cause twenty years from now. The first has to be there on time, while the second may need decades of growth just to keep its purchasing power. Both can belong in the same portfolio.
 
-## What changes after an election
-
-What changes first is how we feel. After the 2008 and 2016 elections, economists found that people's outlook for the economy swung sharply depending on whether their party had won, while their actual spending barely moved.
-
-Portfolios moved a little more. A study of millions of investment accounts after the 2016 election found that investors in the most Republican areas raised their stock holdings by about three-quarters of a percentage point more than investors in the most Democratic areas over the next year. Most people changed nothing. Most of the gap came from a small group making big moves: investors who checked their accounts often and managed their own money.
-
-That is where the pause matters. The time between hearing a result and placing a trade is the one part of an election you fully control. It is worth spending on the questions above instead of the headlines.
+The time between hearing a result and placing a trade is the one part of an election you fully control. It is worth spending on those questions instead of the headlines.
 
 ## What the market has done under both parties
 
