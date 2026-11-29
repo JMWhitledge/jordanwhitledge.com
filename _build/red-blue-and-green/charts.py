@@ -132,13 +132,28 @@ def chart_congress():
     return s.out()
 
 # ---------- Chart 4: what $100 became under each approach (horizontal bars, dollar scale) ----------
+COST_START = 1953   # post-war start: leaves the Depression and World War II out of the party comparison
+
+
+def switching_paths(start):
+    st_, dn, rp = [100.0], [100.0], [100.0]
+    for y, pres, party, r, v in rows:
+        if y < start: continue
+        st_.append(st_[-1] * (1 + r))
+        dn.append(dn[-1] * (1 + (r if party == 'D' else tb[y])))
+        rp.append(rp[-1] * (1 + (r if party == 'R' else tb[y])))
+    return st_, dn, rp
+
+
 def chart_cost():
-    s = S(480, 236, 'What $100 invested in 1928 grew to by 2025: staying invested versus holding stocks only under one party')
-    rows_ = [('Stayed invested', 'the whole time', stay, GREEN),
-             ('Stocks only under', 'Democratic presidents', donly, BLUE),
-             ('Stocks only under', 'Republican presidents', ronly, RED)]
+    s = S(480, 236, f'What $100 invested in {COST_START} grew to by 2025: staying invested versus holding stocks only under one party')
+    stay_, donly_, ronly_ = switching_paths(COST_START)
+    cagr = lambda a: (a[-1] / a[0]) ** (1 / (len(a) - 1)) - 1
+    rows_ = [('Stayed invested', 'the whole time', stay_, GREEN),
+             ('Stocks only under', 'Democratic presidents', donly_, BLUE),
+             ('Stocks only under', 'Republican presidents', ronly_, RED)]
     bx, bw_max, top, gap, bh = 150, 200, 12, 74, 38
-    vmax = stay[-1]
+    vmax = stay_[-1]
     for i, (l1, l2, arr, c) in enumerate(rows_):
         y = top + i * gap
         v = arr[-1]; w = max(4, bw_max * v / vmax)
@@ -164,8 +179,8 @@ FIGS = {
     3: ('Congress muddies the comparison', 'Average calendar-year stock total return by White House and congressional control, 1933 through 2025',
         '', chart_congress(),
         'Lighter bars rest on fewer than 10 years of data. Split Congress means the House and Senate were controlled by different parties. 2001-02 is omitted because Senate control changed mid-Congress.'),
-    4: ('Sitting out cost money under either rule', 'What $100 invested at the start of 1928 grew to by the end of 2025. Switching portfolios hold Treasury bills while the other party holds the White House.',
+    4: ('Sitting out cost money under either rule', 'What $100 invested at the start of 1953 grew to by the end of 2025. Switching portfolios hold Treasury bills while the other party holds the White House.',
         '', chart_cost(),
-        'Before taxes, fees, and inflation. In 65 of the 69 thirty-year stretches in this period, staying invested beat even the better switching rule. It beat the other rule in all 69.'),
+        'Before taxes, fees, and inflation. In 43 of the 44 thirty-year stretches since 1953, staying invested beat even the better switching rule. It beat the other rule in all 44.'),
 }
 
