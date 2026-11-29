@@ -31,10 +31,15 @@ def inline(s):
     return s
 
 
-def figure(k, num):
+EXTRA_NOTE = {3: 'The highest average rests on just six calendar years, too few to say whether Congress had anything to do with it. '}
+
+
+def figure(k, num, extra=False):
     title, sub, leg, svg, cap = FIGS[k]
     leg = leg.replace('class="legend"', 'class="chart-legend"')
-    return (f'    <figure class="article-chart">\n      <div class="chart-num">Chart {num}</div>\n'
+    label = 'For the curious' if extra else f'Chart {num}'
+    if extra: cap = EXTRA_NOTE.get(k, '') + cap
+    return (f'    <figure class="article-chart{" article-chart-extra" if extra else ""}">\n      <div class="chart-num">{label}</div>\n'
             f'      <h3>{esc(title)}</h3>\n      <p class="chart-sub">{esc(sub)}</p>\n'
             f'      {leg}<div class="chart-svg">{svg}</div>\n'
             f'      <figcaption>{esc(cap)}</figcaption>\n    </figure>')
@@ -46,6 +51,8 @@ parts, words, nfig = [], 0, 0
 for b in blocks:
     if m := re.fullmatch(r'\{\{chart:(\d)\}\}', b):
         nfig += 1; parts.append(figure(int(m.group(1)), nfig))
+    elif m := re.fullmatch(r'\{\{extra:(\d)\}\}', b):
+        parts.append('    <hr>\n' + figure(int(m.group(1)), None, extra=True))
     elif m := re.fullmatch(r'\{\{placeholder:\s*(.+?)\}\}', b):
         parts.append(f'    <p class="draft-note">[{esc(m.group(1))}]</p>')
     elif b.startswith('## '):
