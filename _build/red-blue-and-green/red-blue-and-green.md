@@ -20,7 +20,7 @@ Over those 98 years, $100 in U.S. stocks grew to about $1.16 million before taxe
 
 {{chart:2}}
 
-Losses came under both parties too and year-end figures understate the worst of them. In 2020, the S&P 500 fell about 34% from its February high to its March low, then finished the year up about 18% with dividends.
+Every president since Hoover has watched the market fall at least 17% at some point on his watch. Some of the worst drops came fast: in 2020 the S&P 500 fell about 34% from its February high to its March low, then finished the year up about 18% with dividends.
 
 {{chart:3}}
 

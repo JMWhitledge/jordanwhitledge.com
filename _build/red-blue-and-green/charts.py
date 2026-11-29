@@ -83,29 +83,27 @@ def chart_growth():
     hover_years(s, px, top, bottom, lambda i, r: f'{r[0]}: {r[1]} ({r[2]}). Return {r[3]*100:+.1f}%. $100 grew to {money(stay[i+1])}.')
     return s.out()
 
-# ---------- Chart 2: losses by president ----------
+# ---------- Chart 2: worst peak-to-trough decline in each presidency (daily S&P 500 closes) ----------
 def chart_losses():
-    dd = [p for p in meta['presidential_drawdowns'] if p[0] != 'Coolidge']
+    dd = json.load(open('presidential_drawdowns_daily.json'))
     short = {'Franklin Roosevelt': 'F. Roosevelt', 'George H.W. Bush': 'G.H.W. Bush', 'George W. Bush': 'G.W. Bush'}
-    s = S(720, 318, 'Largest year-end decline during each presidency, Hoover through 2025')
-    x0, x1, zero, sc = 48, 712, 14, 3.1
-    for k in (0, -20, -40, -60):
+    s = S(720, 318, 'Largest peak-to-trough decline in the S&P 500 during each presidency, Hoover through 2025')
+    x0, x1, zero, sc = 48, 712, 14, 2.45
+    for k in (0, -20, -40, -60, -80):
         yy = zero - k * sc
         s.l(x0, yy, x1, yy, CHAR if k == 0 else GRID, 1.2 if k == 0 else 1)
         s.t(x0 - 6, yy + 4, f'{k}%', 12, SLATE, 'end')
     slot = (x1 - x0) / len(dd)
-    ly = zero + 70 * sc + 14
-    for i, (nm, party, a, b, val) in enumerate(dd):
+    ly = zero + 90 * sc + 14
+    for i, (nm, party, start, end, val, pk, tr) in enumerate(dd):
         cx = x0 + slot * (i + 0.5); h = -val * 100 * sc; c = PC[party]
-        yrs = f'{a}' if a == b else f'{a}-{str(b)[2:]}'
-        tip = f'{nm} ({party}), {yrs}: largest year-end decline {val*100:.1f}%' if val else f'{nm} ({party}), {yrs}: no year-end decline'
-        if h > 0.5:
-            w2 = 11
-            s.raw(f'<path d="M{cx-w2:.1f},{zero}L{cx+w2:.1f},{zero}L{cx+w2:.1f},{zero+h-3:.1f}Q{cx+w2:.1f},{zero+h:.1f} {cx+w2-3:.1f},{zero+h:.1f}'
-                  f'L{cx-w2+3:.1f},{zero+h:.1f}Q{cx-w2:.1f},{zero+h:.1f} {cx-w2:.1f},{zero+h-3:.1f}Z" fill="{c}"><title>{esc(tip)}</title></path>')
-        else:
-            s.l(cx - 11, zero, cx + 11, zero, c, 3)
-        s.t(cx, zero + h + 15, f'{val*100:.0f}%' if val else 'None', 11.5, CHAR, 'middle')
+        a, b = int(start[:4]), int(end[:4])
+        yrs = f'{a}' if a == b or i == len(dd) - 1 else f'{a}-{str(b)[2:]}'
+        tip = f'{nm} ({party}), {yrs}: {val*100:.1f}% from {pk} to {tr}'
+        w2 = 11
+        s.raw(f'<path d="M{cx-w2:.1f},{zero}L{cx+w2:.1f},{zero}L{cx+w2:.1f},{zero+h-3:.1f}Q{cx+w2:.1f},{zero+h:.1f} {cx+w2-3:.1f},{zero+h:.1f}'
+              f'L{cx-w2+3:.1f},{zero+h:.1f}Q{cx-w2:.1f},{zero+h:.1f} {cx-w2:.1f},{zero+h-3:.1f}Z" fill="{c}"><title>{esc(tip)}</title></path>')
+        s.t(cx, zero + h + 15, f'{val*100:.0f}%', 11.5, CHAR, 'middle')
         s.raw(f'<g transform="translate({cx-4:.1f},{ly:.1f}) rotate(55)"><text font-size="12.5" font-weight="600" fill="{c}">{esc(short.get(nm, nm))}</text>'
               f'<text y="14" font-size="11" fill="{SLATE}">{yrs}</text></g>')
         s.raw(f'<rect x="{cx-slot/2:.1f}" y="0" width="{slot:.1f}" height="{ly-10:.1f}" fill="transparent"><title>{esc(tip)}</title></rect>')
@@ -163,9 +161,9 @@ FIGS = {
     1: ('Stocks compounded under both parties', 'Growth of $100 invested at the start of 1928, dividends reinvested, log scale',
         legend([('Democratic president', BLUE), ('Republican president', RED)]), chart_growth(),
         'Hover over the chart for each year. Before taxes, fees, and inflation. Data: Aswath Damodaran, NYU Stern.'),
-    2: ('Both parties have presided over losses', 'Largest decline from a prior year-end high, measured at year-ends during each presidency',
+    2: ('Both parties have presided over losses', 'Largest peak-to-trough fall in the S&P 500 during each presidency, daily closes',
         legend([('Democratic president', BLUE), ('Republican president', RED)]), chart_losses(),
-        'Year-end data miss deeper drops within a year, such as the 34% fall in early 2020 and most of the 1929 to 1932 decline.'),
+        'Measured from the close before each inauguration through the day before the next, using actual inauguration dates. Price index only, so dividends are excluded. The current term runs through 2025. Data: S&P 500 daily closes via Yahoo Finance.'),
     3: ('Congress muddies the comparison', 'Average calendar-year stock total return by White House and congressional control, 1933 through 2025',
         '', chart_congress(),
         'Lighter bars rest on fewer than 10 years of data. Split Congress means the House and Senate were controlled by different parties. 2001-02 is omitted because Senate control changed mid-Congress.'),
