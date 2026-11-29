@@ -31,6 +31,7 @@ def inline(s):
     return s
 
 
+COMPACT = {4}   # charts drawn narrow enough to fit a phone without sideways scrolling
 EXTRA_NOTE = {3: 'The highest average rests on just six calendar years, too few to say whether Congress had anything to do with it. '}
 
 
@@ -41,7 +42,7 @@ def figure(k, num, extra=False):
     if extra: cap = EXTRA_NOTE.get(k, '') + cap
     return (f'    <figure class="article-chart{" article-chart-extra" if extra else ""}">\n      <div class="chart-num">{label}</div>\n'
             f'      <h3>{esc(title)}</h3>\n      <p class="chart-sub">{esc(sub)}</p>\n'
-            f'      {leg}<div class="chart-svg">{svg}</div>\n'
+            f'      {leg}<div class="chart-svg{" chart-svg-compact" if k in COMPACT else ""}">{svg}</div>\n'
             f'      <figcaption>{esc(cap)}</figcaption>\n    </figure>')
 
 

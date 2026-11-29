@@ -131,27 +131,24 @@ def chart_congress():
     s.l(bx, 4, bx, y - 6, CHAR, 1.2)
     return s.out()
 
-# ---------- Chart 4: cost of sitting out (ordinary dollar scale so the gap shows at full size) ----------
+# ---------- Chart 4: what $100 became under each approach (horizontal bars, dollar scale) ----------
 def chart_cost():
-    s = S(720, 330, 'Growth of $100 from 1928 through 2025: staying invested versus holding stocks only under one party')
-    x0, x1, top, bottom = 70, 500, 12, 292
-    ymax = 1.25e6
-    px = lambda i: x0 + (x1 - x0) * i / n
-    py = lambda v: bottom - (bottom - top) * v / ymax
-    for v, lab in [(0, '$0'), (250e3, '$250,000'), (500e3, '$500,000'), (750e3, '$750,000'), (1e6, '$1,000,000'), (1.25e6, '$1,250,000')]:
-        yy = py(v); s.l(x0, yy, x1, yy, CHAR if v == 0 else GRID, 1.2 if v == 0 else 1); s.t(x0 - 8, yy + 4, lab, 12, SLATE, 'end')
-    for yr in (1928, 1950, 1975, 2000, 2025):
-        i = yr - 1928 + (1 if yr == 2025 else 0)
-        s.t(px(i), bottom + 20, str(yr), 12, SLATE, 'middle')
-    series = [('Stayed invested', stay, GREEN, 3.4), ('Stocks only under Democrats', donly, BLUE, 2.6), ('Stocks only under Republicans', ronly, RED, 2.6)]
-    for name, arr, c, w in series:
-        s.raw(f'<path d="M' + 'L'.join(f'{px(k):.1f},{py(v):.1f}' for k, v in enumerate(arr)) + f'" stroke="{c}" stroke-width="{w}" fill="none" stroke-linejoin="round"/>')
-        ex, ey = px(n), py(arr[-1])
-        s.raw(f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="4.5" fill="{c}" stroke="{PAPER}" stroke-width="2"/>')
-        ly = min(ey + 5, bottom - 14)
-        s.t(ex + 12, ly - 3, name, 13.5, c, weight=600)
-        s.t(ex + 12, ly + 13, f'{money(arr[-1])}, {cagr(arr)*100:.1f}% a year', 12.5, SLATE)
-    hover_years(s, px, top, bottom, lambda i, r: f'{r[0]}: {r[1]} ({r[2]}). Stayed invested {money(stay[i+1])}; Democrats only {money(donly[i+1])}; Republicans only {money(ronly[i+1])}.')
+    s = S(480, 236, 'What $100 invested in 1928 grew to by 2025: staying invested versus holding stocks only under one party')
+    rows_ = [('Stayed invested', 'the whole time', stay, GREEN),
+             ('Stocks only under', 'Democratic presidents', donly, BLUE),
+             ('Stocks only under', 'Republican presidents', ronly, RED)]
+    bx, bw_max, top, gap, bh = 150, 200, 12, 74, 38
+    vmax = stay[-1]
+    for i, (l1, l2, arr, c) in enumerate(rows_):
+        y = top + i * gap
+        v = arr[-1]; w = max(4, bw_max * v / vmax)
+        s.t(bx - 12, y + 16, l1, 13.5, CHAR, 'end', 600)
+        s.t(bx - 12, y + 33, l2, 13.5, CHAR, 'end', 600)
+        s.raw(f'<path d="M{bx},{y}L{bx+w-5:.1f},{y}Q{bx+w:.1f},{y} {bx+w:.1f},{y+5}L{bx+w:.1f},{y+bh-5}Q{bx+w:.1f},{y+bh} {bx+w-5:.1f},{y+bh}L{bx},{y+bh}Z" fill="{c}">'
+              f'<title>{esc(l1 + " " + l2)}: $100 grew to {money(v)}, {cagr(arr)*100:.1f}% a year</title></path>')
+        s.t(bx + w + 10, y + 17, money(v).replace('About ', ''), 16, c, weight=600)
+        s.t(bx + w + 10, y + 34, f'{cagr(arr)*100:.1f}% a year', 13, SLATE)
+    s.l(bx, top - 6, bx, top + 2 * gap + bh + 6, CHAR, 1.2)
     return s.out()
 
 def legend(items):
@@ -167,8 +164,8 @@ FIGS = {
     3: ('Congress muddies the comparison', 'Average calendar-year stock total return by White House and congressional control, 1933 through 2025',
         '', chart_congress(),
         'Lighter bars rest on fewer than 10 years of data. Split Congress means the House and Senate were controlled by different parties. 2001-02 is omitted because Senate control changed mid-Congress.'),
-    4: ('Sitting out cost money under either rule', 'Growth of $100, 1928 through 2025. Switching portfolios hold Treasury bills while the other party holds the White House.',
+    4: ('Sitting out cost money under either rule', 'What $100 invested at the start of 1928 grew to by the end of 2025. Switching portfolios hold Treasury bills while the other party holds the White House.',
         '', chart_cost(),
-        'Unlike chart 1, this chart uses an ordinary dollar scale, so the gap shows at full size. In 65 of the 69 thirty-year stretches in this period, staying invested beat even the better switching rule. It beat the other rule in all 69.'),
+        'Before taxes, fees, and inflation. In 65 of the 69 thirty-year stretches in this period, staying invested beat even the better switching rule. It beat the other rule in all 69.'),
 }
 
