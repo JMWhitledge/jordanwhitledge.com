@@ -19,3 +19,6 @@ tagline-newsletter-mockup.html
 *.bak
 *.tmp
 *~
+
+# Python bytecode
+__pycache__/

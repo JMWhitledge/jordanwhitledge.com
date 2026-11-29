@@ -1,0 +1,172 @@
+"""Chart builder for "Red, Blue, and Green". Imported by build.py.
+Data: annual U.S. large-cap total returns and 3-month T-bill returns, Aswath Damodaran (NYU Stern, histretSP),
+1928-2025. Party coding and drawdowns come from source-chart-data.svg <metadata>; T-bills from calc.json."""
+import json, math, re, html
+meta = json.loads(html.unescape(re.search(r'<metadata>(.*)</metadata>', open('source-chart-data.svg').read()).group(1)))
+# Damodaran's current histretSP.xls (checked 2026-11-29) reports 2025 at 17.72%; the transcribed series had 17.78%.
+for r in meta['annual_stock_data']:
+    if r[0] == 2025: r[3] = 0.1772
+for g in meta['congress_year_groups']:
+    g['returns'] = [[y, 0.1772 if y == 2025 else v] for y, v in g['returns']]
+rows = meta['annual_stock_data']
+tb = {int(k): v for k, v in json.load(open('calc.json'))['tb'].items()}
+groups = meta['congress_year_groups']
+
+# site tokens (from jordanwhitledge.com :root)
+PAPER, CHAR, SLATE, NAVY, GOLD = '#F8F3EA', '#46403A', '#6F675C', '#1B2A4A', '#B5823F'
+GRID, GRID2 = '#E4DBCB', '#ECE2CE'
+BLUE, RED, GREEN = '#2C5A8F', '#B04A3A', '#4E9A62'   # validated against #F8F3EA
+PC = {'D': BLUE, 'R': RED}
+PNAME = {'D': 'Democratic', 'R': 'Republican'}
+SANS = "'Source Sans 3', -apple-system, sans-serif"
+esc = html.escape
+
+def money(v):
+    if v >= 1e6: return f'${v/1e6:.2f} million'
+    if v >= 1e4: return f'${round(v, -3):,.0f}'
+    return f'${round(v, -2):,.0f}' if v >= 1000 else f'${v:,.0f}'
+
+class S:
+    def __init__(self, w, h, label):
+        self.w, self.h, self.p = w, h, []
+        self.label = label
+    def t(self, x, y, s, size=13, fill=SLATE, anchor='start', weight=400, extra=''):
+        self.p.append(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{fill}" text-anchor="{anchor}" font-weight="{weight}"{extra}>{esc(s)}</text>')
+    def l(self, x1, y1, x2, y2, c=GRID, w=1):
+        self.p.append(f'<path d="M{x1:.1f},{y1:.1f}L{x2:.1f},{y2:.1f}" stroke="{c}" stroke-width="{w}" fill="none"/>')
+    def raw(self, s): self.p.append(s)
+    def out(self):
+        return (f'<svg viewBox="0 0 {self.w} {self.h}" role="img" aria-label="{esc(self.label)}" '
+                f'font-family="{SANS}" xmlns="http://www.w3.org/2000/svg">' + ''.join(self.p) + '</svg>')
+
+n = len(rows)
+stay, donly, ronly = [100.0], [100.0], [100.0]
+for y, pres, party, r, v in rows:
+    stay.append(stay[-1] * (1 + r))
+    donly.append(donly[-1] * (1 + (r if party == 'D' else tb[y])))
+    ronly.append(ronly[-1] * (1 + (r if party == 'R' else tb[y])))
+cagr = lambda a: (a[-1] / a[0]) ** (1 / n) - 1
+
+def log_frame(s, x0, x1, top, bottom):
+    px = lambda i: x0 + (x1 - x0) * i / n
+    py = lambda v: bottom - (bottom - top) * (math.log10(v) - 1) / 6
+    for k, lab in [(1, '$10'), (2, '$100'), (3, '$1,000'), (4, '$10,000'), (5, '$100,000'), (6, '$1M'), (7, '$10M')]:
+        yy = py(10 ** k); s.l(x0, yy, x1, yy, GRID); s.t(x0 - 8, yy + 4, lab, 12, SLATE, 'end')
+    for yr in (1928, 1950, 1975, 2000, 2025):
+        i = yr - 1928 + (1 if yr == 2025 else 0)
+        s.t(px(i), bottom + 20, str(yr), 12, SLATE, 'middle')
+    return px, py
+
+def hover_years(s, px, top, bottom, fmt):
+    for i, row in enumerate(rows):
+        s.raw(f'<rect x="{px(i):.1f}" y="{top}" width="{px(i+1)-px(i):.2f}" height="{bottom-top}" fill="transparent">'
+              f'<title>{esc(fmt(i, row))}</title></rect>')
+
+# ---------- Chart 1: growth shaded by party ----------
+def chart_growth():
+    s = S(720, 330, 'Growth of $100 in U.S. stocks from 1928 through 2025, colored by the party of the president')
+    x0, x1, top, bottom = 62, 590, 12, 292
+    px, py = log_frame(s, x0, x1, top, bottom)
+    i = 0
+    while i < n:
+        j = i
+        while j + 1 < n and rows[j + 1][2] == rows[i][2]: j += 1
+        pts = [(px(k), py(stay[k])) for k in range(i, j + 2)]
+        poly = ' '.join(f'{a:.1f},{b:.1f}' for a, b in pts)
+        s.raw(f'<polygon points="{px(i):.1f},{bottom} {poly} {px(j+1):.1f},{bottom}" fill="{PC[rows[i][2]]}" fill-opacity="0.13"/>')
+        s.raw(f'<path d="M' + 'L'.join(f'{a:.1f},{b:.1f}' for a, b in pts) + f'" stroke="{PC[rows[i][2]]}" stroke-width="2" fill="none" stroke-linejoin="round"/>')
+        i = j + 1
+    ex, ey = px(n), py(stay[-1])
+    s.raw(f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="4" fill="{NAVY}" stroke="{PAPER}" stroke-width="2"/>')
+    s.t(ex + 10, ey - 3, f'About {money(stay[-1])}', 14, NAVY, weight=600)
+    s.t(ex + 10, ey + 14, f'{cagr(stay)*100:.1f}% a year', 13, SLATE)
+    hover_years(s, px, top, bottom, lambda i, r: f'{r[0]}: {r[1]} ({r[2]}). Return {r[3]*100:+.1f}%. $100 grew to {money(stay[i+1])}.')
+    return s.out()
+
+# ---------- Chart 2: losses by president ----------
+def chart_losses():
+    dd = [p for p in meta['presidential_drawdowns'] if p[0] != 'Coolidge']
+    short = {'Franklin Roosevelt': 'F. Roosevelt', 'George H.W. Bush': 'G.H.W. Bush', 'George W. Bush': 'G.W. Bush'}
+    s = S(720, 318, 'Largest year-end decline during each presidency, Hoover through 2025')
+    x0, x1, zero, sc = 48, 712, 14, 3.1
+    for k in (0, -20, -40, -60):
+        yy = zero - k * sc
+        s.l(x0, yy, x1, yy, CHAR if k == 0 else GRID, 1.2 if k == 0 else 1)
+        s.t(x0 - 6, yy + 4, f'{k}%', 12, SLATE, 'end')
+    slot = (x1 - x0) / len(dd)
+    ly = zero + 70 * sc + 14
+    for i, (nm, party, a, b, val) in enumerate(dd):
+        cx = x0 + slot * (i + 0.5); h = -val * 100 * sc; c = PC[party]
+        yrs = f'{a}' if a == b else f'{a}-{str(b)[2:]}'
+        tip = f'{nm} ({party}), {yrs}: largest year-end decline {val*100:.1f}%' if val else f'{nm} ({party}), {yrs}: no year-end decline'
+        if h > 0.5:
+            w2 = 11
+            s.raw(f'<path d="M{cx-w2:.1f},{zero}L{cx+w2:.1f},{zero}L{cx+w2:.1f},{zero+h-3:.1f}Q{cx+w2:.1f},{zero+h:.1f} {cx+w2-3:.1f},{zero+h:.1f}'
+                  f'L{cx-w2+3:.1f},{zero+h:.1f}Q{cx-w2:.1f},{zero+h:.1f} {cx-w2:.1f},{zero+h-3:.1f}Z" fill="{c}"><title>{esc(tip)}</title></path>')
+        else:
+            s.l(cx - 11, zero, cx + 11, zero, c, 3)
+        s.t(cx, zero + h + 15, f'{val*100:.0f}%' if val else 'None', 11.5, CHAR, 'middle')
+        s.raw(f'<g transform="translate({cx-4:.1f},{ly:.1f}) rotate(55)"><text font-size="12.5" font-weight="600" fill="{c}">{esc(short.get(nm, nm))}</text>'
+              f'<text y="14" font-size="11" fill="{SLATE}">{yrs}</text></g>')
+        s.raw(f'<rect x="{cx-slot/2:.1f}" y="0" width="{slot:.1f}" height="{ly-10:.1f}" fill="transparent"><title>{esc(tip)}</title></rect>')
+    return s.out()
+
+# ---------- Chart 3: Congress ----------
+def chart_congress():
+    order = [('D', 'D'), ('D', 'R'), ('D', 'Split'), ('R', 'D'), ('R', 'R'), ('R', 'Split')]
+    gmap = {(g['president'], g['congress']): g['returns'] for g in groups}
+    cn = {'D': 'Democratic Congress', 'R': 'Republican Congress', 'Split': 'Split Congress'}
+    s = S(720, 262, 'Average annual stock return by White House and congressional control, 1933 through 2025')
+    bx, ppx = 318, 15.5
+    y = 8
+    for pres, cong in order:
+        rs = gmap[(pres, cong)]; vals = [r for _, r in rs]
+        avg = sum(vals) / len(vals) * 100; w = avg * ppx
+        op = '1' if len(vals) >= 10 else '0.42'
+        s.t(0, y + 16, f'{PNAME[pres]} president, {cn[cong]}', 13.5, CHAR)
+        tip = f'{PNAME[pres]} president, {cn[cong]}: {avg:.1f}% average over {len(vals)} years (' + ', '.join(str(a) for a, _ in rs) + ')'
+        s.raw(f'<path d="M{bx},{y+3}L{bx+w-3:.1f},{y+3}Q{bx+w:.1f},{y+3} {bx+w:.1f},{y+6}L{bx+w:.1f},{y+19}Q{bx+w:.1f},{y+22} {bx+w-3:.1f},{y+22}L{bx},{y+22}Z" '
+              f'fill="{PC[pres]}" fill-opacity="{op}"><title>{esc(tip)}</title></path>')
+        s.t(bx + w + 8, y + 17, f'{avg:.1f}%', 13.5, CHAR, weight=600)
+        s.t(bx + w + 52, y + 17, f'{len(vals)} years', 12.5, SLATE)
+        y += 40
+    s.l(bx, 4, bx, y - 6, CHAR, 1.2)
+    return s.out()
+
+# ---------- Chart 4: cost of sitting out ----------
+def chart_cost():
+    s = S(720, 330, 'Growth of $100 from 1928 through 2025: staying invested versus holding stocks only under one party')
+    x0, x1, top, bottom = 62, 500, 12, 292
+    px, py = log_frame(s, x0, x1, top, bottom)
+    series = [('Stayed invested', stay, GREEN, 2.8), ('Stocks only under Democrats', donly, BLUE, 2), ('Stocks only under Republicans', ronly, RED, 2)]
+    last = -1e9
+    for name, arr, c, w in series:
+        s.raw(f'<path d="M' + 'L'.join(f'{px(k):.1f},{py(v):.1f}' for k, v in enumerate(arr)) + f'" stroke="{c}" stroke-width="{w}" fill="none" stroke-linejoin="round"/>')
+        ex, ey = px(n), py(arr[-1])
+        s.raw(f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="4" fill="{c}" stroke="{PAPER}" stroke-width="2"/>')
+        ly = max(ey - 8, last + 40)
+        if ly - ey > 12: s.l(ex + 5, ey, ex + 10, ly - 6, c, 1.1)
+        s.t(ex + 12, ly - 3, name, 13.5, CHAR, weight=600)
+        s.t(ex + 12, ly + 13, f'{money(arr[-1])}, {cagr(arr)*100:.1f}% a year', 12.5, SLATE)
+        last = ly
+    hover_years(s, px, top, bottom, lambda i, r: f'{r[0]}: {r[1]} ({r[2]}). Stayed invested {money(stay[i+1])}; Democrats only {money(donly[i+1])}; Republicans only {money(ronly[i+1])}.')
+    return s.out()
+
+def legend(items):
+    return '<div class="legend">' + ''.join(f'<span><i style="background:{c}"></i>{esc(t)}</span>' for t, c in items) + '</div>'
+
+FIGS = {
+    1: ('Stocks compounded under both parties', 'Growth of $100 invested at the start of 1928, dividends reinvested, log scale',
+        legend([('Democratic president', BLUE), ('Republican president', RED)]), chart_growth(),
+        'Hover over the chart for each year. Before taxes, fees, and inflation. Data: Aswath Damodaran, NYU Stern.'),
+    2: ('Both parties have presided over losses', 'Largest decline from a prior year-end high, measured at year-ends during each presidency',
+        legend([('Democratic president', BLUE), ('Republican president', RED)]), chart_losses(),
+        'Year-end data miss deeper drops within a year, such as the 34% fall in early 2020 and most of the 1929 to 1932 decline.'),
+    3: ('Congress muddies the comparison', 'Average calendar-year stock total return by White House and congressional control, 1933 through 2025',
+        '', chart_congress(),
+        'Lighter bars rest on fewer than 10 years of data. Split Congress means the House and Senate were controlled by different parties. 2001-02 is omitted because Senate control changed mid-Congress.'),
+    4: ('Sitting out cost money under either rule', 'Growth of $100, 1928 through 2025. Switching portfolios hold Treasury bills while the other party holds the White House.',
+        '', chart_cost(),
+        'Switching portfolios earn Treasury bill interest while out of stocks. In 65 of the 69 thirty-year stretches in this period, staying invested beat even the better switching rule. It beat the other rule in all 69.'),
+}
+
