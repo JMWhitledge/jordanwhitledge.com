@@ -14,7 +14,7 @@ History has rewarded patience after elections. Since 1928, the S&P 500 has been 
 
 {{chart:1}}
 
-The White House changed hands a dozen times in those 98 years and the long stretches of growth came under both parties.
+The White House has changed hands a dozen times since 1928 and the long stretches of growth came under both parties.
 
 {{chart:2}}
 
@@ -22,7 +22,7 @@ Every president since Hoover has watched the market fall at least 17% on his wat
 
 ## What it costs to sit out
 
-I compared three hypothetical portfolios over the same period. One stayed in stocks the whole time. The other two moved to Treasury bills, or T-bills, whenever the party they distrusted held the White House and earned interest while they waited.
+I compared three hypothetical portfolios from 1928 through 2025. One stayed in stocks the whole time. The other two moved to Treasury bills, or T-bills, whenever the party they distrusted held the White House and earned interest while they waited.
 
 {{chart:4}}
 
@@ -30,7 +30,7 @@ The green line belongs to the investor who never let the color of the White Hous
 
 A move to cash also leaves you with a second decision. If stocks rise after you sell, what would persuade you to buy them back at a higher price? If they fall, would you buy while the headlines are getting worse? Those questions are worth answering while you still own the stocks.
 
-## What would make me change the portfolio?
+## What an election should change
 
 Elections can lead to policies that change what we should own. Suppose a change in Medicare reimbursement squeezes the hospital company where you work, whose stock also makes up a large share of your savings. One policy now presses on your paycheck and your portfolio at once. That's a reason to look at how much of the stock you hold and whether you have enough cash if your income drops.
 
