@@ -1,8 +1,8 @@
 # Red, Blue, and Green: The Conversation I Have Every Election Year
 
-In 2016 I was a freshly minted MBA, newly hired as a portfolio manager and analyst at a wealth management firm, helping decide what our clients owned and when to buy or sell it. We ran model portfolios, so the big calls weren't mine alone. I still felt the weight of election night, when stock futures fell so fast as the returns turned toward Donald Trump that trading hit its overnight limit. Plenty of investors went to bed expecting a crash.
+In 2016 I was a freshly minted MBA cutting my teeth as a portfolio manager and analyst at a wealth management firm, helping decide what our clients owned and when to buy or sell it. On election night, as the returns turned toward Donald Trump, stock futures fell so fast that trading hit its overnight limit. Plenty of investors went to bed expecting a crash.
 
-The next morning I asked our chief investment officer how to think about it. His answer, as best I remember it: the market can price bad news, but it can't price a question. Overnight, it had gotten its answer. By the close that afternoon, the Dow was up more than 250 points. Four years later the other party won and the S&P 500 had its best election week since 1932.
+The next morning I asked our chief investment officer how to think about it. His answer was short: overnight, the market had traded an unknown for a known. By the close that afternoon, the Dow was up more than 250 points. Warren Buffett put the long-term version of that idea well in 1979: "Uncertainty actually is the friend of the buyer of long-term values." Four years later the other party won and the S&P 500 had its best election week since 1932.
 
 I've fielded some version of the same call every election since: the other party won, so shouldn't we get out of stocks until things settle down? It comes from Republicans and Democrats alike and I understand why they ask. If you're a year from retirement, a bad stretch in the market could reopen decisions you thought were settled: working longer, spending less, or drawing income from a smaller portfolio.
 
