@@ -2,7 +2,7 @@
 
 In 2016 I was a freshly minted MBA cutting my teeth as a portfolio manager and analyst at a wealth management firm, crafting investment portfolios for clients. On election night, as the returns turned toward Donald Trump, S&P 500 futures fell 5%, the most the exchange allowed overnight, which halted further selling until morning. Plenty of investors went to bed expecting a crash.
 
-By the close the next afternoon, the S&P 500 was up 1.1%. Investors who had gone to bed afraid of the unknown woke up knowing who would be in charge. Even an answer they disliked was easier to price than no answer at all, a lesson I've leaned on ever since. Four years later the other party won and the S&P 500 rose 2.2% the next day, on its way to its best election week since 1932.
+By the close the next afternoon, the S&P 500 was up 1.1%. The election had removed the biggest source of uncertainty hanging over the market. Investors didn't know everything the new administration would do, but they now had a reasonable idea of what could happen. It was my first real lesson that the market hates uncertainty far more than it hates any single outcome. Four years later the other party won and the S&P 500 rose 2.2% the next day, on its way to its best election week since 1932.
 
 I've fielded some version of the same call every election since: the other party won, so shouldn't we get out of stocks until things settle down? It comes from Republicans and Democrats alike and I understand why they ask. If you're a year from retirement, a bad stretch in the market could reopen decisions you thought were settled: working longer, spending less, or drawing income from a smaller portfolio.
 
