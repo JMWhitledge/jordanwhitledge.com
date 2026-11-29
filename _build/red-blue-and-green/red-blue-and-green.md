@@ -14,7 +14,7 @@ History has rewarded patience after elections. Since 1928, the S&P 500 has been 
 
 {{chart:1}}
 
-The White House has changed hands a dozen times since 1928 and the long stretches of growth came under both parties.
+The White House has changed hands a dozen times since 1928 and the long stretches of growth have come under both parties.
 
 {{chart:2}}
 
