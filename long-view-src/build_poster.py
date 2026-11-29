@@ -16,7 +16,8 @@ sub("f = frame(), h = 150;", "f = frame(), h = 138;")
 sub("f = frame(), h = 170;", "f = frame(), h = 156;")
 sub("h = f.narrow ? 360 : 460;", "h = 500;")
 sub("    f.r = f.narrow ? 12 : 20;\n", "")
-sub("var w = wrap.clientWidth, h = 300, top = 18, bot = h - 40", "var w = wrap.clientWidth, h = 440, top = 18, bot = h - 58")
+sub("var w = wrap.clientWidth, h = 300, top = 18, bot = h - 40, lo = -0.5, hi = 0.6;", "var lo = n >= 10 ? -0.1 : -0.5, hi = n >= 10 ? 0.3 : 0.6, w = wrap.clientWidth, top = 18, h = Math.round((hi - lo) * 460) + 76, bot = h - 58;")
+sub("[-0.5, -0.25, 0, 0.25, 0.5].forEach(function (t) {", "[-0.5, -0.25, 0, 0.25, 0.5].filter(function (t) { return t >= lo - 1e-9 && t <= hi + 1e-9; }).forEach(function (t) {")
 sub("md = median(a);", "md = a.reduce(function (t, v) { return t + v; }, 0) / a.length;")
 sub("""el('text', { x: cx, y: h - 8, 'text-anchor': 'middle', class: 'ink', style: 'font-size:11.5px' }, svg, pct(up, 0));""",
     """el('text', { x: cx, y: h - 26, 'text-anchor': 'middle', class: 'ink', style: 'font-size:12.5px' }, svg, pct(md));
@@ -93,7 +94,7 @@ body{width:2000px;font-family:var(--body);color:var(--charcoal);-webkit-font-smo
 .lv-grid{grid-template-columns:repeat(2,1fr);gap:12px 22px;margin-top:10px}
 .lv-grid h3{font-size:15px;margin-bottom:2px}
 .lv-table{font-size:14px}
-.lv-table th,.lv-table td{padding:8px 6px}
+.lv-table th,.lv-table td{padding:11px 6px}
 .lv-scroll{margin-top:6px;overflow:visible}
 .lv-table thead th{vertical-align:bottom}
 .lv-fine{font-size:12.5px;margin-top:6px;line-height:1.45}
@@ -131,14 +132,14 @@ body{width:2000px;font-family:var(--body);color:var(--charcoal);-webkit-font-smo
     </section>
     <section class="pt-sec">
       <h2>Bull and bear markets</h2>
-      <p class="pt-sub">18 bear markets since 1928. The median bear lasted 14 months and the median bull 38.</p>
+      <p class="pt-sub">18 bear markets since 1928. The median bull lasted about three years and gained 112%. The median bear lasted 14 months and fell 34%.</p>
       <ul class="lv-legend">
         <li><i class="bar" style="background:var(--s-st)"></i>Bull market</li>
         <li><i class="bar" style="background:var(--s-inf)"></i>Bear market (20% or more)</li>
         <li><i class="bar" style="background:rgba(70,64,58,0.16)"></i>Recession</li>
       </ul>
       <div class="lv-chart" id="lv-cycles"></div>
-      <p class="lv-fine">S&amp;P 500 price, without dividends, on a log scale. Each bull market climbs from the prior low and each bear market falls from the prior high, so every shape starts at zero. Bulls of four years or more are labeled with length, total gain, and yearly pace. Years to recover run from the peak until the index closed back at that level. With dividends reinvested, recoveries came sooner.</p>
+      <p class="lv-fine">S&amp;P 500 price, without dividends, on a log scale, so gains here run smaller than in the growth chart above, which reinvests dividends. Each bull market climbs from the prior low and each bear market falls from the prior high, so every shape starts at zero. Bulls of four years or more are labeled with length, total gain, and yearly pace. Years to recover run from the peak until the index closed back at that level. With dividends reinvested, recoveries came sooner.</p>
     </section>
   </div>
   <div class="pt-col">
@@ -147,7 +148,7 @@ body{width:2000px;font-family:var(--body);color:var(--charcoal);-webkit-font-smo
       <p class="pt-sub">A single year in stocks has ranged from −44% to +53%. No 20-year window has lost money, even after inflation.</p>
       <ul class="lv-legend" id="lv-legend2"></ul>
       <div class="lv-grid" id="lv-time"></div>
-      <p class="lv-fine">Annualized returns for every rolling calendar-year window, before inflation unless noted. Each bar runs from worst to best and the white tick marks the average. Positive is the share of windows with a gain.</p>
+      <p class="lv-fine">Annualized returns for every rolling calendar-year window, before inflation unless noted. Each bar runs from worst to best and the white tick marks the average. Positive is the share of windows with a gain. All four panels use the same scale; the lower two are trimmed because no 10- or 20-year window lost more than 2% a year.</p>
     </section>
     <section class="pt-sec">
       <h2>Compound annual returns through 2025</h2>
@@ -174,7 +175,8 @@ body{width:2000px;font-family:var(--body);color:var(--charcoal);-webkit-font-smo
 document.fonts.ready.then(function(){setTimeout(function(){document.body.setAttribute('data-h',document.documentElement.scrollHeight)},300)});
 </script>
 </body></html>'''
-open(S + '/poster.html', 'w').write(head)
+exec(open(S + '/brand.py').read())
+open(S + '/poster.html', 'w').write(apply(head, 'poster'))
 
 
 # Social version: main chart only, 4:5 portrait.
@@ -215,6 +217,6 @@ body{width:864px}
   <table id="lv-table-cagr"></table><table id="lv-table-dec"></table>
 </div>
 </div>
-<script>window.LV_H = 692; window.LV_GAP = 40; window.LV_EVH = { 'Financial crisis': 92, 'Dot-com bust': 58 };</script>
+<script>window.LV_H = 664; window.LV_GAP = 40; window.LV_EVH = { 'Financial crisis': 92, 'Dot-com bust': 58 };</script>
 """ + js + "</body></html>"
-open(S + '/social.html', 'w').write(social)
+open(S + '/social.html', 'w').write(apply(social, 'social'))

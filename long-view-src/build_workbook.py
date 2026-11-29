@@ -204,13 +204,15 @@ put(ws, s, 1, 'Summary', BOLD)
 put(ws, s + 1, 1, 'Bear markets'); put(ws, s + 1, 2, f'=COUNTIF(A4:A{CL},"Bear")', BODY, '0')
 put(ws, s + 2, 1, 'Median bear, months'); put(ws, s + 2, 2, f'=MEDIAN(IF(A4:A{CL}="Bear",G4:G{CL}))', BODY, '0')
 put(ws, s + 3, 1, 'Median bull, months'); put(ws, s + 3, 2, f'=MEDIAN(IF(A4:A{CL}="Bull",G4:G{CL}))', BODY, '0')
-put(ws, s + 4, 1, 'The last bull (from Oct 2022) was still running at the end of 2025; its end date is the highest close through 2025.', NOTE)
+put(ws, s + 4, 1, 'Median bull, change'); put(ws, s + 4, 2, f'=MEDIAN(IF(A4:A{CL}="Bull",F4:F{CL}))', BODY, PCT)
+put(ws, s + 5, 1, 'Median bear, change'); put(ws, s + 5, 2, f'=MEDIAN(IF(A4:A{CL}="Bear",F4:F{CL}))', BODY, PCT)
+put(ws, s + 6, 1, 'The last bull (from Oct 2022) was still running at the end of 2025; its end date is the highest close through 2025.', NOTE)
 from openpyxl.worksheet.formula import ArrayFormula
-for rr in (s + 2, s + 3):
+for rr in (s + 2, s + 3, s + 4, s + 5):
     ws.cell(rr, 2).value = ArrayFormula(f'B{rr}', ws.cell(rr, 2).value)
 
 # Six worst declines and recovery
-t = s + 7
+t = s + 9
 put(ws, t - 1, 1, 'Six worst declines and time to recover', BOLD)
 for i, lab in enumerate(['Peak', 'Peak close', 'Trough', 'Drop', 'Recovered (first close at or above peak)', 'Years to recover']):
     c = ws.cell(t, 1 + i, lab); c.font = HEAD; c.fill = HEADFILL; c.alignment = Alignment(wrap_text=True, horizontal='center')

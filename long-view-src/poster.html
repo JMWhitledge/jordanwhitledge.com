@@ -1,8 +1,8 @@
 <!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Source+Sans+3:wght@400;500;600&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=block" rel="stylesheet">
 <style>
-:root{--navy:#1B2A4A;--navy-deep:#111D33;--gold:#B5823F;--gold-light:#D6AF72;--charcoal:#46403A;--slate:#6B6459;--paper:#F8F3EA;
---heading:'Newsreader',Georgia,serif;--essay:'Newsreader',Georgia,serif;--body:'Source Sans 3',sans-serif;}
+:root{--navy:#1B2A4A;--navy-deep:#111D33;--gold:#C5A55A;--gold-light:#E8D5A3;--gold-hover:#B8943D;--charcoal:#2D2D2D;--slate:#6B6B6B;--paper:#F5F3EF;
+--heading:'Playfair Display',Georgia,serif;--essay:'Playfair Display',Georgia,serif;--body:'DM Sans',sans-serif;}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--paper)}
 body{width:2000px;font-family:var(--body);color:var(--charcoal);-webkit-font-smoothing:antialiased}
@@ -19,15 +19,15 @@ body{width:2000px;font-family:var(--body);color:var(--charcoal);-webkit-font-smo
 .pt-sec{margin-top:20px;padding-top:15px;border-top:1px solid var(--lv-rule)}
 .pt-sec:first-child{margin-top:0;padding-top:0;border-top:0}
 .pt-sub{font-size:15px;margin-top:3px}
-.pt-col{--lv-rule:rgba(70,64,58,0.14)}
+.pt-col{--lv-rule:rgba(45,45,45,0.09)}
 .pt-foot{padding:0 44px 28px;font-size:12.5px;line-height:1.5;color:var(--slate)}
 .pt-foot p{margin-top:5px}
-.pt-foot p:first-child{border-top:1px solid rgba(70,64,58,0.14);padding-top:12px;margin-top:0}
+.pt-foot p:first-child{border-top:1px solid rgba(45,45,45,0.12);padding-top:12px;margin-top:0}
 .pt-foot strong{color:var(--charcoal);font-weight:600}
 .pt-hide{display:none}
 </style>
 <style>
-  .lv { --s-st:#1B2A4A; --s-bal:#B5823F; --s-bd:#0F8577; --s-bl:#8A5CC8; --s-inf:#B4472F; --lv-rule:rgba(70,64,58,0.14); --lv-band:rgba(70,64,58,0.075); color:var(--charcoal); }
+  .lv { --s-st:#1B2A4A; --s-bal:#B8943D; --s-bd:#4A7FA8; --s-bl:#A08C6E; --s-inf:#A23B2A; --lv-rule:rgba(45,45,45,0.09); --lv-band:rgba(45,45,45,0.05); color:var(--charcoal); }
   .lv-wrap { max-width:1180px; margin:0 auto; padding:0 40px; }
   .lv-head { padding:64px 0 36px; }
   .lv-head .section-label { margin-bottom:10px; }
@@ -61,7 +61,7 @@ body{width:2000px;font-family:var(--body);color:var(--charcoal);-webkit-font-smo
   .lv-scroll { overflow-x:auto; margin-top:12px; -webkit-overflow-scrolling:touch; }
   .lv-table { border-collapse:collapse; width:100%; font-size:0.9rem; font-variant-numeric:tabular-nums; }
   .lv-table th, .lv-table td { padding:7px 12px; text-align:right; border-bottom:1px solid var(--lv-rule); white-space:nowrap; }
-  .lv-table thead th { color:var(--navy); font-weight:600; border-bottom:2px solid rgba(181,130,63,0.6); }
+  .lv-table thead th { color:var(--navy); font-weight:600; border-bottom:2px solid var(--gold); }
   .lv-table th:first-child { text-align:left; font-weight:500; color:var(--navy); position:sticky; left:0; background:var(--paper); }
   .lv-tables { display:grid; grid-template-columns:1fr; gap:32px; margin-top:12px; }
   .lv-tables > div { min-width:0; }
@@ -77,10 +77,24 @@ body{width:2000px;font-family:var(--body);color:var(--charcoal);-webkit-font-smo
 .lv-grid{grid-template-columns:repeat(2,1fr);gap:12px 22px;margin-top:10px}
 .lv-grid h3{font-size:15px;margin-bottom:2px}
 .lv-table{font-size:14px}
-.lv-table th,.lv-table td{padding:8px 6px}
+.lv-table th,.lv-table td{padding:11px 6px}
 .lv-scroll{margin-top:6px;overflow:visible}
 .lv-table thead th{vertical-align:bottom}
 .lv-fine{font-size:12.5px;margin-top:6px;line-height:1.45}
+h1,h2,h3,b{font-variant-numeric:lining-nums}
+.pt-eyebrow{color:var(--gold)}
+.lv-chart text{fill:var(--slate)}
+.pt-top h1{font-size:50px;letter-spacing:-0.005em}
+.pt-mark b{font-size:30px}
+.pt-mark i{background:var(--gold)}
+.pt-cred{display:block;font-size:13.5px;letter-spacing:.08em;color:var(--gold-light);margin-top:7px}
+.pt-body h2{font-weight:400;font-size:26px}
+.pt-body h2::after{content:'';display:block;width:36px;height:2px;background:var(--gold);margin:9px 0 2px}
+.pt-sec{margin-top:26px;padding-top:20px}
+.pt-sub{color:var(--charcoal)}
+.pt-site{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(45,45,45,0.12);margin-top:12px;padding-top:12px}
+.pt-site b{font-family:var(--heading);font-weight:400;font-size:17px;color:var(--navy)}
+.pt-site span{font-size:14px;color:var(--gold-hover);letter-spacing:.04em}
 </style></head><body>
 <div class="lv">
 <header class="pt-top">
@@ -89,7 +103,7 @@ body{width:2000px;font-family:var(--body);color:var(--charcoal);-webkit-font-smo
     <h1>What $1,000 did across 98 years of markets</h1>
     <p class="pt-deck">$1,000 in the S&amp;P 500 at the start of 1928 grew to about <span id="lv-deck-val">$11.6 million</span> by the end of 2025, with every dividend reinvested and every crash sat through.</p>
   </div>
-  <div class="pt-mark"><b>Jordan M. Whitledge</b><i></i><span>Common Sense Finance, Uncommon Wealth</span></div>
+  <div class="pt-mark"><b>Jordan M. Whitledge</b><i></i><span>Common Sense Finance, Uncommon Wealth</span><span class="pt-cred">CFA® · CFP® · MBA · Adjunct Professor of Economics</span></div>
 </header>
 <div class="pt-body">
   <div class="pt-col">
@@ -115,14 +129,14 @@ body{width:2000px;font-family:var(--body);color:var(--charcoal);-webkit-font-smo
     </section>
     <section class="pt-sec">
       <h2>Bull and bear markets</h2>
-      <p class="pt-sub">18 bear markets since 1928. The median bear lasted 14 months and the median bull 38.</p>
+      <p class="pt-sub">18 bear markets since 1928. The median bull lasted about three years and gained 112%. The median bear lasted 14 months and fell 34%.</p>
       <ul class="lv-legend">
         <li><i class="bar" style="background:var(--s-st)"></i>Bull market</li>
         <li><i class="bar" style="background:var(--s-inf)"></i>Bear market (20% or more)</li>
-        <li><i class="bar" style="background:rgba(70,64,58,0.16)"></i>Recession</li>
+        <li><i class="bar" style="background:rgba(45,45,45,0.10)"></i>Recession</li>
       </ul>
       <div class="lv-chart" id="lv-cycles"></div>
-      <p class="lv-fine">S&amp;P 500 price, without dividends, on a log scale. Each bull market climbs from the prior low and each bear market falls from the prior high, so every shape starts at zero. Bulls of four years or more are labeled with length, total gain, and yearly pace. Years to recover run from the peak until the index closed back at that level. With dividends reinvested, recoveries came sooner.</p>
+      <p class="lv-fine">S&amp;P 500 price, without dividends, on a log scale, so gains here run smaller than in the growth chart above, which reinvests dividends. Each bull market climbs from the prior low and each bear market falls from the prior high, so every shape starts at zero. Bulls of four years or more are labeled with length, total gain, and yearly pace. Years to recover run from the peak until the index closed back at that level. With dividends reinvested, recoveries came sooner.</p>
     </section>
   </div>
   <div class="pt-col">
@@ -131,7 +145,7 @@ body{width:2000px;font-family:var(--body);color:var(--charcoal);-webkit-font-smo
       <p class="pt-sub">A single year in stocks has ranged from −44% to +53%. No 20-year window has lost money, even after inflation.</p>
       <ul class="lv-legend" id="lv-legend2"></ul>
       <div class="lv-grid" id="lv-time"></div>
-      <p class="lv-fine">Annualized returns for every rolling calendar-year window, before inflation unless noted. Each bar runs from worst to best and the white tick marks the average. Positive is the share of windows with a gain.</p>
+      <p class="lv-fine">Annualized returns for every rolling calendar-year window, before inflation unless noted. Each bar runs from worst to best and the white tick marks the average. Positive is the share of windows with a gain. All four panels use the same scale; the lower two are trimmed because no 10- or 20-year window lost more than 2% a year.</p>
     </section>
     <section class="pt-sec">
       <h2>Compound annual returns through 2025</h2>
@@ -147,6 +161,7 @@ body{width:2000px;font-family:var(--body);color:var(--charcoal);-webkit-font-smo
 <footer class="pt-foot">
   <p><strong>For educational purposes only.</strong> This is not personalized investment advice or a recommendation of any security or allocation. Index returns are shown without fees, expenses, or taxes, and you cannot invest directly in an index. The 60/40 portfolio is hypothetical: 60% S&amp;P 500 and 40% 10-year Treasuries, rebalanced each January, and no account earned these results. Past performance does not guarantee future results.</p>
   <p><strong>Sources.</strong> Returns and inflation: Aswath Damodaran, NYU Stern. CAPE: Robert J. Shiller, Yale. Bull and bear markets: S&amp;P 500 daily closes from Yahoo Finance, including its predecessor index before 1957; a rally under 12 months that ends in a new low stays inside the bear, so some lists will split these differently. Recessions: National Bureau of Economic Research.</p>
+  <div class="pt-site"><b>Jordan M. Whitledge</b><span>jordanwhitledge.com</span></div>
 </footer>
 <div class="pt-hide">
   <button id="lv-nominal"></button><button id="lv-real"></button>
@@ -162,7 +177,7 @@ body{width:2000px;font-family:var(--body);color:var(--charcoal);-webkit-font-smo
     { k: 'st', name: 'U.S. stocks', short: 'Stocks', c: 'var(--s-st)', w: 2.5 },
     { k: 'bal', name: '60/40 portfolio', short: '60/40', c: 'var(--s-bal)', w: 2 },
     { k: 'bd', name: '10-year Treasuries', short: 'Treasuries', c: 'var(--s-bd)', w: 2 },
-    { k: 'bl', name: 'Treasury bills', short: 'T-bills', c: 'var(--s-bl)', w: 2 },
+    { k: 'bl', name: 'Treasury bills', short: 'T-bills', c: 'var(--s-bl)', w: 2.2, dash: '0.5 4.5' },
     { k: 'inf', name: 'Inflation', short: 'Inflation', c: 'var(--s-inf)', w: 2, dash: '5 4' }
   ];
   var RECESSIONS = [[1929.58,1933.17],[1937.33,1938.42],[1945.08,1945.75],[1948.83,1949.75],[1953.5,1954.33],[1957.58,1958.25],[1960.25,1961.08],[1969.92,1970.83],[1973.83,1975.17],[1980,1980.5],[1981.5,1982.83],[1990.5,1991.17],[2001.17,2001.83],[2007.92,2009.42],[2020.08,2020.25]];
@@ -466,12 +481,12 @@ body{width:2000px;font-family:var(--body);color:var(--charcoal);-webkit-font-smo
       var cell = document.createElement('div');
       cell.innerHTML = '<h3>' + n + '-year periods</h3>';
       var wrap = document.createElement('div'); wrap.className = 'lv-chart'; cell.appendChild(wrap); box.appendChild(cell);
-      var w = wrap.clientWidth, h = 440, top = 18, bot = h - 58, lo = -0.5, hi = 0.6;
+      var lo = n >= 10 ? -0.1 : -0.5, hi = n >= 10 ? 0.3 : 0.6, w = wrap.clientWidth, top = 18, h = Math.round((hi - lo) * 460) + 76, bot = h - 58;
       var svg = el('svg', { viewBox: '0 0 ' + w + ' ' + h, height: h, role: 'img', 'aria-label': n + '-year rolling return ranges' }, wrap);
       var tip = document.createElement('div'); tip.className = 'lv-tip'; wrap.appendChild(tip);
       var y = function (v) { return bot - (v - lo) / (hi - lo) * (bot - top); };
       var L = 36, step = (w - L) / 4, bw = Math.min(24, step - 8);
-      [-0.5, -0.25, 0, 0.25, 0.5].forEach(function (t) {
+      [-0.5, -0.25, 0, 0.25, 0.5].filter(function (t) { return t >= lo - 1e-9 && t <= hi + 1e-9; }).forEach(function (t) {
         el('line', { x1: L, x2: w, y1: y(t), y2: y(t), stroke: t === 0 ? 'var(--slate)' : 'var(--lv-rule)' }, svg);
         el('text', { x: L - 6, y: y(t) + 4, 'text-anchor': 'end' }, svg, pct(t, 0));
       });
@@ -529,7 +544,7 @@ body{width:2000px;font-family:var(--body);color:var(--charcoal);-webkit-font-smo
 
   function legend(id, list) {
     document.getElementById(id).innerHTML = list.map(function (s) {
-      return '<li' + (s.k === 'inf' ? ' data-inf' : '') + '><i style="border-color:' + s.c + (s.dash ? ';border-top-style:dashed' : '') + '"></i>' + s.name + '</li>';
+      return '<li' + (s.k === 'inf' ? ' data-inf' : '') + '><i style="border-color:' + s.c + (s.dash ? ';border-top-style:' + (s.k === 'bl' ? 'dotted' : 'dashed') : '') + '"></i>' + s.name + '</li>';
     }).join('');
   }
 
