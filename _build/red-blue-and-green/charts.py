@@ -62,25 +62,41 @@ def hover_years(s, px, top, bottom, fmt):
         s.raw(f'<rect x="{px(i):.1f}" y="{top}" width="{px(i+1)-px(i):.2f}" height="{bottom-top}" fill="transparent">'
               f'<title>{esc(fmt(i, row))}</title></rect>')
 
-# ---------- Chart 1: growth shaded by party ----------
+# ---------- Chart 1: growth shaded by party (from GROWTH_START) ----------
+GROWTH_START = 1953
+
+
 def chart_growth():
-    s = S(720, 330, 'Growth of $100 in U.S. stocks from 1928 through 2025, colored by the party of the president')
-    x0, x1, top, bottom = 62, 590, 12, 292
-    px, py = log_frame(s, x0, x1, top, bottom)
+    rs = [r for r in rows if r[0] >= GROWTH_START]
+    m = len(rs)
+    vals = [100.0]
+    for r in rs: vals.append(vals[-1] * (1 + r[3]))
+    s = S(720, 330, f'Growth of $100 in U.S. stocks from {GROWTH_START} through 2025, colored by the party of the president')
+    x0, x1, top, bottom = 72, 590, 12, 292
+    lo, hi = 2, 6   # $100 to $1M, log scale
+    px = lambda i: x0 + (x1 - x0) * i / m
+    py = lambda v: bottom - (bottom - top) * (math.log10(v) - lo) / (hi - lo)
+    for k, lab in [(2, '$100'), (3, '$1,000'), (4, '$10,000'), (5, '$100,000'), (6, '$1,000,000')]:
+        yy = py(10 ** k); s.l(x0, yy, x1, yy, GRID); s.t(x0 - 8, yy + 4, lab, 12, SLATE, 'end')
+    for yr in (1953, 1975, 2000, 2025):
+        i = yr - GROWTH_START + (1 if yr == 2025 else 0)
+        s.t(px(i), bottom + 20, str(yr), 12, SLATE, 'middle')
     i = 0
-    while i < n:
+    while i < m:
         j = i
-        while j + 1 < n and rows[j + 1][2] == rows[i][2]: j += 1
-        pts = [(px(k), py(stay[k])) for k in range(i, j + 2)]
+        while j + 1 < m and rs[j + 1][2] == rs[i][2]: j += 1
+        pts = [(px(k), py(vals[k])) for k in range(i, j + 2)]
         poly = ' '.join(f'{a:.1f},{b:.1f}' for a, b in pts)
-        s.raw(f'<polygon points="{px(i):.1f},{bottom} {poly} {px(j+1):.1f},{bottom}" fill="{PC[rows[i][2]]}" fill-opacity="0.36"/>')
-        s.raw(f'<path d="M' + 'L'.join(f'{a:.1f},{b:.1f}' for a, b in pts) + f'" stroke="{PC[rows[i][2]]}" stroke-width="2.5" fill="none" stroke-linejoin="round"/>')
+        s.raw(f'<polygon points="{px(i):.1f},{bottom} {poly} {px(j+1):.1f},{bottom}" fill="{PC[rs[i][2]]}" fill-opacity="0.36"/>')
+        s.raw(f'<path d="M' + 'L'.join(f'{a:.1f},{b:.1f}' for a, b in pts) + f'" stroke="{PC[rs[i][2]]}" stroke-width="2.5" fill="none" stroke-linejoin="round"/>')
         i = j + 1
-    ex, ey = px(n), py(stay[-1])
+    ex, ey = px(m), py(vals[-1])
     s.raw(f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="4" fill="{NAVY}" stroke="{PAPER}" stroke-width="2"/>')
-    s.t(ex + 10, ey - 3, f'About {money(stay[-1])}', 14, NAVY, weight=600)
-    s.t(ex + 10, ey + 14, f'{cagr(stay)*100:.1f}% a year', 13, SLATE)
-    hover_years(s, px, top, bottom, lambda i, r: f'{r[0]}: {r[1]} ({r[2]}). Return {r[3]*100:+.1f}%. $100 grew to {money(stay[i+1])}.')
+    s.t(ex + 10, ey - 3, f'About {money(vals[-1])}', 14, NAVY, weight=600)
+    s.t(ex + 10, ey + 14, f'{((vals[-1] / 100) ** (1 / m) - 1) * 100:.1f}% a year', 13, SLATE)
+    for i, r in enumerate(rs):
+        s.raw(f'<rect x="{px(i):.1f}" y="{top}" width="{px(i+1)-px(i):.2f}" height="{bottom-top}" fill="transparent">'
+              f'<title>{esc(f"{r[0]}: {r[1]} ({r[2]}). Return {r[3]*100:+.1f}%. $100 grew to {money(vals[i+1])}.")}</title></rect>')
     return s.out()
 
 # ---------- Chart 2: worst peak-to-trough decline in each presidency (daily S&P 500 closes) ----------
@@ -170,7 +186,7 @@ def legend(items):
     return '<div class="legend">' + ''.join(f'<span><i style="background:{c}"></i>{esc(t)}</span>' for t, c in items) + '</div>'
 
 FIGS = {
-    1: ('Stocks compounded under both parties', 'Growth of $100 invested at the start of 1928, dividends reinvested, log scale',
+    1: ('Stocks compounded under both parties', 'Growth of $100 invested at the start of 1953, dividends reinvested, log scale',
         legend([('Democratic president', BLUE), ('Republican president', RED)]), chart_growth(),
         'Hover over the chart for each year. Before taxes, fees, and inflation. Data: Aswath Damodaran, NYU Stern.'),
     2: ('Both parties have presided over losses', 'Largest peak-to-trough fall in the S&P 500 during each presidency, daily closes',
