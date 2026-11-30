@@ -25,7 +25,7 @@ The site positions Jordan as an **educator and thought leader**, not as someone 
 - `'Source Sans 3', sans-serif` — body, UI, buttons (`--body`).
 - The earlier Playfair Display / DM Sans / #C5A55A system is retired; don't use it.
 
-**Brand element:** thin gold rule (1–2px tall, 36–48px wide) under section titles and the nav wordmark. Ties the design system together — use it.
+**Brand element:** thin gold rule (1–2px tall, 36–48px wide) under section titles. Not under the nav wordmark (removed Nov 2026 at Jordan's request). Ties the design system together — use it.
 
 **Name:** always include middle initial — "Jordan M. Whitledge"
 **Tagline:** "Common Sense Finance, Uncommon Wealth"
@@ -64,7 +64,7 @@ CLAUDE.md                                  This file
 - **Email:** `jordan.whitledge@icloud.com` — placeholder until iCloud+ Custom Email Domain routes `jordan@jordanwhitledge.com` to his iCloud inbox. When set up, swap one `mailto:` line in `11-contact.html` and the preview footer.
 - **LinkedIn:** `https://www.linkedin.com/in/jordanwhitledge/`
 - **Calculators:** **deferred to v2.** Resources page in v1 is just the lead magnet. The Fee Impact prototype is preserved in `blocks/_v2-deferred/`. URL pattern reserved as `/calculators/<slug>` for when v2 happens.
-- **Nav:** Option B — utility credential strip on top (`CFA® · CFP® · MBA · Adjunct Professor of Economics`) + clean serif wordmark with 36px gold accent rule. Auto-hides utility strip on mobile (≤768px).
+- **Nav:** Option B — utility credential strip on top (`CFA® · CFP® · MBA · Adjunct Professor of Economics`) + clean serif wordmark (no accent rule). Credential strip is a darker shade (#0B1322) than the main nav bar (--navy) so the two read as separate bands. Auto-hides utility strip on mobile (≤768px).
 ## Outstanding work
 
 v1 site is content-complete. Remaining items are user-side (assets, page creation in Squarespace) — see "Pending user input" below.
