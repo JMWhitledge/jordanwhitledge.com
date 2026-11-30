@@ -77,8 +77,6 @@
   .lv-fine { padding:8px 40px 80px; }
   .lv-fine p { font-size:0.85rem; line-height:1.65; color:var(--slate); max-width:62em; margin-top:10px; }
   .lv-fine strong { color:var(--charcoal); font-weight:600; }
-  .lv-downloads .worksheet-grid { grid-template-columns:repeat(2,minmax(0,360px)); }
-  @media (max-width:560px) { .lv-downloads .worksheet-grid { grid-template-columns:1fr; } }
   @media (max-width:760px) { .lv-hero, .lv-figure, .lv-read, .lv-downloads, .lv-fine { padding-left:16px; padding-right:16px; } .lv-points { grid-template-columns:1fr; } }
 </style>
 </head>
@@ -145,25 +143,11 @@
 
 <section class="lv-downloads">
   <div class="container">
-    <div class="section-label reveal">Downloads</div>
+    <div class="section-label reveal">Download</div>
     <h2 class="section-title reveal" style="font-size:clamp(1.6rem,2.6vw,2.1rem);">Free to download and share.</h2>
-    <p class="section-subtitle reveal" style="margin-bottom:32px;">Use it in a class, a meeting, or a conversation at the kitchen table. Please keep the sources and disclosure with it.</p>
-    <div class="worksheet-grid">
-        <div class="worksheet-card reveal">
-          <div class="worksheet-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg></div>
-          <h4>Full poster, PDF</h4>
-          <p>Print-ready at poster size. The best version for printing or handouts.</p>
-          <div class="time">PDF · 1.2 MB</div>
-          <a href="/downloads/the-long-view.pdf" class="card-link" download>Download →</a>
-        </div>
-        <div class="worksheet-card reveal">
-          <div class="worksheet-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg></div>
-          <h4>Full poster, image</h4>
-          <p>The same poster as a high-resolution image for slides and screens.</p>
-          <div class="time">PNG · 1.5 MB</div>
-          <a href="/downloads/the-long-view.png" class="card-link" download>Download →</a>
-        </div>
-    </div>
+    <p class="section-subtitle reveal" style="margin-bottom:28px;">Use it in a class, a meeting, or a conversation at the kitchen table. Please keep the sources and disclosure with it.</p>
+    <a href="/downloads/the-long-view.pdf" class="btn-primary reveal" download>Download the poster (PDF) &rarr;</a>
+    <p class="reveal" style="font-size:0.85rem; color:var(--slate); margin-top:12px;">PDF · 1.2 MB · print-ready at poster size</p>
   </div>
 </section>
 
