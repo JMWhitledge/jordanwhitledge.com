@@ -56,6 +56,9 @@ for b in blocks:
         parts.append('    <hr>\n' + figure(int(m.group(1)), None, extra=True))
     elif m := re.fullmatch(r'\{\{placeholder:\s*(.+?)\}\}', b):
         parts.append(f'    <p class="draft-note">[{esc(m.group(1))}]</p>')
+    elif re.match(r'^\d+\. ', b):
+        items = [re.sub(r'^\d+\.\s+', '', ln) for ln in b.split('\n')]
+        parts.append('    <ol>\n' + '\n'.join(f'      <li>{inline(x)}</li>' for x in items) + '\n    </ol>'); words += sum(len(x.split()) for x in items)
     elif b.startswith('## '):
         parts.append(f'    <h2>{inline(b[3:])}</h2>'); words += len(b[3:].split())
     else:
