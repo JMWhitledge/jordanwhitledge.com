@@ -149,9 +149,9 @@ def chart_cost():
     s = S(480, 236, f'What $100 invested in {COST_START} grew to by 2025: staying invested versus holding stocks only under one party')
     stay_, donly_, ronly_ = switching_paths(COST_START)
     cagr = lambda a: (a[-1] / a[0]) ** (1 / (len(a) - 1)) - 1
-    rows_ = [('Always', 'invested', stay_, GREEN),
-             ('Invested only under', 'Democrats', donly_, BLUE),
-             ('Invested only under', 'Republicans', ronly_, RED)]
+    rows_ = [('Stayed invested', 'no matter who won', stay_, GREEN),
+             ('Sold whenever', 'a Republican won', donly_, BLUE),
+             ('Sold whenever', 'a Democrat won', ronly_, RED)]
     bx, bw_max, top, gap, bh = 150, 200, 12, 74, 38
     vmax = stay_[-1]
     for i, (l1, l2, arr, c) in enumerate(rows_):
@@ -179,8 +179,8 @@ FIGS = {
     3: ('Congress muddies the comparison', 'Average calendar-year stock total return by White House and congressional control, 1933 through 2025',
         '', chart_congress(),
         'Lighter bars rest on fewer than 10 years of data. Split Congress means the House and Senate were controlled by different parties. 2001-02 is omitted because Senate control changed mid-Congress.'),
-    4: ('Sitting out cost money, whichever party you trusted', 'What $100 invested at the start of 1953 grew to by the end of 2025. When out of stocks, the money sat in Treasury bills.',
+    4: ('Selling after an election cost money, whichever party won', '$100 invested at the start of 1953, value at the end of 2025. Money out of stocks earned interest in Treasury bills.',
         '', chart_cost(),
-        'Before taxes, fees, and inflation. Across every 30-year stretch since 1953, the always-invested investor came out ahead of the Democrats-only investor 43 times out of 44 and ahead of the Republicans-only investor every time.'),
+        'Before taxes, fees, and inflation. Over 30-year stretches since 1953, staying invested beat selling after Republican wins in 43 of 44 and beat selling after Democratic wins in all 44.'),
 }
 

@@ -22,11 +22,11 @@ Every president since Hoover has watched the market fall at least 17% on his wat
 
 ## What it costs to sit out
 
-Picture three investors who each start with $100 in 1953. The first stays invested no matter who wins. The second owns stocks only while a Democrat is president and holds Treasury bills, or T-bills, the rest of the time. The third does the opposite, owning stocks only while a Republican is president.
+Here is what selling after an election would have cost. Start with $100 in 1953. If you stayed invested no matter who won, it grew to about $223,000 by the end of 2025. If you sold every time a Republican won the White House and bought back when a Democrat returned, you ended with about $39,000. If you did the opposite, selling every time a Democrat won, you ended with about $12,000. While out of stocks, the money earned interest in Treasury bills, or T-bills.
 
 {{chart:4}}
 
-The investor who ignored the election results finished with more than five times what either of the others did. The Democrats-only investor did better than the Republicans-only investor, but I don't think the gap says much about either party. The Republicans-only investor sat in T-bills through the long bull markets of the 1960s and 1990s and through the recovery that followed the 2008 crash, which began under a Republican president. Economists who have studied the pattern point largely to timing. Frightened voters tend to change parties after a crash, which is also when stocks are cheapest and future returns tend to be best.
+Selling after a Republican win cost less than selling after a Democratic win, but I don't think the gap says much about either party. Selling every time a Democrat won meant sitting in T-bills through the long bull markets of the 1960s and 1990s and through the recovery that followed the 2008 crash. Economists who have studied the pattern point largely to timing. Frightened voters tend to change parties after a crash, which is also when stocks are cheapest and future returns tend to be best.
 
 A move to cash also leaves you with a second decision. If stocks rise after you sell, what would persuade you to buy them back at a higher price? If they fall, would you buy while the headlines are getting worse? Those questions are worth answering while you still own the stocks.
 
