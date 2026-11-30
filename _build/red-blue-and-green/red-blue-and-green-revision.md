@@ -1,8 +1,8 @@
 # Red, Blue, and Green: The Conversation I Have Every Election Year
 
-In 2016 I was a new MBA cutting my teeth as a portfolio manager and analyst at a wealth management firm. On election night, as the returns turned toward Donald Trump, S&P 500 futures fell 5% overnight, the most the exchange allowed. Plenty of investors went to bed expecting a crash.
+On election night in 2016, I was early in my career as a portfolio manager. As the returns turned toward Donald Trump, S&P 500 futures fell 5% and plenty of investors went to bed expecting a crash. By the close the next afternoon, the S&P 500 was up 1.1%.
 
-By the close the next afternoon, the S&P 500 was up 1.1%. Investors didn't know everything the new administration would do, but the biggest unknown was gone. It was my first real lesson that the market tends to hate uncertainty more than it hates any single outcome. Four years later Joe Biden won and the S&P 500 rose 2.2% the next day, on its way to its best election week since 1932.
+Investors didn't know everything the new administration would do, but the biggest unknown was gone. It was my first real lesson that the market tends to hate uncertainty more than it hates any single outcome. Four years later Joe Biden won and the S&P 500 rose 2.2% the next day, on its way to its best election week since 1932.
 
 I've fielded some version of the same call every election since: the other party won, so shouldn't we get out of stocks until things settle down? It comes from Republicans and Democrats alike and I understand why they ask. If you're a year from retirement, a bad stretch in the market could reopen decisions you thought were settled: working longer, spending less, or drawing income from a smaller portfolio. But an election can change a great deal about the country without changing what you need your money to do. My answer starts with history.
 
