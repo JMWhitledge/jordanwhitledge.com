@@ -1,4 +1,8 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/downloads/the-long-view.pdf", "destination": "/long-view#get-the-poster", "permanent": false },
+    { "source": "/downloads/the-long-view.png", "destination": "/long-view#get-the-poster", "permanent": false }
+  ]
 }
