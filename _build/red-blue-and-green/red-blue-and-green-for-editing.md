@@ -46,6 +46,6 @@ When that call comes after the next election, I'll ask the same three questions 
 
 The answers start with cash flow: what your portfolio needs to produce, and when. When do you expect to retire? Are you still planning to help your daughter buy a house? A dollar you'll need next spring has a different job from one set aside for a cause twenty years from now. The first has to be there on time, while the second may need decades of growth just to keep its purchasing power.
 
-If your retirement date moved up, let's make sure the money for those first withdrawals is ready. If nothing has changed, ask what selling would help you do. The money you need next spring still needs to be there next spring. And the dollars set aside for twenty years from now still have twenty years of work ahead of them.
+If your retirement date moved up, make sure the money for those first withdrawals is ready. If nothing has changed, ask what selling would help you do. The money you need next spring still needs to be there next spring. And the dollars set aside for twenty years from now still have twenty years of work ahead of them.
 
 [For the curious: Congress muddies the comparison]
