@@ -428,15 +428,15 @@
   .credential:first-child::before { display:none; }
 
   /* ==================== FOOTER ==================== */
-  footer { padding:40px 40px 26px; background:var(--navy-deep); border-top:1px solid rgba(181,130,63,0.3); }
+  footer { padding:36px 40px 24px; background:var(--navy-deep); border-top:1px solid rgba(181,130,63,0.3); }
   .footer-inner { max-width:1200px; margin:0 auto; }
-  .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:40px; margin-bottom:24px; }
-  .footer-brand h4 { font-family:var(--heading); font-size:1.1rem; font-weight:500; color:var(--white); margin-bottom:10px; }
-  .footer-brand p { font-size:0.88rem; color:rgba(255,255,255,0.4); line-height:1.7; max-width:280px; }
-  .footer-links h5 { font-size:0.68rem; font-weight:500; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:18px; }
-  .footer-links ul { list-style:none; display:flex; flex-direction:column; gap:10px; }
-  .footer-links a { font-size:0.88rem; color:rgba(255,255,255,0.45); text-decoration:none; transition:color 0.3s; }
-  .footer-links a:hover { color:var(--white); }
+  .footer-top { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:20px 48px; margin-bottom:22px; }
+  .footer-name { font-family:var(--heading); font-size:1.1rem; font-weight:500; color:var(--white); margin-bottom:4px; }
+  .footer-tag { font-size:0.85rem; color:rgba(255,255,255,0.45); line-height:1.6; }
+  .footer-nav { display:flex; flex-wrap:wrap; gap:8px 24px; padding-top:4px; }
+  .footer-nav a { font-size:0.88rem; color:rgba(255,255,255,0.62); text-decoration:none; transition:color 0.3s; }
+  .footer-nav a:hover { color:var(--white); }
+  .footer-disclaimer { font-size:0.72rem; color:rgba(255,255,255,0.38); line-height:1.6; max-width:880px; margin-bottom:16px; }
   .footer-newsletter p { font-size:0.85rem; color:rgba(255,255,255,0.45); margin-bottom:14px; }
   .footer-newsletter-form { display:flex; gap:8px; }
   .footer-newsletter-form input {
@@ -451,12 +451,12 @@
     border-radius:3px; cursor:pointer;
   }
   .footer-bottom {
-    border-top:1px solid rgba(255,255,255,0.06); padding-top:28px;
+    border-top:1px solid rgba(255,255,255,0.06); padding-top:18px; gap:12px;
     display:flex; justify-content:space-between; align-items:center;
   }
-  .footer-bottom p { font-size:0.78rem; color:rgba(255,255,255,0.25); }
-  .footer-bottom a { color:rgba(255,255,255,0.25); text-decoration:none; }
-  .footer-bottom a:hover { color:rgba(255,255,255,0.5); }
+  .footer-bottom p { font-size:0.78rem; color:rgba(255,255,255,0.4); }
+  .footer-bottom a { color:rgba(255,255,255,0.4); text-decoration:none; }
+  .footer-bottom a:hover { color:rgba(255,255,255,0.7); }
 
   /* ==================== EDITORIAL PULL-QUOTE ==================== */
   .statement {
@@ -497,8 +497,6 @@
     .offerings-grid, .posts-grid, .worksheet-grid, .calc-grid, .talks-grid { grid-template-columns:1fr; gap:20px; }
     .lead-magnet { grid-template-columns:1fr; padding:36px 28px; }
     .lead-magnet-visual { display:none; }
-    .footer-grid { grid-template-columns:1fr 1fr; gap:28px 24px; }
-    .footer-brand { grid-column:1 / -1; }
     .nav-inner { padding:0 20px; height:72px; }
     .nav-name { font-size:1.3rem; }
     .nav-creds { font-size:0.8rem; }
@@ -514,7 +512,7 @@
     .writing-header, .resources-header { flex-direction:column; align-items:flex-start; gap:12px; }
     .newsletter-form, .lead-magnet-form { flex-direction:column; }
     .credentials-inner { flex-wrap:wrap; gap:12px 26px; }
-    .footer-bottom { flex-direction:column; gap:12px; text-align:center; }
+    .footer-bottom { flex-direction:column; align-items:flex-start; gap:6px; }
     .custom-talks { flex-direction:column; text-align:center; }
     .hero-buttons { flex-direction:column; }
   }
@@ -529,7 +527,7 @@
     .newsletter { padding:56px 24px; }
     .statement { padding:72px 24px; }
     .credentials { padding:28px 24px; }
-    footer { padding:48px 24px 32px; }
+    footer { padding:32px 20px 24px; }
     .lead-magnet { padding:32px 24px; }
     .talk-card { padding:24px 22px; }
     .talk-card h3 { font-size:1.15rem; }
@@ -545,8 +543,6 @@
     .book-grid .calc-card h5 { font-size:0.9rem; }
     .talk-card > p { font-size:0.9rem; margin-bottom:16px; }
     /* Footer: 2-up link columns instead of a tall single stack */
-    .footer-grid { grid-template-columns:1fr 1fr; gap:28px 20px; }
-    .footer-brand, .footer-newsletter { grid-column:1 / -1; }
   }
 
   body.subpage { padding-top: 85px; }
