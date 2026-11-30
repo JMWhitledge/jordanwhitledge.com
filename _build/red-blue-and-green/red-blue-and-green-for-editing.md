@@ -36,15 +36,15 @@ It helps to remember why we own stocks in the first place. Each share is a piece
 
 ## What an election should change
 
-Elections can lead to policies that change what we should own. Suppose a change in Medicare reimbursement squeezes the hospital company where you work, whose stock also makes up a large share of your savings. One policy now presses on your paycheck and your portfolio at once. That's a reason to look at how much of the stock you hold and whether you have enough cash if your income drops.
+Elections can lead to policies that change what you should own. Suppose a change in Medicare reimbursement squeezes the hospital company where you work, whose stock also makes up a large share of your savings. One policy now presses on your paycheck and your portfolio at once. That's a reason to look at how much of the stock you hold and whether you have enough cash if your income drops.
 
-When that call comes after the next election, I'll ask the same three questions I ask at any review:
+After an election, the questions worth asking are the same ones I use at any portfolio review:
 
 1. Has something changed about what you own?
 2. Has something changed about what you need from your portfolio?
 3. Has something changed about when you'll need it?
 
-The answers start with cash flow: what your portfolio needs to produce, and when. When do you expect to retire? Are you still planning to help your daughter buy a house? A dollar you'll need next spring has a different job from one set aside for a cause twenty years from now. The first has to be there on time, while the second may need decades of growth just to keep its purchasing power.
+The answers start with cash flow: what your portfolio needs to produce, and when. When do you expect to retire? Are you planning to help a child buy a house? A dollar you'll need next spring has a different job from one set aside for a cause twenty years from now. The first has to be there on time, while the second may need decades of growth just to keep its purchasing power.
 
 If your retirement date moved up, make sure the money for those first withdrawals is ready. If nothing has changed, ask what selling would help you do. The money you need next spring still needs to be there next spring. And the dollars set aside for twenty years from now still have twenty years of work ahead of them.
 
