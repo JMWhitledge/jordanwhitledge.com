@@ -51,7 +51,7 @@ def put(ws, r, c, v, font=BODY, fmt=None):
 ws = wb.active; ws.title = 'README'
 ws.column_dimensions['A'].width = 24; ws.column_dimensions['B'].width = 110
 put(ws, 1, 1, 'The Long View: data behind the poster', TITLE)
-put(ws, 2, 1, 'Jordan M. Whitledge · jordanwhitledge.com · Data through December 31, 2025', NOTE)
+put(ws, 2, 1, 'Jordan M. Whitledge · JordanWhitledge.com · Data through December 31, 2025', NOTE)
 info = [
     ('Purpose', 'Backup for every figure on "What $1,000 did across 98 years of markets." Each number on the poster can be traced to a cell here.'),
     ('How to read it', 'Blue text = source data entered as published. Black text = formulas built on that data. Green text = links to another tab. The yellow cell on Annual Returns (60/40 stock weight) is the one assumption.'),

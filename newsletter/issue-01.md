@@ -60,11 +60,11 @@ Good things come to those who start.
 Jordan
 
 Jordan M. Whitledge, CFA®, CFP®
-[jordanwhitledge.com](https://www.jordanwhitledge.com)
+[JordanWhitledge.com](https://www.jordanwhitledge.com)
 
 ---
 
-*You're receiving this because you subscribed to The Whitledge Brief at jordanwhitledge.com. The content is for educational purposes only and reflects Jordan M. Whitledge's personal views. It does not constitute personalized financial, investment, tax, or legal advice. Subscribing does not create an advisory relationship.*
+*You're receiving this because you subscribed to The Whitledge Brief at JordanWhitledge.com. The content is for educational purposes only and reflects Jordan M. Whitledge's personal views. It does not constitute personalized financial, investment, tax, or legal advice. Subscribing does not create an advisory relationship.*
 
 ---
 
@@ -72,7 +72,7 @@ Jordan M. Whitledge, CFA®, CFP®
 
 - [ ] Essay published at `/the-brief/<slug>` (from `the-brief/_TEMPLATE.html`) and linked from `the-brief.html`
 - [ ] Update `the-brief.html`: it still says the Brief "launches soon"
-- [ ] Sending address: authenticate `jordanwhitledge.com` in Kit (Settings → Email → domain) so mail comes from your domain, not a Gmail/iCloud address. Biggest single deliverability lever.
+- [ ] Sending address: authenticate `JordanWhitledge.com` in Kit (Settings → Email → domain) so mail comes from your domain, not a Gmail/iCloud address. Biggest single deliverability lever.
 - [ ] If your firm's compliance policy covers your outside communications, clear the email and essay with them before sending.
 - [ ] Send a test to yourself in Gmail and on iPhone Mail. Click the button.
 - [ ] Send Tuesday to Thursday, early morning Central.

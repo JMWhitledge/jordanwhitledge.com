@@ -50,7 +50,7 @@ def apply(h, kind):
         sub('<span>Common Sense Finance, Uncommon Wealth</span></div>',
             '<span>Common Sense Finance, Uncommon Wealth</span><span class="pt-cred">' + CRED + '</span></div>')
         sub('</footer>\n<div class="pt-hide">',
-            '  <div class="pt-site"><b>Jordan M. Whitledge</b><span>jordanwhitledge.com</span></div>\n</footer>\n<div class="pt-hide">')
+            '  <div class="pt-site"><b>Jordan M. Whitledge</b><span>JordanWhitledge.com</span></div>\n</footer>\n<div class="pt-hide">')
     else:
         sub("</style></head><body>", common + """.sv-top .pt-eyebrow::after{content:'';display:block;width:36px;height:2px;background:var(--gold);margin-top:10px}
 .sv-mid .pt-sub{color:var(--charcoal)}
@@ -61,5 +61,5 @@ def apply(h, kind):
 .sv-brand span.site{font-size:15px;color:var(--gold-light);letter-spacing:.04em}
 </style></head><body>""")
         sub('<div class="sv-brand"><b>Jordan M. Whitledge</b><span>Common Sense Finance, Uncommon Wealth</span></div>',
-            '<div class="sv-brand"><div><b>Jordan M. Whitledge</b><span class="cred">' + CRED + '</span></div><span class="site">jordanwhitledge.com</span></div>')
+            '<div class="sv-brand"><div><b>Jordan M. Whitledge</b><span class="cred">' + CRED + '</span></div><span class="site">JordanWhitledge.com</span></div>')
     return h
