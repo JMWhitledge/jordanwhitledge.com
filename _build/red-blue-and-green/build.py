@@ -11,10 +11,10 @@ SLUG = 'red-blue-and-green'
 TITLE = 'Red, Blue, and Green'
 DEK = 'The Conversation I Have Every Election Year'
 DESCRIPTION = ('Letting politics drive your portfolio is a costly mistake under either party. '
-               'What a century of stock returns under both parties shows, and what should change after an election.')
+               'What seven decades of stock returns under both parties show, and what should change after an election.')
 CATEGORY = 'Investing Philosophy'
-DATE_ISO = None            # e.g. '2026-12-05'. None keeps the page in draft (noindex, "Draft" in the byline).
-DATE_LABEL = 'Draft'       # e.g. 'December 2026'
+DATE_ISO = '2026-11-30'            # e.g. '2026-12-05'. None keeps the page in draft (noindex, "Draft" in the byline).
+DATE_LABEL = 'November 2026'       # e.g. 'December 2026'
 ISSUE = 'No. 2'
 
 ROOT = '../..'
