@@ -13,14 +13,17 @@ The site positions Jordan as an **educator and thought leader**, not as someone 
 
 ## Brand specs
 
-**Colors** (CSS vars used throughout):
-- `--navy: #1B2A4A` · `--navy-deep: #111D33`
-- `--gold: #C5A55A` · `--gold-light: #E8D5A3` · `--gold-hover: #B8943D`
-- `--warm-gray: #F5F3EF` · `--charcoal: #2D2D2D` · `--slate: #6B6B6B`
+**Source of truth:** the live site is a static site on Vercel (main branch deploys), and `styles.css` `:root` holds the current tokens. Check it before styling anything new; the values below mirror it as of Nov 2026.
 
-**Fonts** (loaded via Squarespace Site Styles, not in block files):
-- `'Playfair Display', Georgia, serif` — headings, wordmark. Weight 400 for elegant; 500 for emphasis.
-- `'DM Sans', sans-serif` — body, UI, buttons. Weights 300–600.
+**Colors** (CSS vars used throughout):
+- `--navy: #1B2A4A` · `--navy-deep: #111D33` · `--navy-light: #243658`
+- `--gold: #B5823F` · `--gold-light: #D6AF72` · `--gold-hover: #916835`
+- `--paper: #F8F3EA` (page background) · `--warm-gray: #ECE2CE` · `--charcoal: #46403A` · `--slate: #6F675C`
+
+**Fonts** (Google Fonts, loaded in each page head):
+- `'Newsreader', Georgia, serif` — headings, wordmark, essays (`--heading`, `--essay`).
+- `'Source Sans 3', sans-serif` — body, UI, buttons (`--body`).
+- The earlier Playfair Display / DM Sans / #C5A55A system is retired; don't use it.
 
 **Brand element:** thin gold rule (1–2px tall, 36–48px wide) under section titles and the nav wordmark. Ties the design system together — use it.
 
@@ -61,7 +64,7 @@ CLAUDE.md                                  This file
 - **Email:** `jordan.whitledge@icloud.com` — placeholder until iCloud+ Custom Email Domain routes `jordan@jordanwhitledge.com` to his iCloud inbox. When set up, swap one `mailto:` line in `11-contact.html` and the preview footer.
 - **LinkedIn:** `https://www.linkedin.com/in/jordanwhitledge/`
 - **Calculators:** **deferred to v2.** Resources page in v1 is just the lead magnet. The Fee Impact prototype is preserved in `blocks/_v2-deferred/`. URL pattern reserved as `/calculators/<slug>` for when v2 happens.
-- **Nav:** Option B — utility credential strip on top (`CFA® · CFP® · MBA · Adjunct Professor of Economics`) + clean Playfair 400 wordmark with 36px gold accent rule. Auto-hides utility strip on mobile (≤768px).
+- **Nav:** Option B — utility credential strip on top (`CFA® · CFP® · MBA · Adjunct Professor of Economics`) + clean serif wordmark with 36px gold accent rule. Auto-hides utility strip on mobile (≤768px).
 ## Outstanding work
 
 v1 site is content-complete. Remaining items are user-side (assets, page creation in Squarespace) — see "Pending user input" below.
@@ -101,5 +104,5 @@ Jordan is actively planning to move off Squarespace.
 - **Hero H1:** **stays "Common Sense Finance. Uncommon Wealth."** — brand equity beats category-generic critique. Don't change.
 - **"Most financial advice is sold, not taught. I take the opposite approach."** — relocate from About bio to the **About page H1** (or as a pull-quote/subhead on the About section of homepage). Too good a line to keep buried.
 - **Reading list strategy:** dedicated /reading page (not on homepage scroll), heavily linked from About + Brief contexts.
-- **Nav treatment:** keep Option B (utility credential strip + clean Playfair wordmark with gold accent rule).
-- **Brand tagline "Good things come to those who start.":** wired into the newsletter section as an italic Playfair lead-in above the eyebrow. Lives in `blocks/04-home-newsletter.html` and the design reference newsletter section. In v2 consider expanding placement (footer signature, About page, etc.) once the line proves itself in context.
+- **Nav treatment:** keep Option B (utility credential strip + clean serif wordmark with gold accent rule).
+- **Brand tagline "Good things come to those who start.":** wired into the newsletter section as an italic serif lead-in above the eyebrow. Lives in `blocks/04-home-newsletter.html` and the design reference newsletter section. In v2 consider expanding placement (footer signature, About page, etc.) once the line proves itself in context.

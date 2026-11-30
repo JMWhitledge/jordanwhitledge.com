@@ -1,8 +1,8 @@
 <!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Source+Sans+3:wght@400;500;600&display=block" rel="stylesheet">
 <style>
-:root{--navy:#1B2A4A;--navy-deep:#111D33;--gold:#C5A55A;--gold-light:#E8D5A3;--gold-hover:#B8943D;--charcoal:#2D2D2D;--slate:#6B6B6B;--paper:#F5F3EF;
---heading:'Playfair Display',Georgia,serif;--essay:'Playfair Display',Georgia,serif;--body:'DM Sans',sans-serif;}
+:root{--navy:#1B2A4A;--navy-deep:#111D33;--gold:#B5823F;--gold-light:#D6AF72;--gold-hover:#916835;--charcoal:#46403A;--slate:#6F675C;--paper:#F8F3EA;
+--heading:'Newsreader',Georgia,serif;--essay:'Newsreader',Georgia,serif;--body:'Source Sans 3',sans-serif;}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--paper)}
 body{width:2000px;font-family:var(--body);color:var(--charcoal);-webkit-font-smoothing:antialiased}
@@ -19,15 +19,15 @@ body{width:2000px;font-family:var(--body);color:var(--charcoal);-webkit-font-smo
 .pt-sec{margin-top:20px;padding-top:15px;border-top:1px solid var(--lv-rule)}
 .pt-sec:first-child{margin-top:0;padding-top:0;border-top:0}
 .pt-sub{font-size:15px;margin-top:3px}
-.pt-col{--lv-rule:rgba(45,45,45,0.09)}
+.pt-col{--lv-rule:rgba(70,64,58,0.10)}
 .pt-foot{padding:0 44px 28px;font-size:12.5px;line-height:1.5;color:var(--slate)}
 .pt-foot p{margin-top:5px}
-.pt-foot p:first-child{border-top:1px solid rgba(45,45,45,0.12);padding-top:12px;margin-top:0}
+.pt-foot p:first-child{border-top:1px solid rgba(70,64,58,0.14);padding-top:12px;margin-top:0}
 .pt-foot strong{color:var(--charcoal);font-weight:600}
 .pt-hide{display:none}
 </style>
 <style>
-  .lv { --s-st:#1B2A4A; --s-bal:#B8943D; --s-bd:#4A7FA8; --s-bl:#A08C6E; --s-inf:#A23B2A; --lv-rule:rgba(45,45,45,0.09); --lv-band:rgba(45,45,45,0.05); color:var(--charcoal); }
+  .lv { --s-st:#1B2A4A; --s-bal:#B5823F; --s-bd:#4A7FA8; --s-bl:#9A9A9A; --s-inf:#A23B2A; --lv-rule:rgba(70,64,58,0.10); --lv-band:rgba(70,64,58,0.055); color:var(--charcoal); }
   .lv-wrap { max-width:1180px; margin:0 auto; padding:0 40px; }
   .lv-head { padding:64px 0 36px; }
   .lv-head .section-label { margin-bottom:10px; }
@@ -92,7 +92,7 @@ h1,h2,h3,b{font-variant-numeric:lining-nums}
 .pt-body h2::after{content:'';display:block;width:36px;height:2px;background:var(--gold);margin:9px 0 2px}
 .pt-sec{margin-top:26px;padding-top:20px}
 .pt-sub{color:var(--charcoal)}
-.pt-site{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(45,45,45,0.12);margin-top:12px;padding-top:12px}
+.pt-site{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(70,64,58,0.14);margin-top:12px;padding-top:12px}
 .pt-site b{font-family:var(--heading);font-weight:400;font-size:17px;color:var(--navy)}
 .pt-site span{font-size:14px;color:var(--gold-hover);letter-spacing:.04em}
 </style></head><body>
@@ -133,7 +133,7 @@ h1,h2,h3,b{font-variant-numeric:lining-nums}
       <ul class="lv-legend">
         <li><i class="bar" style="background:var(--s-st)"></i>Bull market</li>
         <li><i class="bar" style="background:var(--s-inf)"></i>Bear market (20% or more)</li>
-        <li><i class="bar" style="background:rgba(45,45,45,0.10)"></i>Recession</li>
+        <li><i class="bar" style="background:rgba(70,64,58,0.12)"></i>Recession</li>
       </ul>
       <div class="lv-chart" id="lv-cycles"></div>
       <p class="lv-fine">S&amp;P 500 price, without dividends, on a log scale, so gains here run smaller than in the growth chart above, which reinvests dividends. Each bull market climbs from the prior low and each bear market falls from the prior high, so every shape starts at zero. Bulls of four years or more are labeled with length, total gain, and yearly pace. Years to recover run from the peak until the index closed back at that level. With dividends reinvested, recoveries came sooner.</p>
