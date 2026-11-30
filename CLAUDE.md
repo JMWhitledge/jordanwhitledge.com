@@ -88,7 +88,7 @@ Explicitly cut from v1 scope. Revisit after launch when analytics show what visi
 - **Conversion focus** — pick newsletter as the single primary CTA across the entire site.
 - **Newsletter archive** displayed on-site (read 3 past issues before subscribing).
 - **Replace "What You'll Find" feature grid** with actual editorial content (essay excerpt, reader quote).
-- **Reading list promotion** — instead of putting on homepage scroll (would bloat it), heavily link from (a) one editorial line in About: "*See the full list of 21 books I recommend most*", and (b) "From the reading list" sidebar/footnote on Brief articles when relevant.
+- **Reading list promotion** — instead of putting on homepage scroll (would bloat it), heavily link from (a) one editorial line in About: "*See the full list of books I recommend most*", and (b) "From the reading list" sidebar/footnote on Brief articles when relevant.
 - **Split Resources** into "Free Tools" (no gate, trust-building) vs "Get the Guide" (email-gated).
 
 ## v2 platform direction (in motion)
