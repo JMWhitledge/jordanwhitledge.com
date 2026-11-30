@@ -18,7 +18,7 @@ The White House has changed hands ten times since 1953 and the long stretches of
 
 {{chart:2}}
 
-Every president since Hoover has watched the market fall at least 16% on his watch. In 2020 the S&P 500 fell about 34% in five weeks, then finished the year up about 18%.
+Every president since Eisenhower has watched the market fall at least 16% on his watch. In 2020 the S&P 500 fell about 34% in five weeks, then finished the year up about 18%.
 
 ## What it costs to sit out
 

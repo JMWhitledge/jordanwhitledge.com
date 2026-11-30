@@ -101,16 +101,16 @@ def chart_growth():
 
 # ---------- Chart 2: worst peak-to-trough decline in each presidency (daily S&P 500 closes) ----------
 def chart_losses():
-    dd = json.load(open('presidential_drawdowns_daily.json'))
+    dd = [x for x in json.load(open('presidential_drawdowns_daily.json')) if x[2] >= f'{GROWTH_START}']
     short = {'Franklin Roosevelt': 'F. Roosevelt', 'George H.W. Bush': 'G.H.W. Bush', 'George W. Bush': 'G.W. Bush'}
-    s = S(720, 318, 'Largest peak-to-trough decline in the S&P 500 during each presidency, Hoover through 2025')
-    x0, x1, zero, sc = 48, 712, 14, 2.45
-    for k in (0, -20, -40, -60, -80):
+    s = S(720, 318, 'Largest peak-to-trough decline in the S&P 500 during each presidency, Eisenhower through 2025')
+    x0, x1, zero, sc = 48, 712, 14, 3.6
+    for k in (0, -20, -40, -60):
         yy = zero - k * sc
         s.l(x0, yy, x1, yy, CHAR if k == 0 else GRID, 1.2 if k == 0 else 1)
         s.t(x0 - 6, yy + 4, f'{k}%', 12, SLATE, 'end')
     slot = (x1 - x0) / len(dd)
-    ly = zero + 90 * sc + 14
+    ly = zero + 60 * sc + 14
     for i, (nm, party, start, end, val, pk, tr) in enumerate(dd):
         cx = x0 + slot * (i + 0.5); h = -val * 100 * sc; c = PC[party]
         a, b = int(start[:4]), int(end[:4])
@@ -128,9 +128,9 @@ def chart_losses():
 # ---------- Chart 3: Congress ----------
 def chart_congress():
     order = [('D', 'D'), ('D', 'R'), ('D', 'Split'), ('R', 'D'), ('R', 'R'), ('R', 'Split')]
-    gmap = {(g['president'], g['congress']): g['returns'] for g in groups}
+    gmap = {(g['president'], g['congress']): [r for r in g['returns'] if r[0] >= GROWTH_START] for g in groups}
     cn = {'D': 'Democratic Congress', 'R': 'Republican Congress', 'Split': 'Split Congress'}
-    s = S(720, 262, 'Average annual stock return by White House and congressional control, 1933 through 2025')
+    s = S(720, 262, 'Average annual stock return by White House and congressional control, 1953 through 2025')
     bx, ppx = 318, 15.5
     y = 8
     for pres, cong in order:
@@ -192,7 +192,7 @@ FIGS = {
     2: ('Both parties have presided over losses', 'Largest peak-to-trough fall in the S&P 500 during each presidency, daily closes, dividends included',
         legend([('Democratic president', BLUE), ('Republican president', RED)]), chart_losses(),
         'Measured from the close before each inauguration through the day before the next, using actual inauguration dates. Total return, dividends included. The current term runs through 2025. Data: S&P 500 and S&P 500 Total Return daily closes via Yahoo Finance; dividends before 1988 from Robert Shiller.'),
-    3: ('Congress muddies the comparison', 'Average calendar-year stock total return by White House and congressional control, 1933 through 2025',
+    3: ('Congress muddies the comparison', 'Average calendar-year stock total return by White House and congressional control, 1953 through 2025',
         '', chart_congress(),
         'Lighter bars rest on fewer than 10 years of data. Split Congress means the House and Senate were controlled by different parties. 2001-02 is omitted because Senate control changed mid-Congress.'),
     4: ('Selling after an election cost money, whichever party won', '$100 invested at the start of 1953, value at the end of 2025. Money out of stocks earned interest in Treasury bills.',
