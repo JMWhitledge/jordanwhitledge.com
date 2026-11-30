@@ -8,7 +8,7 @@ I've fielded some version of the same call every election since: the other party
 
 ## What history shows
 
-History has rewarded patience after elections. Since 1952, the S&P 500 has been higher a year after Election Day in 30 of 37 presidential and midterm elections, with a median gain of about 13%, not counting dividends. Earnings and economic growth answer to far more than one person in the White House. Policy also moves slowly, through Congress and the courts.
+History has rewarded patience after elections. Since 1952, the S&P 500 has been higher a year after Election Day in 32 of 37 presidential and midterm elections, with a median gain of about 16%, including dividends. Earnings and economic growth answer to far more than one person in the White House. Policy also moves slowly, through Congress and the courts.
 
 {{chart:1}}
 
@@ -16,7 +16,7 @@ The White House has changed hands ten times since 1953 and the long stretches of
 
 {{chart:2}}
 
-Every president since Hoover has seen the market fall at least 17% while in office. In 2020 the S&P 500 fell about 34% in five weeks, then finished the year up about 16%.
+Every president since Hoover has seen the market fall at least 16% while in office. In 2020 the S&P 500 fell about 34% in five weeks, then finished the year up about 18%.
 
 ## What it costs to sit out
 

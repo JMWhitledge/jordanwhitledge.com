@@ -1,4 +1,8 @@
-"""Recompute presidential_drawdowns_daily.json (chart 2).
+"""NOTE: the chart now uses total return (dividends included). presidential_drawdowns_daily.json was rebuilt from a daily
+total-return series: ^SP500TR from 1988, and before 1988 daily ^GSPC prices plus Shiller monthly dividends (D/252 per day).
+The price-only method below is kept for reference.
+
+Recompute presidential_drawdowns_daily.json (chart 2).
 Largest peak-to-trough decline in the S&P 500 price index (daily closes) within each presidency,
 starting from the last close before inauguration and ending the day before the next one (current term: through 2025-12-31).
 Source: S&P 500 daily closes (^GSPC) from Yahoo Finance. Run:  python3 drawdowns.py <yahoo_chart_json>
