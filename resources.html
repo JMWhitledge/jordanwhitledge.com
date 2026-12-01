@@ -13,7 +13,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Resources | Jordan M. Whitledge</title>
-<meta name="description" content="Free resources from Jordan M. Whitledge: The Long View market-history chart, the Where Good Advice Earns Its Keep checklist, and a recommended reading list.">
+<meta name="description" content="Free resources from Jordan M. Whitledge: the Where Good Advice Earns Its Keep checklist, The Long View and asset class returns charts, and a recommended reading list.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Resources | Jordan M. Whitledge">
 <meta property="og:description" content="Evidence-based writing, speaking, and teaching on investing, financial planning, and making smarter decisions with money.">
@@ -60,13 +60,30 @@
 }
 </script>
 <style>
-  .lv-feature { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:36px; align-items:center; text-decoration:none; color:inherit; background:var(--white); border:1px solid rgba(70,64,58,0.12); padding:24px; transition:box-shadow .2s, transform .2s; }
-  .lv-feature:hover { box-shadow:0 14px 36px rgba(17,29,51,0.12); transform:translateY(-2px); }
-  .lv-feature img { width:100%; height:auto; display:block; border:1px solid rgba(70,64,58,0.12); }
-  .lv-feature h4 { font-family:var(--heading); font-weight:500; color:var(--navy); font-size:1.6rem; margin:6px 0 10px; }
-  .lv-feature p { line-height:1.65; margin-bottom:14px; }
-  .lv-feature .time { font-size:0.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold); font-weight:600; }
-  @media (max-width:760px) { .lv-feature { grid-template-columns:1fr; gap:18px; padding:16px; } }
+  /* Resources: one header, two sections, one card style, one list style */
+  .rs-head { padding:80px 40px 8px; background:var(--warm-gray); }
+  .rs-guides { padding:40px 40px 88px; background:var(--warm-gray); }
+  .rs-guides h2, .rs-reading h2 { font-family:var(--heading); font-weight:500; color:var(--navy); font-size:clamp(1.5rem,2.4vw,1.9rem); margin-bottom:8px; }
+  .rs-guides h2::after, .rs-reading h2::after { content:''; display:block; width:40px; height:2px; background:var(--gold); margin-top:12px; }
+  .rs-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; margin-top:32px; }
+  .rs-card { display:flex; flex-direction:column; text-decoration:none; color:inherit; background:var(--white); border:1px solid rgba(70,64,58,0.12); transition:box-shadow .2s, transform .2s; }
+  .rs-card:hover { box-shadow:0 14px 36px rgba(17,29,51,0.12); transform:translateY(-2px); }
+  .rs-card img { display:block; width:100%; height:auto; aspect-ratio:900/518; object-fit:cover; object-position:top; border-bottom:1px solid rgba(70,64,58,0.12); }
+  .rs-card div { padding:20px 22px 24px; display:flex; flex-direction:column; flex:1; }
+  .rs-tag { font-size:0.74rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold-hover); font-weight:600; }
+  .rs-card h3 { font-family:var(--heading); font-weight:500; color:var(--navy); font-size:1.3rem; line-height:1.3; margin:8px 0 10px; }
+  .rs-card p { font-size:0.95rem; line-height:1.6; color:var(--charcoal); margin-bottom:16px; flex:1; }
+  .rs-reading { padding:80px 40px 96px; background:var(--paper); }
+  .rs-reading .section-subtitle { margin-bottom:12px; }
+  .rs-cat { margin-top:44px; }
+  .rs-cat h3 { font-family:var(--heading); font-weight:500; font-size:1.2rem; color:var(--navy); padding-bottom:10px; border-bottom:1px solid rgba(27,42,74,0.25); }
+  .rs-books { list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 40px; }
+  .rs-books li { padding:18px 0; border-bottom:1px solid rgba(70,64,58,0.12); }
+  .rs-books b { display:block; font-family:var(--heading); font-weight:500; font-size:1.05rem; color:var(--navy); line-height:1.35; }
+  .rs-books i { display:block; font-size:0.85rem; color:var(--gold-hover); margin:2px 0 6px; }
+  .rs-books span { display:block; font-size:0.9rem; line-height:1.55; color:var(--slate); }
+  @media (max-width:960px) { .rs-cards { grid-template-columns:1fr; max-width:560px; } .rs-books { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:600px) { .rs-head, .rs-guides, .rs-reading { padding-left:16px; padding-right:16px; } .rs-head .container, .rs-guides .container, .rs-reading .container { padding:0; } .rs-books { grid-template-columns:1fr; } }
 </style>
 </head>
 <body class="subpage">
@@ -88,105 +105,87 @@
     </button>
   </div>
 </nav>
-<!-- ===================== LEAD MAGNET ===================== -->
-<section style="background:var(--navy-deep); padding:80px 40px;">
+<!-- ===================== RESOURCES ===================== -->
+<section class="rs-head">
   <div class="container">
-    <div class="section-label reveal">Free Guide</div>
-    <h1 class="section-title reveal" style="margin-bottom:36px; color:var(--white);">Start with the checklist.</h1>
-    <div class="lead-magnet reveal" style="background:transparent; padding:0;">
-      <div>
-        <div class="lead-magnet-badge">Free for subscribers</div>
-        <h3>Where Good Advice Earns Its Keep</h3>
-        <p>Twenty questions to ask of any financial plan, whether you work with an advisor or manage your own money. Built on Vanguard's research on what good advice is worth, and it starts where that research finds the most value: behavior.</p>
-        <p style="font-size:0.92rem; color:rgba(255,255,255,0.72); margin:4px 0 18px; max-width:34em;">Two pages, print-ready. Subscribe to The Brief and download it right away.</p>
-        <a href="/advice-checklist" class="btn-primary">Get the checklist &rarr;</a>
-      </div>
-      <div class="lead-magnet-visual">
-        <a href="/advice-checklist" aria-label="Get the checklist" style="display:block; max-width:340px; width:100%; box-shadow:0 18px 48px rgba(0,0,0,0.35);"><img src="/images/advice-checklist-preview.jpg" width="1632" height="2112" alt="Page one of the checklist Where Good Advice Earns Its Keep." loading="lazy" style="display:block; width:100%; height:auto;"></a>
-      </div>
+    <div class="section-label reveal">Resources</div>
+    <h1 class="section-title reveal">Free tools for clearer financial decisions.</h1>
+    <p class="section-subtitle reveal">A checklist, two charts, and the books I recommend most often. The checklist and The Long View poster come free with a subscription to The Whitledge Brief.</p>
+  </div>
+</section>
+
+<section class="rs-guides" id="guides">
+  <div class="container">
+    <h2 class="reveal">Guides and charts</h2>
+    <div class="rs-cards">
+      <a href="/advice-checklist" class="rs-card reveal">
+        <img src="/images/advice-checklist-thumb.jpg" width="900" height="518" alt="The top of the checklist Where good advice earns its keep, with its opening and first questions." loading="lazy">
+        <div><span class="rs-tag">Checklist &middot; Free for subscribers</span><h3>Where good advice earns its keep</h3><p>Twenty questions to ask of any financial plan, whether you work with an advisor or manage your own money.</p><span class="card-link">Get the checklist &rarr;</span></div>
+      </a>
+      <a href="/long-view" class="rs-card reveal">
+        <img src="/images/long-view-thumb.jpg" width="900" height="518" alt="Preview of The Long View chart: growth of $1,000 across 98 years of markets." loading="lazy">
+        <div><span class="rs-tag">Chart &middot; Free for subscribers</span><h3>The Long View</h3><p>What $1,000 did across 98 years of markets: stocks, bonds, cash, inflation, valuations, and every bull and bear market since 1928.</p><span class="card-link">See the chart &rarr;</span></div>
+      </a>
+      <a href="/asset-class-returns" class="rs-card reveal">
+        <img src="/images/asset-class-returns-thumb.jpg" width="900" height="518" alt="Preview of A quarter century of winners and losers: eight asset classes and a 60/40 portfolio ranked by return each year from 2001 to 2025." loading="lazy">
+        <div><span class="rs-tag">Interactive chart &middot; Free</span><h3>A quarter century of winners and losers</h3><p>Eight asset classes and a simple 60/40 portfolio, ranked by return every year for 25 years, with the cost of chasing last year&rsquo;s winner.</p><span class="card-link">See the chart &rarr;</span></div>
+      </a>
     </div>
   </div>
 </section>
-<!-- ===================== RESOURCES ===================== -->
-<section class="resources" id="resources">
+
+<section class="rs-reading" id="reading">
   <div class="container">
-    <div class="resources-header">
-      <div>
-        <div class="section-label reveal">Resources</div>
-        <h2 class="section-title reveal">Charts and reading.</h2>
-      </div>
+    <h2 class="reveal">The reading list</h2>
+    <p class="section-subtitle reveal">The books I recommend most often to students, readers, and anyone who wants to think more clearly about investing, planning, and financial decision-making.</p>
+
+    <div class="rs-cat reveal">
+      <h3>Investing and markets</h3>
+      <ul class="rs-books">
+        <li><b>The Little Book of Common Sense Investing</b><i>John C. Bogle</i><span>The case for index investing, from the man who invented it.</span></li>
+        <li><b>A Random Walk Down Wall Street</b><i>Burton Malkiel</i><span>Why markets are efficient and what that means for your portfolio.</span></li>
+        <li><b>The Four Pillars of Investing</b><i>William Bernstein</i><span>Theory, history, psychology, and business of investing, all in one.</span></li>
+        <li><b>Winning the Loser's Game</b><i>Charles Ellis</i><span>Why not losing is more important than winning.</span></li>
+        <li><b>Stocks for the Long Run</b><i>Jeremy Siegel</i><span>The data behind long-term equity investing.</span></li>
+        <li><b>The Most Important Thing</b><i>Howard Marks</i><span>Risk, cycles, and second-level thinking from one of the great memo writers.</span></li>
+        <li><b>Where Are the Customers&rsquo; Yachts?</b><i>Fred Schwed Jr.</i><span>A 1940 send-up of Wall Street that still reads like today&rsquo;s news.</span></li>
+        <li><b>Expected Returns</b><i>Antti Ilmanen</i><span>The deep reference on what drives long-run returns across asset classes.</span></li>
+        <li><b>How to Retire</b><i>Christine Benz</i><span>Twenty experts on spending, health, purpose, and the rest of retirement.</span></li>
+      </ul>
     </div>
 
-    <!-- Charts -->
-    <div style="margin-bottom:64px;">
-      <h3 class="section-title reveal" style="font-size:clamp(1.6rem,2.6vw,2.1rem); margin-top:8px;">Charts worth keeping.</h3>
-      <p class="section-subtitle reveal" style="margin-bottom:32px;">Long-run market history on one page, fully sourced.</p>
-      <a href="/long-view" class="lv-feature reveal">
-        <img src="/images/long-view-thumb.jpg" width="900" height="518" alt="Preview of The Long View chart: growth of $1,000 across 98 years of markets." loading="lazy">
-        <div>
-          <div class="time">Chart · Free PDF</div>
-          <h4>The Long View</h4>
-          <p>What $1,000 did across 98 years of markets: stocks, bonds, cash, inflation, valuations, and every bull and bear market since 1928.</p>
-          <span class="card-link">See the chart →</span>
-        </div>
-      </a>
-      <a href="/asset-class-returns" class="lv-feature reveal" style="margin-top:24px;">
-        <img src="/images/asset-class-returns-thumb.jpg" width="900" height="518" alt="Preview of A quarter century of winners and losers: eight asset classes and a 60/40 portfolio ranked by return each year from 2001 to 2025." loading="lazy">
-        <div>
-          <div class="time">Chart · Interactive · Free PDF</div>
-          <h4>A quarter century of winners and losers</h4>
-          <p>Eight asset classes and a simple 60/40 portfolio, ranked by return every year for 25 years, with the cost of chasing last year&rsquo;s winner.</p>
-          <span class="card-link">See the chart →</span>
-        </div>
-      </a>
+    <div class="rs-cat reveal">
+      <h3>Behavioral finance and decision-making</h3>
+      <ul class="rs-books">
+        <li><b>Thinking, Fast and Slow</b><i>Daniel Kahneman</i><span>The book that explains why smart people make bad financial decisions.</span></li>
+        <li><b>The Psychology of Money</b><i>Morgan Housel</i><span>Your relationship with money matters more than your IQ.</span></li>
+        <li><b>Nudge</b><i>Thaler &amp; Sunstein</i><span>Small design changes that lead to better financial decisions.</span></li>
+        <li><b>The Behavior Gap</b><i>Carl Richards</i><span>Why investors earn less than their investments, told in simple sketches.</span></li>
+        <li><b>Fooled by Randomness</b><i>Nassim Nicholas Taleb</i><span>Why we mistake luck for skill, and noise for signal.</span></li>
+        <li><b>Influence</b><i>Robert Cialdini</i><span>The levers of persuasion, and how to notice when they are pulled on you.</span></li>
+      </ul>
     </div>
 
-    <!-- Reading List (folded into Resources) -->
-    <div id="reading" style="margin-top:88px; padding-top:56px; border-top:1px solid rgba(27,42,74,0.08);">
-      <div class="section-label reveal">The Reading List</div>
-      <h3 class="section-title reveal" style="font-size:clamp(1.6rem,2.6vw,2.1rem);">Books that shaped how I think about money.</h3>
-      <p class="section-subtitle reveal" style="margin-bottom:48px;">The books I recommend most often to students, readers, and anyone who wants to think more clearly about investing, planning, and financial decision-making.</p>
+    <div class="rs-cat reveal">
+      <h3>History and economics</h3>
+      <ul class="rs-books">
+        <li><b>Against the Gods</b><i>Peter L. Bernstein</i><span>How people learned to measure and manage risk.</span></li>
+        <li><b>Devil Take the Hindmost</b><i>Edward Chancellor</i><span>Three centuries of speculative manias, and why they rhyme.</span></li>
+        <li><b>Manias, Panics, and Crashes</b><i>Charles P. Kindleberger</i><span>The anatomy of financial crises, from someone who studied them all.</span></li>
+        <li><b>The Great Crash 1929</b><i>John Kenneth Galbraith</i><span>The classic account of a speculative boom and its collapse.</span></li>
+        <li><b>Lords of Finance</b><i>Liaquat Ahamed</i><span>Four central bankers and the decisions that led to the Great Depression.</span></li>
+        <li><b>When Genius Failed</b><i>Roger Lowenstein</i><span>How brilliance and leverage brought down Long-Term Capital Management.</span></li>
+        <li><b>Liar&rsquo;s Poker</b><i>Michael Lewis</i><span>A firsthand look at Wall Street&rsquo;s incentives in the 1980s.</span></li>
+      </ul>
+    </div>
 
-      <h4 class="reveal" style="font-family:var(--heading); font-size:1.15rem; font-weight:600; color:var(--navy); margin-bottom:20px; padding-bottom:8px; border-bottom:2px solid var(--gold); display:inline-block;">Investing &amp; Markets</h4>
-      <div class="book-grid">
-        <div class="calc-card reveal"><h5>The Little Book of Common Sense Investing</h5><p style="font-style:italic; font-size:0.78rem; color:var(--gold-hover); margin-bottom:4px;">John C. Bogle</p><p>The case for index investing, from the man who invented it.</p></div>
-        <div class="calc-card reveal"><h5>A Random Walk Down Wall Street</h5><p style="font-style:italic; font-size:0.78rem; color:var(--gold-hover); margin-bottom:4px;">Burton Malkiel</p><p>Why markets are efficient and what that means for your portfolio.</p></div>
-        <div class="calc-card reveal"><h5>The Four Pillars of Investing</h5><p style="font-style:italic; font-size:0.78rem; color:var(--gold-hover); margin-bottom:4px;">William Bernstein</p><p>Theory, history, psychology, and business of investing, all in one.</p></div>
-        <div class="calc-card reveal"><h5>Winning the Loser's Game</h5><p style="font-style:italic; font-size:0.78rem; color:var(--gold-hover); margin-bottom:4px;">Charles Ellis</p><p>Why not losing is more important than winning.</p></div>
-        <div class="calc-card reveal"><h5>Stocks for the Long Run</h5><p style="font-style:italic; font-size:0.78rem; color:var(--gold-hover); margin-bottom:4px;">Jeremy Siegel</p><p>The data behind long-term equity investing.</p></div>
-        <div class="calc-card reveal"><h5>The Most Important Thing</h5><p style="font-style:italic; font-size:0.78rem; color:var(--gold-hover); margin-bottom:4px;">Howard Marks</p><p>Risk, cycles, and second-level thinking from one of the great memo writers.</p></div>
-        <div class="calc-card reveal"><h5>Where Are the Customers&rsquo; Yachts?</h5><p style="font-style:italic; font-size:0.78rem; color:var(--gold-hover); margin-bottom:4px;">Fred Schwed Jr.</p><p>A 1940 send-up of Wall Street that still reads like today&rsquo;s news.</p></div>
-        <div class="calc-card reveal"><h5>Expected Returns</h5><p style="font-style:italic; font-size:0.78rem; color:var(--gold-hover); margin-bottom:4px;">Antti Ilmanen</p><p>The deep reference on what drives long-run returns across asset classes.</p></div>
-        <div class="calc-card reveal"><h5>How to Retire</h5><p style="font-style:italic; font-size:0.78rem; color:var(--gold-hover); margin-bottom:4px;">Christine Benz</p><p>Twenty experts on spending, health, purpose, and the rest of retirement.</p></div>
-      </div>
-
-      <h4 class="reveal" style="font-family:var(--heading); font-size:1.15rem; font-weight:600; color:var(--navy); margin-bottom:20px; padding-bottom:8px; border-bottom:2px solid var(--gold); display:inline-block;">Behavioral Finance &amp; Decision-Making</h4>
-      <div class="book-grid">
-        <div class="calc-card reveal"><h5>Thinking, Fast and Slow</h5><p style="font-style:italic; font-size:0.78rem; color:var(--gold-hover); margin-bottom:4px;">Daniel Kahneman</p><p>The book that explains why smart people make bad financial decisions.</p></div>
-        <div class="calc-card reveal"><h5>The Psychology of Money</h5><p style="font-style:italic; font-size:0.78rem; color:var(--gold-hover); margin-bottom:4px;">Morgan Housel</p><p>Your relationship with money matters more than your IQ.</p></div>
-        <div class="calc-card reveal"><h5>Nudge</h5><p style="font-style:italic; font-size:0.78rem; color:var(--gold-hover); margin-bottom:4px;">Thaler &amp; Sunstein</p><p>Small design changes that lead to better financial decisions.</p></div>
-        <div class="calc-card reveal"><h5>The Behavior Gap</h5><p style="font-style:italic; font-size:0.78rem; color:var(--gold-hover); margin-bottom:4px;">Carl Richards</p><p>Why investors earn less than their investments, told in simple sketches.</p></div>
-        <div class="calc-card reveal"><h5>Fooled by Randomness</h5><p style="font-style:italic; font-size:0.78rem; color:var(--gold-hover); margin-bottom:4px;">Nassim Nicholas Taleb</p><p>Why we mistake luck for skill, and noise for signal.</p></div>
-        <div class="calc-card reveal"><h5>Influence</h5><p style="font-style:italic; font-size:0.78rem; color:var(--gold-hover); margin-bottom:4px;">Robert Cialdini</p><p>The levers of persuasion, and how to notice when they are pulled on you.</p></div>
-      </div>
-
-      <h4 class="reveal" style="font-family:var(--heading); font-size:1.15rem; font-weight:600; color:var(--navy); margin-bottom:20px; padding-bottom:8px; border-bottom:2px solid var(--gold); display:inline-block;">History &amp; Economics</h4>
-      <div class="book-grid">
-        <div class="calc-card reveal"><h5>Against the Gods</h5><p style="font-style:italic; font-size:0.78rem; color:var(--gold-hover); margin-bottom:4px;">Peter L. Bernstein</p><p>How people learned to measure and manage risk.</p></div>
-        <div class="calc-card reveal"><h5>Devil Take the Hindmost</h5><p style="font-style:italic; font-size:0.78rem; color:var(--gold-hover); margin-bottom:4px;">Edward Chancellor</p><p>Three centuries of speculative manias, and why they rhyme.</p></div>
-        <div class="calc-card reveal"><h5>Manias, Panics, and Crashes</h5><p style="font-style:italic; font-size:0.78rem; color:var(--gold-hover); margin-bottom:4px;">Charles P. Kindleberger</p><p>The anatomy of financial crises, from someone who studied them all.</p></div>
-        <div class="calc-card reveal"><h5>The Great Crash 1929</h5><p style="font-style:italic; font-size:0.78rem; color:var(--gold-hover); margin-bottom:4px;">John Kenneth Galbraith</p><p>The classic account of a speculative boom and its collapse.</p></div>
-        <div class="calc-card reveal"><h5>Lords of Finance</h5><p style="font-style:italic; font-size:0.78rem; color:var(--gold-hover); margin-bottom:4px;">Liaquat Ahamed</p><p>Four central bankers and the decisions that led to the Great Depression.</p></div>
-        <div class="calc-card reveal"><h5>When Genius Failed</h5><p style="font-style:italic; font-size:0.78rem; color:var(--gold-hover); margin-bottom:4px;">Roger Lowenstein</p><p>How brilliance and leverage brought down Long-Term Capital Management.</p></div>
-        <div class="calc-card reveal"><h5>Liar&rsquo;s Poker</h5><p style="font-style:italic; font-size:0.78rem; color:var(--gold-hover); margin-bottom:4px;">Michael Lewis</p><p>A firsthand look at Wall Street&rsquo;s incentives in the 1980s.</p></div>
-      </div>
-
-      <h4 class="reveal" style="font-family:var(--heading); font-size:1.15rem; font-weight:600; color:var(--navy); margin-bottom:20px; padding-bottom:8px; border-bottom:2px solid var(--gold); display:inline-block;">Work &amp; Character</h4>
-      <div class="book-grid">
-        <div class="calc-card reveal"><h5>Unreasonable Hospitality</h5><p style="font-style:italic; font-size:0.78rem; color:var(--gold-hover); margin-bottom:4px;">Will Guidara</p><p>Service as the product, and what it takes to make people feel genuinely cared for.</p></div>
-        <div class="calc-card reveal"><h5>Meditations</h5><p style="font-style:italic; font-size:0.78rem; color:var(--gold-hover); margin-bottom:4px;">Marcus Aurelius</p><p>A Roman emperor&rsquo;s private notes on duty, patience, and what is within our control.</p></div>
-        <div class="calc-card reveal"><h5>Poor Charlie&rsquo;s Almanack</h5><p style="font-style:italic; font-size:0.78rem; color:var(--gold-hover); margin-bottom:4px;">Charlie Munger, ed. Peter D. Kaufman</p><p>Mental models, inversion, and a lifetime of plain common sense.</p></div>
-      </div>
+    <div class="rs-cat reveal">
+      <h3>Work and character</h3>
+      <ul class="rs-books">
+        <li><b>Unreasonable Hospitality</b><i>Will Guidara</i><span>Service as the product, and what it takes to make people feel genuinely cared for.</span></li>
+        <li><b>Meditations</b><i>Marcus Aurelius</i><span>A Roman emperor&rsquo;s private notes on duty, patience, and what is within our control.</span></li>
+        <li><b>Poor Charlie&rsquo;s Almanack</b><i>Charlie Munger, ed. Peter D. Kaufman</i><span>Mental models, inversion, and a lifetime of plain common sense.</span></li>
+      </ul>
     </div>
   </div>
 </section>

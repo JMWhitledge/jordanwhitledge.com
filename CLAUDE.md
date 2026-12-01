@@ -47,6 +47,8 @@ Jordan set this standard and should never have to ask for it again. It applies t
 
 ## Charts on the site
 
+- **Resources page layout (Dec 2026):** one page header, then "Guides and charts" (one card per item, same 900x518 thumbnail, label "Type · Free" or "Type · Free for subscribers") and "The reading list" (typographic list by category, no boxed cards). Add a new guide or chart as another card; don't add new section styles or promo blocks. Book picks and notes are Jordan's; don't rewrite them.
+
 - **The Long View** (`/long-view`): subscriber-gated poster (see Decisions locked in on the session-close branch).
 - **A quarter century of winners and losers** (`/asset-class-returns`, live Dec 1, 2026): eight asset classes and a simple 60/40 portfolio ranked by calendar-year return over a **rolling 25-year window** (2001–2025 now), with the cost of chasing last year's winner, the spread of single years, and "By the numbers" (Sharpe, max drawdown, $1,000 became). Free, not gated; poster PDF/PNG download from the hero. Card on Resources under The Long View.
   - **Edit the source, not the built page.** Sources and scripts live in `_build/asset-class-returns/` (README there). `build_page.py` wraps the chart in the site chrome taken from `long-view.html`; `build_poster.js` builds the poster in the Long View poster format. Data: `/data/asset-class-returns.json`.

@@ -85,6 +85,11 @@ const PDF = path.join(DL_DIR, 'where-good-advice-earns-its-keep.pdf');
   const pages = await p.$$('.page');
   await pages[0].screenshot({ path: path.join(ROOT, 'images/advice-checklist-preview.jpg'), type: 'jpeg', quality: 86 });
   await pages[1].screenshot({ path: path.join(ROOT, 'images/advice-checklist-page2.jpg'), type: 'jpeg', quality: 86 });
+  // Resources card thumbnail: the top of page 1 at 900 x 518, the same size as the chart thumbnails.
+  const t = await b.newPage({ viewport: { width: 816, height: 1056 }, deviceScaleFactor: 900 / 816 });
+  await t.goto('file://' + SRC, { waitUntil: 'networkidle' });
+  await t.waitForFunction(() => document.body.dataset.aligned === '1');
+  await t.screenshot({ path: path.join(ROOT, 'images/advice-checklist-thumb.jpg'), type: 'jpeg', quality: 86, clip: { x: 0, y: 0, width: 816, height: 816 * 518 / 900 } });
   console.log('wrote', path.relative(ROOT, PDF), fs.statSync(PDF).size, 'bytes');
   await b.close();
 })();
