@@ -1,9 +1,10 @@
 """Brand layer for The Long View, applied by build_poster.py to poster.html and social.html.
 
 Matches the live site (styles.css): Newsreader and Source Sans 3, gold #B5823F, paper #F8F3EA; a quieter line palette, the gold rule under each section title, the
-credential line, and the site address.
+letterhead name and credentials from the site header, and the site address.
 """
-CRED = 'CFA® · CFP® · MBA · Adjunct Professor of Economics'
+# Letterhead credentials, as in the site header (index.html .nav-creds)
+CRED = 'CFA<sup>®</sup>, CFP<sup>®</sup>, Adjunct Professor of Economics'
 
 
 def apply(h, kind):
@@ -36,9 +37,9 @@ def apply(h, kind):
         sub("rgba(70,64,58,0.14);padding-top:12px", "rgba(70,64,58,0.14);padding-top:12px")
         sub('style="background:rgba(70,64,58,0.16)"', 'style="background:rgba(70,64,58,0.12)"')
         sub("</style></head><body>", common + """.pt-top h1{font-size:50px;letter-spacing:-0.005em}
-.pt-mark b{font-size:30px}
-.pt-mark i{background:var(--gold)}
-.pt-cred{display:block;font-size:13.5px;letter-spacing:.08em;color:var(--gold-light);margin-top:7px}
+.pt-mark b{font-size:34px;line-height:1.1;white-space:nowrap}
+.pt-mark .pt-cred{display:block;font-family:var(--heading);font-style:italic;font-size:19.5px;line-height:1.3;color:var(--gold-light);opacity:.9;margin-top:3px;white-space:nowrap}
+.pt-cred sup{font-size:.55em;font-style:normal}
 .pt-body h2{font-weight:400;font-size:26px}
 .pt-body h2::after{content:'';display:block;width:36px;height:2px;background:var(--gold);margin:9px 0 2px}
 .pt-sec{margin-top:26px;padding-top:20px}
@@ -47,8 +48,8 @@ def apply(h, kind):
 .pt-site b{font-family:var(--heading);font-weight:400;font-size:17px;color:var(--navy)}
 .pt-site span{font-size:14px;color:var(--gold-hover);letter-spacing:.04em}
 </style></head><body>""")
-        sub('<span>Common Sense Finance, Uncommon Wealth</span></div>',
-            '<span>Common Sense Finance, Uncommon Wealth</span><span class="pt-cred">' + CRED + '</span></div>')
+        sub('<div class="pt-mark"><b>Jordan M. Whitledge</b><i></i><span>Common Sense Finance, Uncommon Wealth</span></div>',
+            '<div class="pt-mark"><b>Jordan M. Whitledge</b><span class="pt-cred">' + CRED + '</span></div>')
         sub('</footer>\n<div class="pt-hide">',
             '  <div class="pt-site"><b>Jordan M. Whitledge</b><span>JordanWhitledge.com</span></div>\n</footer>\n<div class="pt-hide">')
     else:
@@ -57,7 +58,9 @@ def apply(h, kind):
 .sv-top h1{font-size:36px;letter-spacing:-0.01em}
 .sv-top p{font-size:18px}
 .sv-brand{align-items:center}
-.sv-brand .cred{display:block;font-size:11.5px;letter-spacing:.07em;color:var(--gold-light);margin-top:3px}
+.sv-brand b{line-height:1.1}
+.sv-brand .cred{display:block;font-family:var(--heading);font-style:italic;font-size:14px;color:var(--gold-light);opacity:.9;margin-top:2px}
+.sv-brand .cred sup{font-size:.55em;font-style:normal}
 .sv-brand span.site{font-size:15px;color:var(--gold-light);letter-spacing:.04em}
 </style></head><body>""")
         sub('<div class="sv-brand"><b>Jordan M. Whitledge</b><span>Common Sense Finance, Uncommon Wealth</span></div>',
