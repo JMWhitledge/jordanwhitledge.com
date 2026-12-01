@@ -10,7 +10,7 @@ import pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PDF = "/downloads/ac-7d41e2b9c3/where-good-advice-earns-its-keep.pdf"
 TITLE = "Where good advice earns its keep"
-DESC = ("A free two-page checklist from Jordan M. Whitledge: nineteen questions to ask of any financial plan, "
+DESC = ("A free two-page checklist from Jordan M. Whitledge: twenty questions to ask of any financial plan, "
         "built on Vanguard's research on where good advice adds value.")
 
 
@@ -46,7 +46,7 @@ main = f"""<!-- ===================== ADVICE CHECKLIST ===================== -->
   <div class="container">
     <div class="section-label reveal">Free guide</div>
     <h1 class="reveal">Where good advice earns its keep</h1>
-    <p class="reveal">A two-page checklist of nineteen questions to ask of any financial plan, whether you work with an advisor or manage your own money. It is built on Vanguard's twenty-five years of research on what advice is worth, and it starts where that research finds the most value: behavior.</p>
+    <p class="reveal">A two-page checklist of twenty questions to ask of any financial plan, whether you work with an advisor or manage your own money. It is built on Vanguard's twenty-five years of research on what advice is worth, and it starts where that research finds the most value: behavior.</p>
     <div class="btns reveal">
       <a href="#get-the-checklist" class="btn-primary">Get the checklist (PDF) &rarr;</a>
     </div>
@@ -76,7 +76,7 @@ main = f"""<!-- ===================== ADVICE CHECKLIST ===================== -->
       <div class="reveal"><h4>Rebalancing.</h4><p>Bringing the portfolio back to its target mix on a regular schedule.</p></div>
       <div class="reveal"><h4>Taxes.</h4><p>Which accounts hold which investments, and losses put to use when the opportunity arises.</p></div>
       <div class="reveal"><h4>Retirement income.</h4><p>The order you draw from your accounts, and a spending plan that can adjust when markets fall.</p></div>
-      <div class="reveal"><h4>Beyond the portfolio.</h4><p>Social Security timing, estate documents, and beneficiary designations that agree with one another.</p></div>
+      <div class="reveal"><h4>Beyond the portfolio.</h4><p>Social Security timing, insurance coverage, estate documents, and beneficiary designations that agree with one another.</p></div>
     </div>
   </div>
 </section>
