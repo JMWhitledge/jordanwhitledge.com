@@ -73,7 +73,7 @@ v1 site is content-complete. Remaining items are user-side (assets, page creatio
 
 - **Headshot** — preview markup expects `headshot.jpg` at project root for local rendering. For Squarespace prod, upload via Image Block on About page.
 - **Custom domain email** — when iCloud+ Custom Email Domain is configured, swap `mailto:` line in `11-contact.html` and preview footer.
-- **Lead magnet PDF** — "The Advisor's Alpha Checklist" (Vanguard-research-based framework for evaluating good financial advice). Wire to Squarespace Form Block on Resources page once ready.
+- **Lead magnet** — built Dec 2026 as "Where Good Advice Earns Its Keep" (renamed from "The Advisor's Alpha Checklist"; the speaking talk keeps the Advisor's Alpha title). Gated at `/advice-checklist` with the same Kit form (9657065) as The Long View, redirecting to the noindex `/advice-checklist-download`. Source and build steps: `_build/advice-checklist/README.md`. Route content changes through DCM compliance.
 - **Privacy Policy + Disclaimers content** — Squarespace pages at `/privacy`, `/disclaimers`
 - **Squarespace pages to create** so internal links don't 404: `/the-brief`, `/privacy`, `/disclaimers`, `/about`, `/speaking`, `/teaching`, `/reading`, `/resources`, `/contact`
 
