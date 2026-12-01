@@ -47,6 +47,8 @@ Jordan set this standard and should never have to ask for it again. It applies t
 
 ## Charts on the site
 
+- **Resources page layout (Dec 2026):** editorial catalogue on one paper ground: page header, then two ruled blocks with a left rail for the section label ("Guides and charts", "The reading list") and content on the right. Guides are ruled rows (900x518 image, label "Type · Free" or "Type · Free for subscribers", serif title, one line, action). Books are set like a bibliography: small gold category label, title / author / note in three columns. Add a new guide as another row; don't add cards, colored bands or promo blocks. Book picks and notes are Jordan's; don't rewrite them. No more than six books (two rows) per category; cut in Dec 2026: Where Are the Customers' Yachts?, Expected Returns, How to Retire, Against the Gods (Jordan kept Liar's Poker).
+
 - **The Long View** (`/long-view`): subscriber-gated poster (see Decisions locked in on the session-close branch).
 - **A quarter century of winners and losers** (`/asset-class-returns`, live Dec 1, 2026): eight asset classes and a simple 60/40 portfolio ranked by calendar-year return over a **rolling 25-year window** (2001–2025 now), with the cost of chasing last year's winner, the spread of single years, and "By the numbers" (Sharpe, max drawdown, $1,000 became). Free, not gated; poster PDF/PNG download from the hero. Card on Resources under The Long View.
   - **Edit the source, not the built page.** Sources and scripts live in `_build/asset-class-returns/` (README there). `build_page.py` wraps the chart in the site chrome taken from `long-view.html`; `build_poster.js` builds the poster in the Long View poster format. Data: `/data/asset-class-returns.json`.
