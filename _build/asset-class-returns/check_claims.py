@@ -63,6 +63,19 @@ missing = [t for t in tickers if t not in page]
 check("Sources footnote names every fund used", not missing,
       "footer: the “Sources.” paragraph", f"add {missing}")
 
+# 4b. Explainer: "The bigger the swings, the wider the gap." The asset class with the widest
+# average-vs-annualized gap should be the most volatile one.
+import statistics as _S
+def _gap_vol(k):
+    v = [R[k][y] for y in years]; g = 1.0
+    for x in v: g *= 1 + x / 100
+    return _S.mean(v) - ((g ** (1 / len(v)) - 1) * 100), _S.stdev(v)
+gv = {k: _gap_vol(k) for k in D["returns"]}
+widest = max(gv, key=lambda k: gv[k][0]); most_vol = max(gv, key=lambda k: gv[k][1])
+check("Widest average-vs-annualized gap belongs to the most volatile class", widest == most_vol,
+      "explainer: “The bigger the swings, the wider the gap.”",
+      f"widest gap {names[widest]} ({gv[widest][0]:.1f} pts); most volatile {names[most_vol]} ({gv[most_vol][1]:.1f}%)")
+
 # 5. Headline: "A quarter century of winners and losers" needs exactly 25 years.
 check("Window is exactly 25 years (headline says a quarter century)", len(years) == 25,
       "headline: “A quarter century of winners and losers”",

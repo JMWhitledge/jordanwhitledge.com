@@ -73,7 +73,8 @@
 .acr .small{font-size:11.5px;line-height:1.55;color:var(--muted);margin:10px 0 0;max-width:110ch}
 .acr .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px;border-bottom:1px solid var(--rule)}
 .acr .row2>section{border-bottom:0}
-@media (max-width:1000px){.acr .row2{grid-template-columns:minmax(0,1fr)}
+.acr .explain .note{max-width:110ch}
+@media (max-width:1100px){.acr .row2{grid-template-columns:minmax(0,1fr)}
 .acr .row2>section:first-child{border-bottom:1px solid var(--rule)}}
 .acr .legend{display:flex;flex-wrap:wrap;gap:2px 14px;margin:0 0 6px}
 .acr .lg{display:inline-flex;align-items:center;gap:6px;font:500 12px/1 var(--sans);color:var(--ink);background:none;border:0;padding:7px 2px;cursor:pointer;border-bottom:1.5px solid transparent}
@@ -130,7 +131,9 @@
 .acr th{font:600 11.5px/1.25 var(--sans);color:var(--ink);text-align:right;padding:0 0 8px 6px;border-bottom:2px solid var(--gold);vertical-align:bottom}
 .acr th:first-child,.acr td:first-child{text-align:left;padding-left:0}
 .acr td{font-size:12.5px;padding:9px 0 9px 6px;text-align:right;border-bottom:1px solid var(--rule)}
-.acr td:first-child{font-weight:500}
+.acr td:first-child{font-weight:500;white-space:nowrap}
+@media (min-width:761px) and (max-width:1279px){.acr #tbl th,.acr #tbl td{padding-left:3px;font-size:12px}
+.acr #tbl th{font-size:11px}}
 .acr td .sw{display:inline-block;width:9px;height:9px;margin-right:7px;box-shadow:inset 0 0 0 1px rgba(27,42,74,.22)}
 .acr td .sw.SF{box-shadow:inset 0 0 0 1.5px var(--gold)}
 .acr .tbl{overflow-x:auto}
@@ -238,6 +241,11 @@
     </section>
   </div>
 
+  <section class="explain">
+    <h2>Average year versus annualized return</h2>
+    <p class="note">The average year is the simple average of the <span data-f="nyears">25</span> calendar-year returns. The annualized return is the steady yearly rate that would have produced the same ending value, and it is what an investor actually earned. The two differ because losses cost more than gains give back: a 50% loss needs a 100% gain to recover. The bigger the swings, the wider the gap. <span data-f="gapname">EM Equity</span> averaged <span data-f="gapavg">11.0%</span> a year but compounded at <span data-f="gapann">7.8%</span>. The simple 60/40 portfolio averaged <span data-f="sfavg">7.7%</span> and compounded at <span data-f="sfann">7.1%</span>.</p>
+  </section>
+
   
   </div></div>
   <div class="tip" id="tip" hidden></div>
@@ -335,6 +343,22 @@ const usd = v => '$' + (Math.round(v / 10) * 10).toLocaleString('en-US');
 const $ = id => document.getElementById(id);
 const DARK = {LC:1, DM:1, EM:1, RE:1};
 
+// Letterhead alignment: name on the headline's baseline, credentials on the subtitle's first line.
+function alignMark(){
+  const sig = document.querySelector('.sig'), h1 = document.querySelector('.band h1'), dek = document.querySelector('.band .dek');
+  if (!sig || !h1 || !dek) return;
+  const nm = sig.querySelector('.nm'), cr = sig.querySelector('.cred');
+  sig.style.paddingTop = ''; cr.style.marginTop = '';
+  if (document.body.classList.contains('poster') || matchMedia('(max-width: 760px)').matches) return;
+  const base = el => { const s = document.createElement('span'); s.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+    el.insertBefore(s, el.firstChild); const y = s.getBoundingClientRect().top; s.remove(); return y; };
+  sig.style.paddingTop = Math.max(0, base(h1) - base(nm)) + 'px';
+  cr.style.marginTop = (base(dek) - base(cr)) + 'px';
+}
+addEventListener('resize', alignMark);
+document.fonts && document.fonts.ready.then(alignMark);
+alignMark();
+
 fetch('/data/asset-class-returns.json').then(r => r.json()).then(init).catch(() => {
   $('grid').innerHTML = '<div class="loading">The returns file could not be loaded. Reload the page to try again.</div>';
 });
@@ -361,6 +385,7 @@ function init(D){
   ALL.forEach(k => ST[k].sharpe = k === 'CA' ? null : (ST[k].ann - ST.CA.ann) / ST[k].vol);
   const TOP_SHARPE = ALL.filter(k => k !== 'CA').sort((a, b) => ST[b].sharpe - ST[a].sharpe)[0];
   const BY_ANN = ALL.slice().sort((a, b) => ST[b].ann - ST[a].ann);
+  const GAP = ASSETS.slice().sort((a, b) => (ST[b].avg - ST[b].ann) - (ST[a].avg - ST[a].ann))[0];   // widest average-vs-annualized gap
   const BY_VOL = ALL.slice().sort((a, b) => ST[b].vol - ST[a].vol);
   const COLS = [
     {key:'Ann.', kind:'ann', d:BY_ANN.map(k => [k, ST[k].ann])},
@@ -371,7 +396,8 @@ function init(D){
   const leaders = YRS.map(y => rank[y].find(k => k !== B));
   const repeats = leaders.filter((k, i) => i && k === leaders[i - 1]).length;
   const fill = {span: `${D.start}–${D.end}`, start: D.start, end: D.end, repeats, transitions: YRS.length - 1,
-    changes: YRS.length - 1 - repeats, sfann: fmt(ST[B].ann), volpct: Math.round(ST[B].vol / ST.LC.vol * 20) * 5 + '%'};
+    changes: YRS.length - 1 - repeats, sfann: fmt(ST[B].ann), volpct: Math.round(ST[B].vol / ST.LC.vol * 20) * 5 + '%', nyears: YRS.length,
+    gapname: CL[GAP].name, gapavg: fmt(ST[GAP].avg), gapann: fmt(ST[GAP].ann), sfavg: fmt(ST[B].avg)};
   document.querySelectorAll('[data-f]').forEach(el => el.textContent = fill[el.dataset.f]);
   const notes = {}; (D.notes || []).forEach(n => notes[String(n.year)] = n);
 
@@ -545,7 +571,7 @@ function init(D){
            `<text x="${cx}" y="356" text-anchor="middle" font-size="11" fill="#6F675C">${Math.round(st.pos * 100)}%</text>`;
     });
     s += `<line x1="0" x2="${W}" y1="314" y2="314" stroke="#E4DBCB"/>` +
-         `<text x="0" y="336" font-size="11" font-weight="600" fill="#46403A">Average</text><text x="0" y="356" font-size="11" fill="#6F675C">Positive</text>`;
+         `<text x="0" y="336" font-size="11" font-weight="600" fill="#46403A">Avg. year</text><text x="0" y="356" font-size="11" fill="#6F675C">Positive</text>`;
     $('range').innerHTML = s;
   })();
 
@@ -553,7 +579,7 @@ function init(D){
   const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const ym = s => MON[+s.slice(5) - 1] + ' ' + s.slice(0, 4);
   const ddWhen = k => { const d = D.drawdowns[k]; return d.peak ? `${ym(d.peak)} to ${ym(d.trough)}` : 'Never fell'; };
-  $('tbl').innerHTML = '<thead><tr><th>Asset class</th><th>Ann.<br>return</th><th>Vol.</th><th>Sharpe<br>ratio</th><th>Max<br>drawdown</th><th>$1,000<br>became</th><th>Best<br>year</th><th>Worst<br>year</th><th>First</th><th>Last</th></tr></thead><tbody>' +
+  $('tbl').innerHTML = '<thead><tr><th>Asset class</th><th>Annualized<br>return</th><th>Vol.</th><th>Sharpe<br>ratio</th><th>Max<br>drawdown</th><th>$1,000<br>became</th><th>Best<br>year</th><th>Worst<br>year</th><th>First</th><th>Last</th></tr></thead><tbody>' +
     BY_ANN.map(k => { const s = ST[k]; return `<tr><td><span class="sw ${k}" style="background:var(--c-${k})"></span>${CL[k].name}</td><td>${fmt(s.ann)}</td><td>${fmt(s.vol)}</td><td class="${k === TOP_SHARPE ? 'best' : ''}">${s.sharpe === null ? 'n/a' : s.sharpe.toFixed(2)}</td><td title="${ddWhen(k)}">${fmt(D.drawdowns[k].dd)}</td><td>${usd(s.growth)}</td><td>${fmt(s.best)}</td><td>${fmt(s.worst)}</td><td>${s.first}</td><td>${s.last}</td></tr>`; }).join('') + '</tbody>';
 }
 

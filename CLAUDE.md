@@ -32,6 +32,18 @@ The site positions Jordan as an **educator and thought leader**, not as someone 
 **Tagline:** "Common Sense Finance, Uncommon Wealth"
 **Credentials:** CFA® charterholder, CFP® professional, MBA, Adjunct Professor of Economics
 
+## Charts on the site
+
+- **The Long View** (`/long-view`): subscriber-gated poster (see Decisions locked in on the session-close branch).
+- **A quarter century of winners and losers** (`/asset-class-returns`, live Dec 1, 2026): eight asset classes and a simple 60/40 portfolio ranked by calendar-year return over a **rolling 25-year window** (2001–2025 now), with the cost of chasing last year's winner, the spread of single years, and "By the numbers" (Sharpe, max drawdown, $1,000 became). Free, not gated; poster PDF/PNG download from the hero. Card on Resources under The Long View.
+  - **Edit the source, not the built page.** Sources and scripts live in `_build/asset-class-returns/` (README there). `build_page.py` wraps the chart in the site chrome taken from `long-view.html`; `build_poster.js` builds the poster in the Long View poster format. Data: `/data/asset-class-returns.json`.
+  - **Data method:** real-fund proxies from Yahoo Finance (VFINX, IWM, EFA, EEM, VNQ from 2005, VWEHX, VBMFX; early-year splices), T-bills from Damodaran. Yahoo's mutual fund feed had errors (missing distributions, a doubled dividend, a stale price), found by an independent audit; five fund-years use published returns (`OVERRIDES` in `update_returns.py`) and each January's new year is cross-checked against sister share classes. Numbers were confirmed by an independent clean-room rebuild (833 of 833 match).
+  - **Wording Jordan rejected:** "the 60/40 never finished first or last" (true by construction) and "repeated only 3 times" (what chance predicts). Say "simple 60/40 portfolio," not "plain." Sharpe is labeled simplified; drawdown is month-end; the cost-of-chasing panel opens as "a hypothetical test."
+  - **Average year vs. annualized return:** an explainer section answers the question readers ask when comparing the range chart (average year) with the table (annualized return). Its numbers are computed from the data; `check_claims.py` confirms the widest gap still belongs to the most volatile class.
+  - **Letterhead on the poster and claude.ai header:** set like the Long View poster, flush left, name on the headline's baseline, credentials on the subtitle's (poster: fixed spacing in `build_poster.js`; page: `alignMark()`).
+  - **Annual update:** each January via the `asset-class-chart-update` skill: update data, `check_claims.py`, rebuild page and poster, preview on a branch, go live on his say.
+- **Layout check for charts:** test at ~1160px (Jordan's laptop width) as well as phone and 1440. His name and credentials stay on the right of a chart's header band; all years must show without sideways scrolling.
+
 ## Platform constraints (Squarespace Code Blocks)
 
 Every block file is **self-contained** and pasted into a Squarespace Code Block:

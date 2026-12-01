@@ -3,3 +3,7 @@ logs
 newsletter
 # Build sources for Brief posts (chart data, scripts). Kept in git, not served.
 _build
+
+# Internal notes: kept in git, not served.
+CLAUDE.md
+v2-brief.md

@@ -20,7 +20,9 @@ body{width:${W}px;font-size:15px;-webkit-font-smoothing:antialiased}
 /* letterhead stack, flush left like the site header and the Long View poster */
 .sig{text-align:left;justify-items:start}
 .sig .nm{font-size:34px}
-.sig .cred{font-size:19.5px;margin-top:16.3px}
+.sig{padding-bottom:1.2px}
+.sig .cred{font-size:19.5px;margin-top:16.6px}
+/* name on the headline's baseline, credentials on the subtitle's, as on the Long View poster */
 section{padding:26px 0 26px}
 h2{font-size:26px}
 h2::after{width:36px;margin:9px 0 12px}
@@ -64,6 +66,7 @@ footer.fine p{font-size:12.5px;line-height:1.5}
     const note = [...document.querySelectorAll('p.note')].find(x => x.textContent.includes('select a class'));
     if (note) note.textContent = 'Each year runs from the best-performing asset class to the worst. The dotted line traces the simple 60/40 portfolio.';
     document.querySelectorAll('.tall-only').forEach(x => x.remove());
+    document.body.classList.add('poster');   // the poster uses fixed letterhead spacing (CSS above), not the page's alignMark()
     window.dispatchEvent(new Event('resize'));
   });
   await p.waitForTimeout(800);

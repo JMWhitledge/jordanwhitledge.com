@@ -26,7 +26,8 @@ body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:
 .band h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,46px);line-height:1.1;margin:8px 0 10px;text-wrap:balance}
 .band .dek{font-size:15px;line-height:1.5;color:var(--band-text);max-width:120ch;margin:0;text-wrap:balance}
 /* Wordmark, as in the website's navigation: name, credentials beneath in a quiet italic */
-.sig{display:grid;gap:2px;text-align:right;justify-items:end}
+/* Letterhead set like the Long View poster: flush left, name on the headline's baseline, credentials on the subtitle's (aligned by alignMark below) */
+.sig{display:grid;gap:0;text-align:left;justify-items:start}
 .sig .nm{font-family:var(--serif);font-weight:400;font-size:1.65rem;line-height:1.1;color:#FFFFFF;white-space:nowrap}
 .sig .cred{font-family:var(--serif);font-style:italic;font-size:.95rem;line-height:1.3;color:var(--gold-hi);opacity:.9;white-space:nowrap}
 .sig .cred sup{font-size:.55em;font-style:normal}
@@ -41,7 +42,8 @@ h2::after{content:"";display:block;width:30px;height:2px;background:var(--gold);
 .small{font-size:11.5px;line-height:1.55;color:var(--muted);margin:10px 0 0;max-width:110ch}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px;border-bottom:1px solid var(--rule)}
 .row2>section{border-bottom:0}
-@media (max-width:1000px){.row2{grid-template-columns:minmax(0,1fr)}.row2>section:first-child{border-bottom:1px solid var(--rule)}}
+.explain .note{max-width:110ch}
+@media (max-width:1100px){.row2{grid-template-columns:minmax(0,1fr)}.row2>section:first-child{border-bottom:1px solid var(--rule)}}
 
 .legend{display:flex;flex-wrap:wrap;gap:2px 14px;margin:0 0 6px}
 .lg{display:inline-flex;align-items:center;gap:6px;font:500 12px/1 var(--sans);color:var(--ink);background:none;border:0;padding:7px 2px;cursor:pointer;border-bottom:1.5px solid transparent}
@@ -98,7 +100,8 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th{font:600 11.5px/1.25 var(--sans);color:var(--ink);text-align:right;padding:0 0 8px 6px;border-bottom:2px solid var(--gold);vertical-align:bottom}
 th:first-child,td:first-child{text-align:left;padding-left:0}
 td{font-size:12.5px;padding:9px 0 9px 6px;text-align:right;border-bottom:1px solid var(--rule)}
-td:first-child{font-weight:500}
+td:first-child{font-weight:500;white-space:nowrap}
+@media (min-width:761px) and (max-width:1279px){#tbl th,#tbl td{padding-left:3px;font-size:12px}#tbl th{font-size:11px}}
 td .sw{display:inline-block;width:9px;height:9px;margin-right:7px;box-shadow:inset 0 0 0 1px rgba(27,42,74,.22)}
 td .sw.SF{box-shadow:inset 0 0 0 1.5px var(--gold)}
 .tbl{overflow-x:auto}
@@ -175,6 +178,11 @@ footer.fine strong{color:var(--ink)}
     </section>
   </div>
 
+  <section class="explain">
+    <h2>Average year versus annualized return</h2>
+    <p class="note">The average year is the simple average of the <span data-f="nyears">25</span> calendar-year returns. The annualized return is the steady yearly rate that would have produced the same ending value, and it is what an investor actually earned. The two differ because losses cost more than gains give back: a 50% loss needs a 100% gain to recover. The bigger the swings, the wider the gap. <span data-f="gapname">EM Equity</span> averaged <span data-f="gapavg">11.0%</span> a year but compounded at <span data-f="gapann">7.8%</span>. The simple 60/40 portfolio averaged <span data-f="sfavg">7.7%</span> and compounded at <span data-f="sfann">7.1%</span>.</p>
+  </section>
+
   <footer class="fine">
     <p><strong>For educational purposes only.</strong> This is not personalized investment advice or a recommendation of any security or allocation. Returns are for real funds after their expense ratios but before taxes and any advisory fee; cash is the average yield on 3-month Treasury bills over each year, with no fees deducted. The 60/40 portfolio is hypothetical: 60% Vanguard 500 Index and 40% Vanguard Total Bond Market Index, rebalanced each January, and no account earned these results. Past performance does not guarantee future results.</p>
     <p><strong>Sources.</strong> Fund total returns from Yahoo Finance adjusted monthly prices. Large Cap: Vanguard 500 Index (VFINX). Small Cap: iShares Russell 2000 (IWM). DM Equity: iShares MSCI EAFE (EFA), with Vanguard Developed Markets Index (VTMGX) for 2001. EM Equity: iShares MSCI Emerging Markets (EEM), with Vanguard Emerging Markets Stock Index (VEIEX) for 2001–2003. REITs: Vanguard Real Estate Index (VGSIX) for 2001–2004 and Vanguard Real Estate ETF (VNQ), which holds the same portfolio, from 2005. High Yield: Vanguard High-Yield Corporate (VWEHX), an actively managed fund of U.S. high-yield bonds. Fixed Income: Vanguard Total Bond Market Index (VBMFX). Cash: 3-month Treasury bills, Aswath Damodaran, NYU Stern. In five fund-years where Yahoo’s price data omits distributions (High Yield 2002, 2003 and 2010; EM Equity 2003; Fixed Income 2025), the fund’s published calendar-year return is used instead. ETF returns are based on market price; mutual fund returns on net asset value.</p>
@@ -189,6 +197,22 @@ const sgn = (v, d=0) => (v < 0 ? '−' : '+') + Math.abs(v).toFixed(d) + '%';
 const usd = v => '$' + (Math.round(v / 10) * 10).toLocaleString('en-US');
 const $ = id => document.getElementById(id);
 const DARK = {LC:1, DM:1, EM:1, RE:1};
+
+// Letterhead alignment: name on the headline's baseline, credentials on the subtitle's first line.
+function alignMark(){
+  const sig = document.querySelector('.sig'), h1 = document.querySelector('.band h1'), dek = document.querySelector('.band .dek');
+  if (!sig || !h1 || !dek) return;
+  const nm = sig.querySelector('.nm'), cr = sig.querySelector('.cred');
+  sig.style.paddingTop = ''; cr.style.marginTop = '';
+  if (document.body.classList.contains('poster') || matchMedia('(max-width: 760px)').matches) return;
+  const base = el => { const s = document.createElement('span'); s.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+    el.insertBefore(s, el.firstChild); const y = s.getBoundingClientRect().top; s.remove(); return y; };
+  sig.style.paddingTop = Math.max(0, base(h1) - base(nm)) + 'px';
+  cr.style.marginTop = (base(dek) - base(cr)) + 'px';
+}
+addEventListener('resize', alignMark);
+document.fonts && document.fonts.ready.then(alignMark);
+alignMark();
 
 fetch('returns.json').then(r => r.json()).then(init).catch(() => {
   $('grid').innerHTML = '<div class="loading">The returns file could not be loaded. Reload the page to try again.</div>';
@@ -216,6 +240,7 @@ function init(D){
   ALL.forEach(k => ST[k].sharpe = k === 'CA' ? null : (ST[k].ann - ST.CA.ann) / ST[k].vol);
   const TOP_SHARPE = ALL.filter(k => k !== 'CA').sort((a, b) => ST[b].sharpe - ST[a].sharpe)[0];
   const BY_ANN = ALL.slice().sort((a, b) => ST[b].ann - ST[a].ann);
+  const GAP = ASSETS.slice().sort((a, b) => (ST[b].avg - ST[b].ann) - (ST[a].avg - ST[a].ann))[0];   // widest average-vs-annualized gap
   const BY_VOL = ALL.slice().sort((a, b) => ST[b].vol - ST[a].vol);
   const COLS = [
     {key:'Ann.', kind:'ann', d:BY_ANN.map(k => [k, ST[k].ann])},
@@ -226,7 +251,8 @@ function init(D){
   const leaders = YRS.map(y => rank[y].find(k => k !== B));
   const repeats = leaders.filter((k, i) => i && k === leaders[i - 1]).length;
   const fill = {span: `${D.start}–${D.end}`, start: D.start, end: D.end, repeats, transitions: YRS.length - 1,
-    changes: YRS.length - 1 - repeats, sfann: fmt(ST[B].ann), volpct: Math.round(ST[B].vol / ST.LC.vol * 20) * 5 + '%'};
+    changes: YRS.length - 1 - repeats, sfann: fmt(ST[B].ann), volpct: Math.round(ST[B].vol / ST.LC.vol * 20) * 5 + '%', nyears: YRS.length,
+    gapname: CL[GAP].name, gapavg: fmt(ST[GAP].avg), gapann: fmt(ST[GAP].ann), sfavg: fmt(ST[B].avg)};
   document.querySelectorAll('[data-f]').forEach(el => el.textContent = fill[el.dataset.f]);
   const notes = {}; (D.notes || []).forEach(n => notes[String(n.year)] = n);
 
@@ -400,7 +426,7 @@ function init(D){
            `<text x="${cx}" y="356" text-anchor="middle" font-size="11" fill="#6F675C">${Math.round(st.pos * 100)}%</text>`;
     });
     s += `<line x1="0" x2="${W}" y1="314" y2="314" stroke="#E4DBCB"/>` +
-         `<text x="0" y="336" font-size="11" font-weight="600" fill="#46403A">Average</text><text x="0" y="356" font-size="11" fill="#6F675C">Positive</text>`;
+         `<text x="0" y="336" font-size="11" font-weight="600" fill="#46403A">Avg. year</text><text x="0" y="356" font-size="11" fill="#6F675C">Positive</text>`;
     $('range').innerHTML = s;
   })();
 
@@ -408,7 +434,7 @@ function init(D){
   const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const ym = s => MON[+s.slice(5) - 1] + ' ' + s.slice(0, 4);
   const ddWhen = k => { const d = D.drawdowns[k]; return d.peak ? `${ym(d.peak)} to ${ym(d.trough)}` : 'Never fell'; };
-  $('tbl').innerHTML = '<thead><tr><th>Asset class</th><th>Ann.<br>return</th><th>Vol.</th><th>Sharpe<br>ratio</th><th>Max<br>drawdown</th><th>$1,000<br>became</th><th>Best<br>year</th><th>Worst<br>year</th><th>First</th><th>Last</th></tr></thead><tbody>' +
+  $('tbl').innerHTML = '<thead><tr><th>Asset class</th><th>Annualized<br>return</th><th>Vol.</th><th>Sharpe<br>ratio</th><th>Max<br>drawdown</th><th>$1,000<br>became</th><th>Best<br>year</th><th>Worst<br>year</th><th>First</th><th>Last</th></tr></thead><tbody>' +
     BY_ANN.map(k => { const s = ST[k]; return `<tr><td><span class="sw ${k}" style="background:var(--c-${k})"></span>${CL[k].name}</td><td>${fmt(s.ann)}</td><td>${fmt(s.vol)}</td><td class="${k === TOP_SHARPE ? 'best' : ''}">${s.sharpe === null ? 'n/a' : s.sharpe.toFixed(2)}</td><td title="${ddWhen(k)}">${fmt(D.drawdowns[k].dd)}</td><td>${usd(s.growth)}</td><td>${fmt(s.best)}</td><td>${fmt(s.worst)}</td><td>${s.first}</td><td>${s.last}</td></tr>`; }).join('') + '</tbody>';
 }
 </script>
