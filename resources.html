@@ -60,30 +60,37 @@
 }
 </script>
 <style>
-  /* Resources: one header, two sections, one card style, one list style */
-  .rs-head { padding:80px 40px 8px; background:var(--warm-gray); }
-  .rs-guides { padding:40px 40px 88px; background:var(--warm-gray); }
-  .rs-guides h2, .rs-reading h2 { font-family:var(--heading); font-weight:500; color:var(--navy); font-size:clamp(1.5rem,2.4vw,1.9rem); margin-bottom:8px; }
-  .rs-guides h2::after, .rs-reading h2::after { content:''; display:block; width:40px; height:2px; background:var(--gold); margin-top:12px; }
-  .rs-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; margin-top:32px; }
-  .rs-card { display:flex; flex-direction:column; text-decoration:none; color:inherit; background:var(--white); border:1px solid rgba(70,64,58,0.12); transition:box-shadow .2s, transform .2s; }
-  .rs-card:hover { box-shadow:0 14px 36px rgba(17,29,51,0.12); transform:translateY(-2px); }
-  .rs-card img { display:block; width:100%; height:auto; aspect-ratio:900/518; object-fit:cover; object-position:top; border-bottom:1px solid rgba(70,64,58,0.12); }
-  .rs-card div { padding:20px 22px 24px; display:flex; flex-direction:column; flex:1; }
-  .rs-tag { font-size:0.74rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold-hover); font-weight:600; }
-  .rs-card h3 { font-family:var(--heading); font-weight:500; color:var(--navy); font-size:1.3rem; line-height:1.3; margin:8px 0 10px; }
-  .rs-card p { font-size:0.95rem; line-height:1.6; color:var(--charcoal); margin-bottom:16px; flex:1; }
-  .rs-reading { padding:80px 40px 96px; background:var(--paper); }
-  .rs-reading .section-subtitle { margin-bottom:12px; }
-  .rs-cat { margin-top:44px; }
-  .rs-cat h3 { font-family:var(--heading); font-weight:500; font-size:1.2rem; color:var(--navy); padding-bottom:10px; border-bottom:1px solid rgba(27,42,74,0.25); }
-  .rs-books { list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 40px; }
-  .rs-books li { padding:18px 0; border-bottom:1px solid rgba(70,64,58,0.12); }
-  .rs-books b { display:block; font-family:var(--heading); font-weight:500; font-size:1.05rem; color:var(--navy); line-height:1.35; }
-  .rs-books i { display:block; font-size:0.85rem; color:var(--gold-hover); margin:2px 0 6px; }
-  .rs-books span { display:block; font-size:0.9rem; line-height:1.55; color:var(--slate); }
-  @media (max-width:960px) { .rs-cards { grid-template-columns:1fr; max-width:560px; } .rs-books { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-  @media (max-width:600px) { .rs-head, .rs-guides, .rs-reading { padding-left:16px; padding-right:16px; } .rs-head .container, .rs-guides .container, .rs-reading .container { padding:0; } .rs-books { grid-template-columns:1fr; } }
+  /* Resources, editorial catalogue layout: one paper ground, a left rail for section labels,
+     guides as ruled rows, the reading list set like a bibliography. */
+  .rs { background:var(--paper); padding:88px 40px 104px; }
+  .rs-head { max-width:46rem; padding-bottom:56px; }
+  .rs-head h1 { font-family:var(--heading); font-weight:400; color:var(--navy); font-size:clamp(2.1rem,4vw,3rem); line-height:1.12; margin:4px 0 18px; letter-spacing:-0.005em; }
+  .rs-head p { font-family:var(--essay); font-size:1.18rem; line-height:1.6; color:var(--charcoal); }
+  .rs-block { display:grid; grid-template-columns:220px minmax(0,1fr); gap:56px; border-top:1px solid rgba(27,42,74,0.28); padding-top:28px; margin-top:8px; }
+  .rs-block + .rs-block { margin-top:72px; }
+  .rs-rail h2 { font-family:var(--heading); font-weight:500; color:var(--navy); font-size:1.4rem; line-height:1.25; }
+  .rs-rail h2::after { content:''; display:block; width:36px; height:2px; background:var(--gold); margin:12px 0 14px; }
+  .rs-rail p { font-size:0.92rem; line-height:1.6; color:var(--slate); }
+  /* guides: ruled rows */
+  .rs-item { display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); gap:36px; align-items:center; padding:0 0 28px; margin-bottom:28px; border-bottom:1px solid rgba(70,64,58,0.14); text-decoration:none; color:inherit; }
+  .rs-item:last-child { margin-bottom:0; border-bottom:0; padding-bottom:0; }
+  .rs-item img { display:block; width:100%; height:auto; aspect-ratio:900/518; object-fit:cover; object-position:top left; border:1px solid rgba(70,64,58,0.16); box-shadow:0 10px 28px rgba(17,29,51,0.08); transition:box-shadow .2s; }
+  .rs-item:hover img { box-shadow:0 16px 40px rgba(17,29,51,0.16); }
+  .rs-tag { font-size:0.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-hover); font-weight:600; }
+  .rs-item h3 { font-family:var(--heading); font-weight:400; color:var(--navy); font-size:1.65rem; line-height:1.2; margin:8px 0 10px; }
+  .rs-item p { font-size:1rem; line-height:1.65; color:var(--charcoal); margin-bottom:12px; max-width:34em; }
+  .rs-item:hover .card-link { gap:10px; }
+  /* reading list: bibliography */
+  .rs-cat + .rs-cat { margin-top:40px; }
+  .rs-cat h3 { font-family:var(--body); font-size:0.72rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-hover); margin-bottom:6px; }
+  .rs-books { list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 36px; }
+  .rs-books li { padding:14px 0 16px; border-top:1px solid rgba(70,64,58,0.14); }
+  .rs-books b { display:block; font-family:var(--heading); font-weight:500; font-size:1.06rem; color:var(--navy); line-height:1.35; }
+  .rs-books i { display:block; font-family:var(--heading); font-size:0.95rem; color:var(--slate); margin:1px 0 6px; }
+  .rs-books span { display:block; font-size:0.88rem; line-height:1.55; color:var(--slate); }
+  @media (max-width:1000px) { .rs-block { grid-template-columns:1fr; gap:20px; } .rs-rail p { max-width:36em; } }
+  @media (max-width:760px) { .rs { padding:56px 16px 72px; } .rs .container { padding:0; } .rs-item { grid-template-columns:1fr; gap:16px; } .rs-books { grid-template-columns:1fr 1fr; } }
+  @media (max-width:480px) { .rs-books { grid-template-columns:1fr; } }
 </style>
 </head>
 <body class="subpage">
@@ -106,82 +113,83 @@
   </div>
 </nav>
 <!-- ===================== RESOURCES ===================== -->
-<section class="rs-head">
+<section class="rs">
   <div class="container">
-    <div class="section-label reveal">Resources</div>
-    <h1 class="section-title reveal">Free tools for clearer financial decisions.</h1>
-    <p class="section-subtitle reveal">A checklist, two charts, and the books I recommend most often. The checklist and The Long View poster come free with a subscription to The Whitledge Brief.</p>
-  </div>
-</section>
+    <header class="rs-head">
+      <div class="section-label reveal">Resources</div>
+      <h1 class="reveal">Free tools for clearer financial decisions.</h1>
+      <p class="reveal">A checklist, two charts, and the books I recommend most often. The checklist and The Long View poster come free with a subscription to The Whitledge Brief.</p>
+    </header>
 
-<section class="rs-guides" id="guides">
-  <div class="container">
-    <h2 class="reveal">Guides and charts</h2>
-    <div class="rs-cards">
-      <a href="/advice-checklist" class="rs-card reveal">
-        <img src="/images/advice-checklist-thumb.jpg" width="900" height="518" alt="The top of the checklist Where good advice earns its keep, with its opening and first questions." loading="lazy">
-        <div><span class="rs-tag">Checklist &middot; Free for subscribers</span><h3>Where good advice earns its keep</h3><p>Twenty questions to ask of any financial plan, whether you work with an advisor or manage your own money.</p><span class="card-link">Get the checklist &rarr;</span></div>
-      </a>
-      <a href="/long-view" class="rs-card reveal">
-        <img src="/images/long-view-thumb.jpg" width="900" height="518" alt="Preview of The Long View chart: growth of $1,000 across 98 years of markets." loading="lazy">
-        <div><span class="rs-tag">Chart &middot; Free for subscribers</span><h3>The Long View</h3><p>What $1,000 did across 98 years of markets: stocks, bonds, cash, inflation, valuations, and every bull and bear market since 1928.</p><span class="card-link">See the chart &rarr;</span></div>
-      </a>
-      <a href="/asset-class-returns" class="rs-card reveal">
-        <img src="/images/asset-class-returns-thumb.jpg" width="900" height="518" alt="Preview of A quarter century of winners and losers: eight asset classes and a 60/40 portfolio ranked by return each year from 2001 to 2025." loading="lazy">
-        <div><span class="rs-tag">Interactive chart &middot; Free</span><h3>A quarter century of winners and losers</h3><p>Eight asset classes and a simple 60/40 portfolio, ranked by return every year for 25 years, with the cost of chasing last year&rsquo;s winner.</p><span class="card-link">See the chart &rarr;</span></div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="rs-reading" id="reading">
-  <div class="container">
-    <h2 class="reveal">The reading list</h2>
-    <p class="section-subtitle reveal">The books I recommend most often to students, readers, and anyone who wants to think more clearly about investing, planning, and financial decision-making.</p>
-
-    <div class="rs-cat reveal">
-      <h3>Investing and markets</h3>
-      <ul class="rs-books">
-        <li><b>The Little Book of Common Sense Investing</b><i>John C. Bogle</i><span>The case for index investing, from the man who invented it.</span></li>
-        <li><b>A Random Walk Down Wall Street</b><i>Burton Malkiel</i><span>Why markets are efficient and what that means for your portfolio.</span></li>
-        <li><b>The Four Pillars of Investing</b><i>William Bernstein</i><span>Theory, history, psychology, and business of investing, all in one.</span></li>
-        <li><b>Winning the Loser's Game</b><i>Charles Ellis</i><span>Why not losing is more important than winning.</span></li>
-        <li><b>Stocks for the Long Run</b><i>Jeremy Siegel</i><span>The data behind long-term equity investing.</span></li>
-        <li><b>The Most Important Thing</b><i>Howard Marks</i><span>Risk, cycles, and second-level thinking from one of the great memo writers.</span></li>
-      </ul>
+    <div class="rs-block" id="guides">
+      <div class="rs-rail reveal">
+        <h2>Guides and charts</h2>
+        <p>Made to be printed, kept, and brought to the table when a decision comes up.</p>
+      </div>
+      <div>
+        <a href="/advice-checklist" class="rs-item reveal">
+          <img src="/images/advice-checklist-thumb.jpg" width="900" height="518" alt="The top of the checklist Where good advice earns its keep, with its opening and first questions." loading="lazy">
+          <div><span class="rs-tag">Checklist &middot; Free for subscribers</span><h3>Where good advice earns its keep</h3><p>Twenty questions to ask of any financial plan, whether you work with an advisor or manage your own money.</p><span class="card-link">Get the checklist &rarr;</span></div>
+        </a>
+        <a href="/long-view" class="rs-item reveal">
+          <img src="/images/long-view-thumb.jpg" width="900" height="518" alt="Preview of The Long View chart: growth of $1,000 across 98 years of markets." loading="lazy">
+          <div><span class="rs-tag">Chart &middot; Free for subscribers</span><h3>The Long View</h3><p>What $1,000 did across 98 years of markets: stocks, bonds, cash, inflation, valuations, and every bull and bear market since 1928.</p><span class="card-link">See the chart &rarr;</span></div>
+        </a>
+        <a href="/asset-class-returns" class="rs-item reveal">
+          <img src="/images/asset-class-returns-thumb.jpg" width="900" height="518" alt="Preview of A quarter century of winners and losers: eight asset classes and a 60/40 portfolio ranked by return each year from 2001 to 2025." loading="lazy">
+          <div><span class="rs-tag">Interactive chart &middot; Free</span><h3>A quarter century of winners and losers</h3><p>Eight asset classes and a simple 60/40 portfolio, ranked by return every year for 25 years, with the cost of chasing last year&rsquo;s winner.</p><span class="card-link">See the chart &rarr;</span></div>
+        </a>
+      </div>
     </div>
 
-    <div class="rs-cat reveal">
-      <h3>Behavioral finance and decision-making</h3>
-      <ul class="rs-books">
-        <li><b>Thinking, Fast and Slow</b><i>Daniel Kahneman</i><span>The book that explains why smart people make bad financial decisions.</span></li>
-        <li><b>The Psychology of Money</b><i>Morgan Housel</i><span>Your relationship with money matters more than your IQ.</span></li>
-        <li><b>Nudge</b><i>Thaler &amp; Sunstein</i><span>Small design changes that lead to better financial decisions.</span></li>
-        <li><b>The Behavior Gap</b><i>Carl Richards</i><span>Why investors earn less than their investments, told in simple sketches.</span></li>
-        <li><b>Fooled by Randomness</b><i>Nassim Nicholas Taleb</i><span>Why we mistake luck for skill, and noise for signal.</span></li>
-        <li><b>Influence</b><i>Robert Cialdini</i><span>The levers of persuasion, and how to notice when they are pulled on you.</span></li>
-      </ul>
-    </div>
-
-    <div class="rs-cat reveal">
-      <h3>History and economics</h3>
-      <ul class="rs-books">
-        <li><b>Devil Take the Hindmost</b><i>Edward Chancellor</i><span>Three centuries of speculative manias, and why they rhyme.</span></li>
-        <li><b>Manias, Panics, and Crashes</b><i>Charles P. Kindleberger</i><span>The anatomy of financial crises, from someone who studied them all.</span></li>
-        <li><b>The Great Crash 1929</b><i>John Kenneth Galbraith</i><span>The classic account of a speculative boom and its collapse.</span></li>
-        <li><b>Lords of Finance</b><i>Liaquat Ahamed</i><span>Four central bankers and the decisions that led to the Great Depression.</span></li>
-        <li><b>When Genius Failed</b><i>Roger Lowenstein</i><span>How brilliance and leverage brought down Long-Term Capital Management.</span></li>
-        <li><b>Liar&rsquo;s Poker</b><i>Michael Lewis</i><span>A firsthand look at Wall Street&rsquo;s incentives in the 1980s.</span></li>
-      </ul>
-    </div>
-
-    <div class="rs-cat reveal">
-      <h3>Work and character</h3>
-      <ul class="rs-books">
-        <li><b>Unreasonable Hospitality</b><i>Will Guidara</i><span>Service as the product, and what it takes to make people feel genuinely cared for.</span></li>
-        <li><b>Meditations</b><i>Marcus Aurelius</i><span>A Roman emperor&rsquo;s private notes on duty, patience, and what is within our control.</span></li>
-        <li><b>Poor Charlie&rsquo;s Almanack</b><i>Charlie Munger, ed. Peter D. Kaufman</i><span>Mental models, inversion, and a lifetime of plain common sense.</span></li>
-      </ul>
+    <div class="rs-block" id="reading">
+      <div class="rs-rail reveal">
+        <h2>The reading list</h2>
+        <p>The books I recommend most often to students, readers, and anyone who wants to think more clearly about investing, planning, and financial decision-making.</p>
+      </div>
+      <div>
+        <div class="rs-cat reveal">
+          <h3>Investing and markets</h3>
+          <ul class="rs-books">
+            <li><b>The Little Book of Common Sense Investing</b><i>John C. Bogle</i><span>The case for index investing, from the man who invented it.</span></li>
+            <li><b>A Random Walk Down Wall Street</b><i>Burton Malkiel</i><span>Why markets are efficient and what that means for your portfolio.</span></li>
+            <li><b>The Four Pillars of Investing</b><i>William Bernstein</i><span>Theory, history, psychology, and business of investing, all in one.</span></li>
+            <li><b>Winning the Loser's Game</b><i>Charles Ellis</i><span>Why not losing is more important than winning.</span></li>
+            <li><b>Stocks for the Long Run</b><i>Jeremy Siegel</i><span>The data behind long-term equity investing.</span></li>
+            <li><b>The Most Important Thing</b><i>Howard Marks</i><span>Risk, cycles, and second-level thinking from one of the great memo writers.</span></li>
+          </ul>
+        </div>
+        <div class="rs-cat reveal">
+          <h3>Behavioral finance and decision-making</h3>
+          <ul class="rs-books">
+            <li><b>Thinking, Fast and Slow</b><i>Daniel Kahneman</i><span>The book that explains why smart people make bad financial decisions.</span></li>
+            <li><b>The Psychology of Money</b><i>Morgan Housel</i><span>Your relationship with money matters more than your IQ.</span></li>
+            <li><b>Nudge</b><i>Thaler &amp; Sunstein</i><span>Small design changes that lead to better financial decisions.</span></li>
+            <li><b>The Behavior Gap</b><i>Carl Richards</i><span>Why investors earn less than their investments, told in simple sketches.</span></li>
+            <li><b>Fooled by Randomness</b><i>Nassim Nicholas Taleb</i><span>Why we mistake luck for skill, and noise for signal.</span></li>
+            <li><b>Influence</b><i>Robert Cialdini</i><span>The levers of persuasion, and how to notice when they are pulled on you.</span></li>
+          </ul>
+        </div>
+        <div class="rs-cat reveal">
+          <h3>History and economics</h3>
+          <ul class="rs-books">
+            <li><b>Devil Take the Hindmost</b><i>Edward Chancellor</i><span>Three centuries of speculative manias, and why they rhyme.</span></li>
+            <li><b>Manias, Panics, and Crashes</b><i>Charles P. Kindleberger</i><span>The anatomy of financial crises, from someone who studied them all.</span></li>
+            <li><b>The Great Crash 1929</b><i>John Kenneth Galbraith</i><span>The classic account of a speculative boom and its collapse.</span></li>
+            <li><b>Lords of Finance</b><i>Liaquat Ahamed</i><span>Four central bankers and the decisions that led to the Great Depression.</span></li>
+            <li><b>When Genius Failed</b><i>Roger Lowenstein</i><span>How brilliance and leverage brought down Long-Term Capital Management.</span></li>
+            <li><b>Liar&rsquo;s Poker</b><i>Michael Lewis</i><span>A firsthand look at Wall Street&rsquo;s incentives in the 1980s.</span></li>
+          </ul>
+        </div>
+        <div class="rs-cat reveal">
+          <h3>Work and character</h3>
+          <ul class="rs-books">
+            <li><b>Unreasonable Hospitality</b><i>Will Guidara</i><span>Service as the product, and what it takes to make people feel genuinely cared for.</span></li>
+            <li><b>Meditations</b><i>Marcus Aurelius</i><span>A Roman emperor&rsquo;s private notes on duty, patience, and what is within our control.</span></li>
+            <li><b>Poor Charlie&rsquo;s Almanack</b><i>Charlie Munger, ed. Peter D. Kaufman</i><span>Mental models, inversion, and a lifetime of plain common sense.</span></li>
+          </ul>
+        </div>
+      </div>
     </div>
   </div>
 </section>
