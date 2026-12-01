@@ -37,8 +37,10 @@ def apply(h, kind):
         sub("rgba(70,64,58,0.14);padding-top:12px", "rgba(70,64,58,0.14);padding-top:12px")
         sub('style="background:rgba(70,64,58,0.16)"', 'style="background:rgba(70,64,58,0.12)"')
         sub("</style></head><body>", common + """.pt-top h1{font-size:50px;letter-spacing:-0.005em}
+/* letterhead stack, set flush left like the site header; name sits on the headline's baseline, credentials on the subtitle's */
+.pt-mark{text-align:left}
 .pt-mark b{font-size:34px;line-height:1.1;white-space:nowrap}
-.pt-mark .pt-cred{display:block;font-family:var(--heading);font-style:italic;font-size:19.5px;line-height:1.3;color:var(--gold-light);opacity:.9;margin-top:3px;white-space:nowrap}
+.pt-mark .pt-cred{display:block;font-family:var(--heading);font-style:italic;font-size:19.5px;line-height:1.3;color:var(--gold-light);opacity:.9;margin-top:16.3px;white-space:nowrap}
 .pt-cred sup{font-size:.55em;font-style:normal}
 .pt-body h2{font-weight:400;font-size:26px}
 .pt-body h2::after{content:'';display:block;width:36px;height:2px;background:var(--gold);margin:9px 0 2px}
