@@ -1,0 +1,173 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Where Good Advice Earns Its Keep | Jordan M. Whitledge</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Sans+3:wght@400;500;600&display=block" rel="stylesheet">
+<style>
+:root{--navy:#1B2A4A;--navy-deep:#111D33;--gold:#B5823F;--gold-light:#D6AF72;--gold-hover:#916835;--charcoal:#46403A;--slate:#6F675C;--paper:#F8F3EA;
+--heading:'Newsreader',Georgia,serif;--body:'Source Sans 3',sans-serif;--hair:rgba(70,64,58,0.22)}
+@page{size:8.5in 11in;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{font-family:var(--body);color:var(--charcoal);-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:8.5in;height:11in;background:var(--paper);position:relative;overflow:hidden;page-break-after:always;display:flex;flex-direction:column}
+.page:last-child{page-break-after:auto}
+
+/* letterhead band */
+.top{background:var(--navy-deep);color:#fff;padding:0.34in 0.6in 0.3in;display:flex;justify-content:space-between;gap:0.45in}
+.eyebrow{font-size:8.5pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.top h1{font-family:var(--heading);font-weight:400;font-size:23pt;line-height:1.1;margin-top:5pt;white-space:nowrap;letter-spacing:-0.005em}
+.deck{font-size:10.5pt;color:#E9E3D8;margin-top:6pt;max-width:4.6in;line-height:1.4}
+/* letterhead stack, as on the site header and the Long View poster: flush left, name on the headline's
+   baseline, credentials on the subtitle's (aligned by alignMark below), credentials in gold italic serif, no rule */
+.top{align-items:flex-start}
+.mark{text-align:left;flex:none}
+.mark b{display:block;font-family:var(--heading);font-weight:400;font-size:15.6pt;line-height:1.1;white-space:nowrap}
+.mark .cred{display:block;font-family:var(--heading);font-style:italic;font-size:9pt;line-height:1.3;color:var(--gold-light);opacity:.9;white-space:nowrap}
+.mark .cred sup{font-size:.55em;font-style:normal}
+.top.slim{padding:0.22in 0.6in 0.2in;align-items:flex-end}
+.top.slim .eyebrow{font-size:8pt}
+.top.slim .mark b{font-size:12.5pt}
+.top.slim .mark .cred{font-size:8pt;margin-top:2pt}
+.top.slim .eyebrow{padding-bottom:1.5pt}
+
+.body{padding:0.2in 0.6in 0;flex:1;min-height:0}
+
+/* opening: set like a letter, serif, one measure */
+.intro{font-family:var(--heading);font-size:10.6pt;line-height:1.45;max-width:6.4in}
+.intro p+p{margin-top:6pt}
+.instr{font-family:var(--heading);font-style:italic;font-size:9.6pt;color:var(--slate);margin-top:9pt;max-width:6.4in;line-height:1.45}
+
+/* the ledger: one ruled form, a heading row per part, Yes / Not yet columns */
+table.ledger{width:100%;border-collapse:collapse;margin-top:13pt;table-layout:fixed}
+.ledger col.n{width:0.3in}.ledger col.yn{width:0.52in}
+.ledger th.part{text-align:left;font-family:var(--heading);font-weight:500;font-size:12.5pt;color:var(--navy);padding:0 0 4pt;letter-spacing:.01em}
+.ledger th.colh{font-size:7pt;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);text-align:center;vertical-align:bottom;padding-bottom:5pt}
+.ledger tr.head th{border-bottom:1.4px solid var(--navy)}
+.ledger tr.head.next th{padding-top:11pt}
+.ledger td{border-bottom:0.75px solid var(--hair);padding:3.9pt 0;vertical-align:top;font-size:9.8pt;line-height:1.38}
+.ledger td.n{font-family:var(--heading);font-size:9.5pt;color:var(--gold-hover);padding-top:4.3pt}
+.ledger td.yn{text-align:center}
+.ledger td.yn span{display:inline-block;width:9.5pt;height:9.5pt;border:1px solid var(--navy);margin-top:1.5pt}
+.ledger td.note{font-family:var(--heading);font-style:italic;font-size:9.4pt;color:var(--slate);border-bottom:0.75px solid var(--hair);padding:4.5pt 0 4pt}
+.ledger td.q{padding-right:10pt}
+
+/* closing: plain prose under a rule, then the review line */
+.close{margin-top:13pt;border-top:1.4px solid var(--navy);padding-top:8pt}
+.close h2{font-family:var(--heading);font-weight:500;font-size:12.5pt;color:var(--navy)}
+.close p{font-family:var(--heading);font-size:10pt;line-height:1.45;margin-top:5pt}
+.review{display:flex;gap:0.25in;margin-top:13pt;font-size:8.5pt;color:var(--slate);letter-spacing:.02em}
+.review div{flex:1;display:flex;align-items:flex-end;gap:6pt;white-space:nowrap}
+.review i{flex:1;border-bottom:0.75px solid var(--charcoal);height:12pt}
+
+.foot{padding:0 0.6in 0.32in;font-size:7.3pt;line-height:1.45;color:var(--slate)}
+.foot .line{border-top:0.75px solid var(--hair);padding-top:6pt}
+.foot p+p{margin-top:3pt}
+.foot strong{color:var(--charcoal);font-weight:600}
+.pg{display:flex;justify-content:space-between;align-items:baseline;margin-top:7pt;font-size:7.5pt;color:var(--slate)}
+.pg b{font-family:var(--heading);font-weight:400;color:var(--navy);font-size:9pt}
+</style></head>
+<body>
+
+<!-- ===================== PAGE 1 ===================== -->
+<section class="page">
+  <header class="top">
+    <div>
+      <div class="eyebrow">A checklist from The Whitledge Brief</div>
+      <h1>Where good advice earns its keep</h1>
+      <p class="deck">Twenty questions to ask of any financial plan, whether you work with an advisor or manage your own money.</p>
+    </div>
+    <div class="mark" id="mark"><b>Jordan M. Whitledge</b><span class="cred">CFA<sup>®</sup>, CFP<sup>®</sup>, Adjunct Professor of Economics</span></div>
+  </header>
+
+  <div class="body">
+    <div class="intro">
+      <p>Most people judge financial advice by the investments: which funds were chosen and how they did last year. The research points somewhere else. Vanguard has studied what good advice is worth for twenty-five years, and it estimates that a well-run plan can add about 3% a year in net returns over time. Very little of that comes from picking investments. It comes from costs, taxes, and discipline, and the largest single piece comes from avoiding the expensive mistake in a frightening market.</p>
+      <p>That value arrives unevenly. In a calm year it is small and easy to overlook. In a bad year it can be most of the total.</p>
+    </div>
+    <p class="instr">Mark Yes only when the answer is plain. Every Not yet is worth a conversation.</p>
+
+    <table class="ledger">
+      <colgroup><col class="n"><col><col class="yn"><col class="yn"></colgroup>
+      <tr class="head"><th></th><th class="part">Behavior</th><th class="colh">Yes</th><th class="colh">Not yet</th></tr>
+      <tr><td></td><td class="note" colspan="3">Vanguard puts the value of behavioral coaching at up to 2% a year or more. The work is done in advance, while you are calm.</td></tr>
+      <tr><td class="n">1</td><td class="q">My goals are written down with amounts and dates, and each one is tied to something I care about, not only a number.</td><td class="yn"><span></span></td><td class="yn"><span></span></td></tr>
+      <tr><td class="n">2</td><td class="q">I know the money experiences that shape how I react: a parent's hardship, a fraud in the family, a market crash I lived through.</td><td class="yn"><span></span></td><td class="yn"><span></span></td></tr>
+      <tr><td class="n">3</td><td class="q">I know ahead of time what I will do in a sharp market decline, and it is part of my plan.</td><td class="yn"><span></span></td><td class="yn"><span></span></td></tr>
+      <tr><td class="n">4</td><td class="q">I have someone, or a rule, I check with before making changes during a market swing.</td><td class="yn"><span></span></td><td class="yn"><span></span></td></tr>
+
+      <tr class="head next"><th></th><th class="part">Allocation</th><th class="colh"></th><th class="colh"></th></tr>
+      <tr><td class="n">5</td><td class="q">My mix of stocks and bonds fits both my comfort with risk and my ability to absorb a loss (time horizon, income, other assets).</td><td class="yn"><span></span></td><td class="yn"><span></span></td></tr>
+      <tr><td class="n">6</td><td class="q">My investments are diversified, and I understand the role each one plays.</td><td class="yn"><span></span></td><td class="yn"><span></span></td></tr>
+      <tr><td class="n">7</td><td class="q">I hold enough cash and bonds for near-term spending that a bad market is unlikely to force me to sell stocks at a low.</td><td class="yn"><span></span></td><td class="yn"><span></span></td></tr>
+      <tr><td class="n">8</td><td class="q">My mix is reviewed when my life changes: a new job, a business sale, a retirement date, an inheritance.</td><td class="yn"><span></span></td><td class="yn"><span></span></td></tr>
+
+      <tr class="head next"><th></th><th class="part">Cost</th><th class="colh"></th><th class="colh"></th></tr>
+      <tr><td class="n">9</td><td class="q">I know my total annual cost in dollars, counting fund expenses and any advice fee.</td><td class="yn"><span></span></td><td class="yn"><span></span></td></tr>
+      <tr><td class="n">10</td><td class="q">I understand what I receive for the fees I pay.</td><td class="yn"><span></span></td><td class="yn"><span></span></td></tr>
+    </table>
+  </div>
+
+  <footer class="foot">
+    <div class="pg"><b>Where good advice earns its keep</b><span>Continued overleaf &middot; 1 of 2</span></div>
+  </footer>
+</section>
+
+<!-- ===================== PAGE 2 ===================== -->
+<section class="page">
+  <header class="top slim">
+    <div class="eyebrow">Where good advice earns its keep, continued</div>
+    <div class="mark"><b>Jordan M. Whitledge</b><span class="cred">CFA<sup>®</sup>, CFP<sup>®</sup>, Adjunct Professor of Economics</span></div>
+  </header>
+
+  <div class="body">
+    <table class="ledger" style="margin-top:0">
+      <colgroup><col class="n"><col><col class="yn"><col class="yn"></colgroup>
+      <tr class="head"><th></th><th class="part">Rebalancing</th><th class="colh">Yes</th><th class="colh">Not yet</th></tr>
+      <tr><td class="n">11</td><td class="q">My portfolio is rebalanced on a regular schedule or when it drifts from its target, with an eye on trading costs and taxes.</td><td class="yn"><span></span></td><td class="yn"><span></span></td></tr>
+
+      <tr class="head next"><th></th><th class="part">Taxes</th><th class="colh"></th><th class="colh"></th></tr>
+      <tr><td class="n">12</td><td class="q">Tax-inefficient holdings, such as taxable bonds, sit in IRAs and 401(k)s where possible, and tax-efficient holdings sit in taxable accounts.</td><td class="yn"><span></span></td><td class="yn"><span></span></td></tr>
+      <tr><td class="n">13</td><td class="q">Losses in taxable accounts are used to offset gains when the opportunity arises.</td><td class="yn"><span></span></td><td class="yn"><span></span></td></tr>
+      <tr><td class="n">14</td><td class="q">Someone reviews my tax return each year alongside my investments, looking for decisions I can still make.</td><td class="yn"><span></span></td><td class="yn"><span></span></td></tr>
+
+      <tr class="head next"><th></th><th class="part">Retirement income</th><th class="colh"></th><th class="colh"></th></tr>
+      <tr><td class="n">15</td><td class="q">I know which accounts I will draw from first in retirement, and why.</td><td class="yn"><span></span></td><td class="yn"><span></span></td></tr>
+      <tr><td class="n">16</td><td class="q">My spending plan can adjust when markets fall, which helps protect against a bad stretch early in retirement.</td><td class="yn"><span></span></td><td class="yn"><span></span></td></tr>
+      <tr><td class="n">17</td><td class="q">I know where my retirement income will come from each year: dividends, interest, and withdrawals.</td><td class="yn"><span></span></td><td class="yn"><span></span></td></tr>
+
+      <tr class="head next"><th></th><th class="part">Beyond the portfolio</th><th class="colh"></th><th class="colh"></th></tr>
+      <tr><td class="n">18</td><td class="q">My Social Security claiming decision was made with my whole plan in view.</td><td class="yn"><span></span></td><td class="yn"><span></span></td></tr>
+      <tr><td class="n">19</td><td class="q">My spouse or family knows where everything is and whom to call if something happens to me.</td><td class="yn"><span></span></td><td class="yn"><span></span></td></tr>
+      <tr><td class="n">20</td><td class="q">My will, powers of attorney, and every beneficiary designation are current and agree with one another.</td><td class="yn"><span></span></td><td class="yn"><span></span></td></tr>
+    </table>
+
+    <div class="close">
+      <h2>Reading the results</h2>
+      <p>Count the Yes marks, but don't treat the total as a grade. A plan with eighteen of them and two Not yets under Behavior has a larger gap than a plan with fifteen and every Behavior line marked, because behavior is where the largest and least predictable costs show up.</p>
+      <p>If you work with an advisor, bring this list to your next meeting and ask where each line lives in your plan. Good advisors deliver real value on every line here, and they will welcome the question.</p>
+      <p>If you manage your own money, start small. Choose the one Not yet that would cost the most if it stayed that way, settle it this quarter, and then choose the next.</p>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="line">
+      <p><strong>Sources.</strong> Vanguard, "Putting a value on your value: Quantifying Vanguard Advisor's Alpha" (2022 revision) and "Celebrating Vanguard Advisor's Alpha: Clients and their advisors thriving together for 25 years" (2025). Vanguard's figures are estimates drawn from its own assumptions and analysis; they vary by person and over time, are not guaranteed, and individual results will differ. The distinction between comfort with risk and ability to absorb a loss follows the CFA Institute's investment policy framework. Lines 1 and 2 draw on Charles Chaffin's work on the psychology of financial planning (Rational Reminder, episode 395, 2026).</p>
+      <p><strong>For educational purposes only.</strong> This checklist is not personalized investment, tax, or legal advice, and it is not a recommendation of any security or strategy. It reflects Jordan M. Whitledge's personal views. Jordan is not affiliated with Vanguard, PWL Capital, or the Rational Reminder podcast. Talk with a qualified professional about your own situation.</p>
+    </div>
+    <div class="pg"><b>JordanWhitledge.com</b><span>&copy; 2026 Jordan M. Whitledge &middot; 2 of 2</span></div>
+  </footer>
+</section>
+
+<script>
+// Letterhead alignment: name on the headline's baseline, credentials on the subtitle's first line.
+function baseline(el){const m=document.createElement('span');m.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';el.insertBefore(m,el.firstChild);const y=m.getBoundingClientRect().top;m.remove();return y;}
+function alignMark(){
+  const mark=document.getElementById('mark'), top=mark.parentElement;
+  const nm=mark.querySelector('b'), cr=mark.querySelector('.cred');
+  mark.style.marginTop='0px'; cr.style.marginTop='0px';
+  mark.style.marginTop=(baseline(top.querySelector('h1'))-baseline(nm))+'px';
+  cr.style.marginTop=(baseline(top.querySelector('.deck'))-baseline(cr))+'px';
+  document.body.dataset.aligned='1';
+}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(alignMark);
+</script>
+</body></html>

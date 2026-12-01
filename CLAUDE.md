@@ -32,6 +32,19 @@ The site positions Jordan as an **educator and thought leader**, not as someone 
 **Tagline:** "Common Sense Finance, Uncommon Wealth"
 **Credentials:** CFA® charterholder, CFP® professional, MBA, Adjunct Professor of Economics
 
+## Letterhead: name and credentials (applies to everything, every time)
+
+Jordan set this standard and should never have to ask for it again. It applies to the site header, every chart, poster, download, PDF, checklist, social image, and claude.ai version, and to every page of a multi-page piece, including continuation bands.
+
+- **Wording, exactly:** `Jordan M. Whitledge` on one line; `CFA®, CFP®, Adjunct Professor of Economics` beneath it (® as `<sup>`, set upright at .55em).
+- **Name:** Newsreader, regular weight, white on the navy band.
+- **Credentials:** Newsreader *italic*, `--gold-light`, opacity .9. Not sans-serif, not a gray or cream color.
+- **No gold rule** between the name and the credentials (removed Nov 2026).
+- **Flush left** within its block, sitting on the right side of a header band. Never right-aligned text.
+- **Baselines:** the name sits on the headline's baseline and the credentials on the subtitle's first-line baseline. Align them in code (see `alignMark()` in `_build/asset-class-returns/index.html` and `_build/advice-checklist/checklist.html`), not by eye. Keep the headline on one line so the stack stays compact.
+- **Reference implementations:** the site nav (`.nav-name` / `.nav-creds` in `styles.css`), the Long View poster (`.pt-mark` in `long-view-src/poster.html`), the advice checklist. Copy from these; do not restyle.
+- **Builds enforce it:** `_build/advice-checklist/build.js` fails if the letterhead drifts. Add the same check to any new build script.
+
 ## Charts on the site
 
 - **The Long View** (`/long-view`): subscriber-gated poster (see Decisions locked in on the session-close branch).
@@ -100,7 +113,7 @@ v1 site is content-complete. Remaining items are user-side (assets, page creatio
 
 - **Headshot** — preview markup expects `headshot.jpg` at project root for local rendering. For Squarespace prod, upload via Image Block on About page.
 - **Custom domain email** — when iCloud+ Custom Email Domain is configured, swap `mailto:` line in `11-contact.html` and preview footer.
-- **Lead magnet PDF** — "The Advisor's Alpha Checklist" (Vanguard-research-based framework for evaluating good financial advice). Wire to Squarespace Form Block on Resources page once ready.
+- **Lead magnet** — live Dec 1, 2026 as "Where Good Advice Earns Its Keep" (renamed from "The Advisor's Alpha Checklist"; the speaking talk keeps the Advisor's Alpha title). Gated at `/advice-checklist` with the same Kit form (9657065) as The Long View, redirecting to the noindex `/advice-checklist-download`. Source and build steps: `_build/advice-checklist/README.md`. Twenty Yes / Not yet lines with clickable PDF boxes; Jordan rejected risk questionnaires (do not add one), absolute wording ("never," "every fee," a fixed % decline), knocks on investment choices or income investing, and a QR code. Route content changes through DCM compliance.
 - **Privacy Policy + Disclaimers content** — Squarespace pages at `/privacy`, `/disclaimers`
 - **Squarespace pages to create** so internal links don't 404: `/the-brief`, `/privacy`, `/disclaimers`, `/about`, `/speaking`, `/teaching`, `/reading`, `/resources`, `/contact`
 
