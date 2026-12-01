@@ -52,6 +52,36 @@ const PDF = path.join(DL_DIR, 'where-good-advice-earns-its-keep.pdf');
 
   await p.pdf({ path: PDF, width: '8.5in', height: '11in', printBackground: true, preferCSSPageSize: true });
 
+  // Clickable boxes: Chromium prints no form fields, so lay a checkbox field over each printed box.
+  // Positions come from the rendered page (CSS px at 96/in -> PDF points at 72/in, y measured from the bottom).
+  const boxes = await p.evaluate(() => [...document.querySelectorAll('.page')].flatMap((pg, pi) => {
+    const top = pg.getBoundingClientRect().top;
+    return [...pg.querySelectorAll('.ledger tr')].filter(tr => tr.querySelector('td.n')).flatMap(tr => {
+      const q = tr.querySelector('td.n').textContent.trim();
+      return [...tr.querySelectorAll('td.yn span')].map((sp, k) => {
+        const r = sp.getBoundingClientRect();
+        return { page: pi, q, which: k === 0 ? 'yes' : 'not_yet', x: r.left, y: r.top - top, w: r.width, h: r.height };
+      });
+    });
+  }));
+  const { PDFDocument, rgb } = require('pdf-lib');
+  const doc = await PDFDocument.load(fs.readFileSync(PDF));
+  const form = doc.getForm();
+  const navy = rgb(0x1B / 255, 0x2A / 255, 0x4A / 255);
+  for (const bx of boxes) {
+    const pg = doc.getPage(bx.page), H = pg.getHeight(), k = 72 / 96;
+    const cb = form.createCheckBox(`q${bx.q.padStart(2, '0')}_${bx.which}`);
+    // The field draws its own square (paper fill, navy border) exactly over the printed one, so it looks the same ticked or not.
+    cb.addToPage(pg, { x: bx.x * k, y: H - (bx.y + bx.h) * k, width: bx.w * k, height: bx.h * k, textColor: navy,
+      backgroundColor: rgb(1, 1, 1), borderColor: navy, borderWidth: 0.75 });
+  }
+  doc.setTitle('Where Good Advice Earns Its Keep | Jordan M. Whitledge');
+  doc.setAuthor('Jordan M. Whitledge');
+  fs.writeFileSync(PDF, await doc.save());
+  const qs = new Set(boxes.map(b => b.q));
+  console.log('form fields', boxes.length, 'for', qs.size, 'questions');
+  if (boxes.length !== qs.size * 2) { console.error('Every question needs a Yes and a Not yet field.'); process.exit(1); }
+
   const pages = await p.$$('.page');
   await pages[0].screenshot({ path: path.join(ROOT, 'images/advice-checklist-preview.jpg'), type: 'jpeg', quality: 86 });
   await pages[1].screenshot({ path: path.join(ROOT, 'images/advice-checklist-page2.jpg'), type: 'jpeg', quality: 86 });
