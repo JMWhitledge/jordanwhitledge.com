@@ -65,7 +65,22 @@ CLAUDE.md                                  This file
 - **LinkedIn:** `https://www.linkedin.com/in/jordanwhitledge/`
 - **Calculators:** **deferred to v2.** Resources page in v1 is just the lead magnet. The Fee Impact prototype is preserved in `blocks/_v2-deferred/`. URL pattern reserved as `/calculators/<slug>` for when v2 happens.
 - **Nav:** Option A "Letterhead" (Nov 2026, replaced Option B) — single deep-navy bar; wordmark "Jordan M. Whitledge" with `CFA®, CFP®, Adjunct Professor of Economics` set beneath in small gold italic serif (no accent rule, no separate credential strip). Title-case nav links; Subscribe is an outlined gold button. Credentials stay visible on mobile.
+- **Homepage (Dec 2026):** credentials stated once below the header (About paragraph only; hero sentence opens "I advise families…"); no credentials strip; no small gold all-caps section labels or hero dash-and-dots eyebrow; gold italic reserved for the hero's "Uncommon Wealth." (About heading's second line is plain white).
+- **Footer (Dec 2026):** compact three lines on every main page — name + tagline left, six page links in one row right; disclaimer; © · Privacy · Disclaimers with LinkedIn once. No "Pages/Connect" labels, no duplicate LinkedIn or Subscribe links. (Privacy/Disclaimers keep their own one-line footer.)
+- **The Long View is subscriber-gated (Dec 2026):** `/long-view` shows the preview and a Kit form (9657065) whose `after_subscribe` redirects to `/long-view-download` (noindex, unlisted). Poster files live in `downloads/lv-5a6c17b63a/`; old `/downloads/the-long-view.{pdf,png}` redirect to the form via `vercel.json`. Soft gate by design. If Kit shows a message instead of redirecting, set the form's "After subscribing" redirect in Kit.
+- **Reading list (Resources `#reading`):** 25 books in four groups (Investing & Markets 9, Behavioral Finance & Decision-Making 6, History & Economics 7, Work & Character 3), curated title by title with Jordan in Dec 2026. Add or remove only with his say; no single-book groups.
+- **Resources:** worksheets and the "calculators coming soon" line removed (Dec 2026) — no placeholder promises on the live site. The Advisor's Alpha Checklist "Coming soon" card remains pending his decision.
+- **Each main page has exactly one `<h1>`** (About, The Brief, Speaking, Teaching, Resources, plus pages that already had one). Styling comes from classes, so tag changes don't alter looks.
+- **Industry critiques are balanced** on About and Teaching (Dec 2026 rewrites credit good advisors/educators), per the compliance posture.
+
 ## Outstanding work
+
+Open site items from the Dec 2026 review (see `logs/sessions/2026-12-01-header-homepage-footer-resources.md`):
+- About page: remove the credentials strip (its "Certified Financial Planner™" wording also doesn't match CFP Board's current mark style).
+- Inner pages: remove small gold all-caps section labels and extra gold italics to match the homepage.
+- Decide the Advisor's Alpha Checklist "Coming soon" card: finish it or remove it.
+- Homepage: replace "New here? Three ways in." cards with a real essay excerpt (Jordan to pick the excerpt).
+- Rebuild the Long View poster/social images and the Red, Blue, and Green share image so they show "JordanWhitledge.com".
 
 v1 site is content-complete. Remaining items are user-side (assets, page creation in Squarespace) — see "Pending user input" below.
 
@@ -82,7 +97,7 @@ v1 site is content-complete. Remaining items are user-side (assets, page creatio
 Explicitly cut from v1 scope. Revisit after launch when analytics show what visitors actually engage with:
 
 - **Interactive calculators** — 6 planned (Fee Impact, Retirement Readiness, Portfolio Visualizer, Tax-Loss Harvesting, Roth Conversion, Social Security). Fee Impact prototype preserved in `blocks/_v2-deferred/calc-fee-impact.html` — pattern is locked, just rehydrate when ready. URL pattern: `/calculators/<slug>`.
-- **Worksheet downloads** — Goal Planning, Net Worth, Cash Flow, Interview an Advisor, Tax Drag Audit, Financial Wellness Assessment. Pattern: gated PDFs at `/resources/<slug>`.
+- **Worksheet downloads** (cards removed from the live Resources page Dec 2026; rebuild only when the files exist) — Goal Planning, Net Worth, Cash Flow, Interview an Advisor, Tax Drag Audit, Financial Wellness Assessment. Pattern: gated PDFs at `/resources/<slug>`.
 - **IA simplification** — 8 nav items → 5 max; consolidate Speaking + Teaching; demote Reading.
 - **Homepage cut** — current home has 12 sections; v2 target is 3–4 (hero / one editorial proof / trust strip / newsletter signup). Everything else lives on dedicated pages.
 - **Conversion focus** — pick newsletter as the single primary CTA across the entire site.
@@ -106,3 +121,11 @@ Jordan is actively planning to move off Squarespace.
 - **Reading list strategy:** dedicated /reading page (not on homepage scroll), heavily linked from About + Brief contexts.
 - **Nav treatment:** Option A letterhead (see Decisions locked in).
 - **Brand tagline "Good things come to those who start.":** wired into the newsletter section as an italic serif lead-in above the eyebrow. Lives in `blocks/04-home-newsletter.html` and the design reference newsletter section. In v2 consider expanding placement (footer signature, About page, etc.) once the line proves itself in context.
+
+## Working preferences (from Jordan)
+
+- **No AI-template tells.** He dislikes decorative devices that read as generated: gold accent rules under the wordmark, tracked all-caps eyebrow labels with dot separators, repeated gold-italic second lines, icon-in-square card grids. Default to quiet, traditional, letterpress-style restraint.
+- **Preview before live for anything under his name.** Show a before/after or screenshot for design changes; show exact wording for copy (especially compliance-sensitive copy and lists he curates) and wait for "make it live."
+- **Live means `main`.** Vercel deploys `main` immediately. Do review work on a branch; other sessions also push to `main`, so always fetch and rebase onto `origin/main` before pushing, and verify on the live site afterward.
+- **Positioning watch-out:** Peter Lazaroff's hero uses the same gold-italic second-line device ("Smart money decisions, *made simple*"). Keep the navy identity distinct; avoid moves that make the two sites rhyme further.
+- **Kit:** the Kit connector requires a paid Kit plan, so Kit settings can't be changed from a session; make Kit-side changes in Kit's own UI.
