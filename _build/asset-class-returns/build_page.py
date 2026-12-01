@@ -87,6 +87,10 @@ chart_css = scope(css) + """
 .acr-hero{background:var(--navy-deep);padding:80px 40px 64px}
 .acr-hero h1{font-family:var(--heading);font-weight:400;color:var(--white);font-size:clamp(2.1rem,4.4vw,3.2rem);line-height:1.12;max-width:18em;margin:6px 0 18px;text-wrap:balance}
 .acr-hero p{color:rgba(255,255,255,0.82);font-size:1.12rem;line-height:1.6;max-width:40em;margin:0;text-wrap:balance}
+.acr-hero p{margin-bottom:28px}
+.acr-hero .btns{display:flex;flex-wrap:wrap;gap:14px}
+.acr-hero p.acr-dl{font-size:0.85rem;color:rgba(255,255,255,0.62);margin:12px 0 0}
+.acr-hero p.acr-dl a{color:var(--gold-light)}
 .acr-body{padding:24px 40px 8px}
 .acr-cta{padding:48px 40px 16px}
 .acr-cta p{max-width:40em;line-height:1.65;margin:8px 0 20px}
@@ -130,6 +134,10 @@ page = f"""{head}<style>
     <div class="section-label reveal">Charts</div>
     <h1 class="reveal">{h1}</h1>
     <p class="reveal">{dek}</p>
+    <div class="btns reveal">
+      <a href="/downloads/{SLUG}.pdf" class="btn-primary" download>Download the poster (PDF) &rarr;</a>
+    </div>
+    <p class="acr-dl reveal">Free &middot; print-ready at poster size &middot; <a href="/downloads/{SLUG}.png" target="_blank" rel="noopener">full-size image</a></p>
   </div>
 </section>
 <div class="acr">

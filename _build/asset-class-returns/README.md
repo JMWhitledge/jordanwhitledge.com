@@ -10,6 +10,7 @@
 | `check_claims.py` | Confirms every fixed sentence in `index.html` still matches the data. |
 | `build_page.py` | Wraps the chart in the site's head, nav and footer (taken from `long-view.html`) and writes `/asset-class-returns.html` and `/data/asset-class-returns.json`. |
 | `render_site_check.js` | Renders the built page at 390, 1160 and 1440px and reports errors or overflow. |
+| `build_poster.js` | Builds the downloadable poster, `/downloads/asset-class-returns.pdf` and `.png`, in the Long View poster format (2,000 px wide; PNG at 2x). |
 | `make_images.js` | Rebuilds the Resources card thumbnail and the link-preview image. |
 
 ## Each January
@@ -22,6 +23,7 @@ cd ../..
 python3 _build/asset-class-returns/build_page.py
 node _build/asset-class-returns/render_site_check.js
 node _build/asset-class-returns/make_images.js   # then convert the PNGs to the two JPGs in /images
+node _build/asset-class-returns/build_poster.js
 ```
 
 Then update the `lastmod` date for `/asset-class-returns` in `sitemap.xml`, review on a preview branch, and merge to `main`. The `asset-class-chart-update` skill runs these steps.
