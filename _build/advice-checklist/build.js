@@ -28,6 +28,25 @@ const PDF = path.join(DL_DIR, 'where-good-advice-earns-its-keep.pdf');
     return { page: i + 1, room: Math.round(room), overflow: body.scrollHeight - body.clientHeight, fonts: document.fonts.check('12px Newsreader') };
   }));
   console.log(report);
+
+  // Letterhead check (the site standard): flush left, name on the headline's baseline,
+  // credentials on the subtitle's, credentials in italic serif, no rule. Fails the build otherwise.
+  await p.waitForFunction(() => document.body.dataset.aligned === '1');
+  const lh = await p.evaluate(() => {
+    const bl = el => { const m = document.createElement('span'); m.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; el.insertBefore(m, el.firstChild); const y = m.getBoundingClientRect().top; m.remove(); return y; };
+    const mark = document.getElementById('mark'), top = mark.parentElement, cr = mark.querySelector('.cred');
+    const cs = getComputedStyle(cr);
+    return {
+      name: Math.abs(bl(top.querySelector('h1')) - bl(mark.querySelector('b'))),
+      cred: Math.abs(bl(top.querySelector('.deck')) - bl(cr)),
+      left: getComputedStyle(mark).textAlign === 'left',
+      italicSerif: cs.fontStyle === 'italic' && cs.fontFamily.includes('Newsreader'),
+      noRule: !document.querySelector('.mark i'),
+      everyPage: [...document.querySelectorAll('.page')].every(pg => pg.querySelector('.mark .cred')),
+    };
+  });
+  console.log('letterhead', lh);
+  if (lh.name > 1 || lh.cred > 1 || !lh.left || !lh.italicSerif || !lh.noRule || !lh.everyPage) { console.error('Letterhead does not match the site standard.'); process.exit(1); }
   if (report.some(r => r.room < 12 || r.overflow > 0)) { console.error('Content overflows a page.'); process.exit(1); }
   if (!report[0].fonts) { console.error('Newsreader did not load.'); process.exit(1); }
 

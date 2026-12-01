@@ -14,15 +14,20 @@ body{font-family:var(--body);color:var(--charcoal);-webkit-font-smoothing:antial
 /* letterhead band */
 .top{background:var(--navy-deep);color:#fff;padding:0.36in 0.55in 0.3in;display:flex;justify-content:space-between;align-items:flex-end;gap:0.3in}
 .eyebrow{font-size:8.5pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
-.top h1{font-family:var(--heading);font-weight:400;font-size:25pt;line-height:1.1;margin-top:5pt}
+.top h1{font-family:var(--heading);font-weight:400;font-size:23pt;line-height:1.1;margin-top:5pt;white-space:nowrap}
 .deck{font-size:10.5pt;color:#E9E3D8;margin-top:6pt;max-width:4.6in;line-height:1.4}
-.mark{text-align:right;flex:none}
-.mark b{display:block;font-family:var(--heading);font-weight:400;font-size:14pt}
-.mark i{display:block;width:36px;height:2px;background:var(--gold-light);margin:6px 0 6px auto}
-.mark span{font-size:8pt;color:#E9E3D8}
+/* letterhead stack, as on the site header and the Long View poster: flush left, name on the headline's
+   baseline, credentials on the subtitle's (aligned by alignMark below), credentials in gold italic serif, no rule */
+.top{align-items:flex-start}
+.mark{text-align:left;flex:none}
+.mark b{display:block;font-family:var(--heading);font-weight:400;font-size:17pt;line-height:1.1;white-space:nowrap}
+.mark .cred{display:block;font-family:var(--heading);font-style:italic;font-size:9.6pt;line-height:1.3;color:var(--gold-light);opacity:.9;white-space:nowrap}
+.mark .cred sup{font-size:.55em;font-style:normal}
 .top.slim{padding:0.22in 0.55in 0.18in;align-items:center}
 .top.slim .eyebrow{font-size:8pt}
-.top.slim .mark b{font-size:11pt}
+.top.slim{align-items:center}
+.top.slim .mark b{font-size:12pt}
+.top.slim .mark .cred{font-size:8pt;margin-top:2pt}
 
 .body{padding:0.22in 0.55in 0;flex:1;min-height:0}
 .intro{font-family:var(--heading);font-size:10.8pt;line-height:1.45;color:var(--charcoal)}
@@ -57,7 +62,7 @@ ul.q li:last-child{border-bottom:0}
 .foot strong{color:var(--charcoal);font-weight:600}
 .pg{display:flex;justify-content:space-between;margin-top:6pt;font-size:7.5pt;color:var(--slate)}
 .p1 .sec{margin-top:15pt}
-.p1 ul.q li{padding:4.6pt 0}
+.p1 ul.q li{padding:4.1pt 0}
 .p1 .intro{font-size:11.2pt;line-height:1.5}
 .p1 .how{margin-top:9pt}
 .p1 .why{margin-top:5pt;margin-bottom:2pt}
@@ -73,7 +78,7 @@ ul.q li:last-child{border-bottom:0}
       <h1>Where good advice earns its keep</h1>
       <p class="deck">Twenty questions to ask of any financial plan, whether you work with an advisor or manage your own money.</p>
     </div>
-    <div class="mark"><b>Jordan M. Whitledge</b><i></i><span>CFA<sup>®</sup>, CFP<sup>®</sup>, Adjunct Professor of Economics</span></div>
+    <div class="mark" id="mark"><b>Jordan M. Whitledge</b><span class="cred">CFA<sup>®</sup>, CFP<sup>®</sup>, Adjunct Professor of Economics</span></div>
   </header>
 
   <div class="body">
@@ -124,7 +129,7 @@ ul.q li:last-child{border-bottom:0}
 <section class="page">
   <header class="top slim">
     <div class="eyebrow">Where good advice earns its keep, continued</div>
-    <div class="mark"><b>Jordan M. Whitledge</b></div>
+    <div class="mark"><b>Jordan M. Whitledge</b><span class="cred">CFA<sup>®</sup>, CFP<sup>®</sup>, Adjunct Professor of Economics</span></div>
   </header>
 
   <div class="body">
@@ -184,4 +189,17 @@ ul.q li:last-child{border-bottom:0}
   </footer>
 </section>
 
+<script>
+// Letterhead alignment: name on the headline's baseline, credentials on the subtitle's first line.
+function baseline(el){const m=document.createElement('span');m.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';el.insertBefore(m,el.firstChild);const y=m.getBoundingClientRect().top;m.remove();return y;}
+function alignMark(){
+  const mark=document.getElementById('mark'), top=mark.parentElement;
+  const nm=mark.querySelector('b'), cr=mark.querySelector('.cred');
+  mark.style.marginTop='0px'; cr.style.marginTop='0px';
+  mark.style.marginTop=(baseline(top.querySelector('h1'))-baseline(nm))+'px';
+  cr.style.marginTop=(baseline(top.querySelector('.deck'))-baseline(cr))+'px';
+  document.body.dataset.aligned='1';
+}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(alignMark);
+</script>
 </body></html>
