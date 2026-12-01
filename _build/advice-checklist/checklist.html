@@ -12,31 +12,32 @@ body{font-family:var(--body);color:var(--charcoal);-webkit-font-smoothing:antial
 .page:last-child{page-break-after:auto}
 
 /* letterhead band */
-.top{background:var(--navy-deep);color:#fff;padding:0.36in 0.6in 0.3in;display:flex;justify-content:space-between;gap:0.3in}
-.eyebrow{font-size:8.5pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-light)}
-.top h1{font-family:var(--heading);font-weight:400;font-size:23pt;line-height:1.1;margin-top:5pt;white-space:nowrap}
+.top{background:var(--navy-deep);color:#fff;padding:0.34in 0.6in 0.3in;display:flex;justify-content:space-between;gap:0.45in}
+.eyebrow{font-size:8.5pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.top h1{font-family:var(--heading);font-weight:400;font-size:23pt;line-height:1.1;margin-top:5pt;white-space:nowrap;letter-spacing:-0.005em}
 .deck{font-size:10.5pt;color:#E9E3D8;margin-top:6pt;max-width:4.6in;line-height:1.4}
 /* letterhead stack, as on the site header and the Long View poster: flush left, name on the headline's
    baseline, credentials on the subtitle's (aligned by alignMark below), credentials in gold italic serif, no rule */
 .top{align-items:flex-start}
 .mark{text-align:left;flex:none}
-.mark b{display:block;font-family:var(--heading);font-weight:400;font-size:17pt;line-height:1.1;white-space:nowrap}
-.mark .cred{display:block;font-family:var(--heading);font-style:italic;font-size:9.6pt;line-height:1.3;color:var(--gold-light);opacity:.9;white-space:nowrap}
+.mark b{display:block;font-family:var(--heading);font-weight:400;font-size:15.6pt;line-height:1.1;white-space:nowrap}
+.mark .cred{display:block;font-family:var(--heading);font-style:italic;font-size:9pt;line-height:1.3;color:var(--gold-light);opacity:.9;white-space:nowrap}
 .mark .cred sup{font-size:.55em;font-style:normal}
-.top.slim{padding:0.22in 0.6in 0.18in;align-items:center}
+.top.slim{padding:0.22in 0.6in 0.2in;align-items:flex-end}
 .top.slim .eyebrow{font-size:8pt}
-.top.slim .mark b{font-size:12pt}
+.top.slim .mark b{font-size:12.5pt}
 .top.slim .mark .cred{font-size:8pt;margin-top:2pt}
+.top.slim .eyebrow{padding-bottom:1.5pt}
 
 .body{padding:0.2in 0.6in 0;flex:1;min-height:0}
 
 /* opening: set like a letter, serif, one measure */
 .intro{font-family:var(--heading);font-size:10.6pt;line-height:1.45;max-width:6.4in}
-.intro p+p{margin-top:6pt}
-.instr{font-family:var(--heading);font-style:italic;font-size:9.6pt;color:var(--slate);margin-top:7pt;max-width:6.4in;line-height:1.45}
+.intro p+p{margin-top:4.5pt}
+.instr{font-family:var(--heading);font-style:italic;font-size:9.6pt;color:var(--slate);margin-top:5pt;max-width:6.4in;line-height:1.45}
 
 /* the ledger: one ruled form, a heading row per part, Yes / Not yet columns */
-table.ledger{width:100%;border-collapse:collapse;margin-top:11pt;table-layout:fixed}
+table.ledger{width:100%;border-collapse:collapse;margin-top:8pt;table-layout:fixed}
 .ledger col.n{width:0.3in}.ledger col.yn{width:0.52in}
 .ledger th.part{text-align:left;font-family:var(--heading);font-weight:500;font-size:12.5pt;color:var(--navy);padding:0 0 4pt;letter-spacing:.01em}
 .ledger th.colh{font-size:7pt;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);text-align:center;vertical-align:bottom;padding-bottom:5pt}
@@ -79,15 +80,15 @@ table.ledger{width:100%;border-collapse:collapse;margin-top:11pt;table-layout:fi
 
   <div class="body">
     <div class="intro">
-      <p>Most people judge financial advice by the investments: which funds were chosen and how they did last year. The research points elsewhere. Vanguard has studied what advice is worth for twenty-five years, and it estimates that a well-run plan can add about 3% a year in net returns over time. Very little of that comes from picking investments. It comes from costs, taxes, and discipline, and the largest single piece comes from avoiding the expensive mistake in a frightening market.</p>
-      <p>That value arrives unevenly: small in a calm year, most of the total in a bad one. So the list begins with you, not the portfolio.</p>
+      <p>Ask most people how to judge financial advice and they start with the investments: which funds were chosen and how they did last year. Vanguard has studied the question for twenty-five years and finds most of the value elsewhere. It estimates that good advice can add about 3% a year in net returns over time, and that most of it comes from costs, taxes, and discipline rather than from choosing funds.</p>
+      <p>The largest share comes from behavior: the sale that doesn't happen in a frightening market. Because that value shows up mostly in bad years, it is easy to overlook in good ones. This list starts there, then works through the portfolio, taxes, retirement income, and the decisions that never appear on a statement.</p>
     </div>
     <p class="instr">Mark a line Yes only when the answer is plain. Every Not yet is worth a conversation, with an advisor or with yourself.</p>
 
     <table class="ledger">
       <colgroup><col class="n"><col><col class="yn"><col class="yn"></colgroup>
       <tr class="head"><th></th><th class="part">Behavior</th><th class="colh">Yes</th><th class="colh">Not yet</th></tr>
-      <tr><td></td><td class="note" colspan="3">Vanguard puts behavioral coaching at up to 2% a year or more, earned almost entirely in bad markets. The work is done in advance, while you are calm.</td></tr>
+      <tr><td></td><td class="note" colspan="3">Vanguard puts the value of behavioral coaching at up to 2% a year or more. The work is done in advance, while you are calm.</td></tr>
       <tr><td class="n">1</td><td class="q">My goals are written down with amounts and dates, and each one is tied to something I care about, not only a number.</td><td class="yn"><span></span></td><td class="yn"><span></span></td></tr>
       <tr><td class="n">2</td><td class="q">I have measured my risk tolerance with a validated questionnaire, not a conversation alone, and I retake it after a major life change.</td><td class="yn"><span></span></td><td class="yn"><span></span></td></tr>
       <tr><td class="n">3</td><td class="q">I know the money experiences that shape how I react: a parent's hardship, a fraud in the family, a market crash I lived through.</td><td class="yn"><span></span></td><td class="yn"><span></span></td></tr>
