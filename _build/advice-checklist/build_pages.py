@@ -76,7 +76,7 @@ main = f"""<!-- ===================== ADVICE CHECKLIST ===================== -->
       <div class="reveal"><h4>Rebalancing.</h4><p>Bringing the portfolio back to its target mix on a regular schedule.</p></div>
       <div class="reveal"><h4>Taxes.</h4><p>Which accounts hold which investments, and losses put to use when the opportunity arises.</p></div>
       <div class="reveal"><h4>Retirement income.</h4><p>The order you draw from your accounts, and a spending plan that can adjust when markets fall.</p></div>
-      <div class="reveal"><h4>Beyond the portfolio.</h4><p>Social Security timing, insurance coverage, estate documents, and beneficiary designations that agree with one another.</p></div>
+      <div class="reveal"><h4>Beyond the portfolio.</h4><p>Social Security timing, a family that knows where everything is, and estate documents and beneficiary designations that agree with one another.</p></div>
     </div>
   </div>
 </section>
