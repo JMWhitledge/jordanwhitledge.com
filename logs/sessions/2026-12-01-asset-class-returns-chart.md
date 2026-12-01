@@ -13,6 +13,8 @@
 - **Published** at `/asset-class-returns`, free (not gated), with a free poster download; card on Resources.
 
 ## Completed
+- Explainer wording tightened after review: the gap is caused by year-to-year variation, and the annualized return is what $1,000 left alone compounded at (commit 716140d). Live page re-verified against the rebuild, 833 of 833.
+- about-me and whitledge-carousel skills updated to write "JordanWhitledge.com"; carousel footer and CTA no longer force all caps on the address. Delivered as .skill files for Jordan to save.
 - "Average year versus annualized return" explainer; labels "Avg. year" and "Annualized return"; letterhead aligned like the Long View poster (later the same day).
 - Chart page, data file, Resources card, sitemap entry, thumbnail and link-preview images (commit 0980b40).
 - Poster PDF and PNG in the Long View poster format, with a download button (commit 39e4baa).
@@ -23,7 +25,8 @@
 ## Open tasks
 - [ ] Compliance review of the published chart, especially the hypothetical cost-of-chasing panel (Jordan, via DCM/Hadrius).
 - [ ] Merge or close the `session-close-2026-12-01` branch from the earlier session. It holds CLAUDE.md notes and the `.vercelignore` fix, which this session also applied to `main`.
-- [ ] Settle the name format in the about-me brand notes ("Jordan M. Whitledge" on the site vs "Jordan Whitledge, CFA, CFP®, MBA") and the ® on CFA. Update the carousel and about-me skills to write "JordanWhitledge.com."
+- [ ] Settle the name format in the about-me brand notes ("Jordan M. Whitledge" on the site vs "Jordan Whitledge, CFA, CFP®, MBA") and the ® on CFA.
+- [ ] Save the updated about-me, whitledge-carousel and asset-class-chart-update .skill files (Jordan).
 - [ ] Next January: run the annual update with the skill.
 
 ## Notes
