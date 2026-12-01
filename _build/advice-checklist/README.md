@@ -5,10 +5,12 @@
 | File | What it is |
 |---|---|
 | `checklist.html` | The checklist itself. Edit the wording here. |
-| `build.js` | Renders the PDF to `/downloads/ac-7d41e2b9c3/` and the two page previews to `/images/`. Fails if a page overflows. |
+| `build.js` | Renders the PDF to `/downloads/ac-7d41e2b9c3/`, adds a clickable Yes / Not yet field over every printed box, and writes the two page previews to `/images/`. Fails if a page overflows, the letterhead drifts, or a question lacks its fields. |
 | `build_pages.py` | Writes `/advice-checklist.html` and `/advice-checklist-download.html`, taking head, nav and footer from the Long View pages. |
 
 ## Rebuild
+
+Needs Playwright (preinstalled) and pdf-lib for the clickable boxes: `npm install -g pdf-lib@1.17.1`.
 
 ```
 node _build/advice-checklist/build.js
