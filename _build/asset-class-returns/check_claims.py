@@ -96,14 +96,6 @@ check("Grid width still fits the years shown", len(years) <= 27,
       "index.html CSS: .quilt.wide{min-width:1320px}",
       f"{len(years)} years now; raise min-width by about 50px per year past 25, or roll --start forward")
 
-# 8. By-the-numbers heading: "Every stock asset class lost more than half at its worst. The 60/40 lost 31%."
-_dd = D["drawdowns"]
-_stocks = ["LC", "SC", "DM", "EM", "RE"]
-check("Every stock class's max drawdown exceeds 50%, and the 60/40's rounds to 31%",
-      all(_dd[k]["dd"] < -50 for k in _stocks) and round(-_dd["SF"]["dd"]) == 31,
-      "by-the-numbers heading: “Every stock asset class lost more than half at its worst. The 60/40 lost 31%.”",
-      ", ".join(f"{names[k]} {_dd[k]['dd']:.1f}%" for k in _stocks + ["SF"]))
-
 print()
 print("All written sentences still hold." if all(results) else "Rewrite the CHANGED sentences in index.html before publishing.")
 sys.exit(0 if all(results) else 1)

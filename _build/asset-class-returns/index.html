@@ -127,8 +127,8 @@ footer.fine strong{color:var(--ink)}
   <div class="band-in">
     <div>
       <div class="eyebrow">Asset class returns · <span data-f="span">2001–2025</span></div>
-      <h1>The top asset class changed <span data-f="changes">21</span> times in <span data-f="transitions">24</span> years.</h1>
-      <p class="dek">A simple 60/40 portfolio earned <span data-f="sfann">7.1%</span> a year through all of it, with about <span data-f="volpct">60%</span> of the stock market’s volatility.</p>
+      <h1>A quarter century of winners and losers</h1>
+      <p class="dek">The leader changed <span data-f="changes">21</span> times in <span data-f="transitions">24</span> years. A simple 60/40 portfolio earned <span data-f="sfann">7.1%</span> a year with about <span data-f="volpct">60%</span> of the stock market’s volatility.</p>
     </div>
     <div class="sig">
       <div class="nm">Jordan M. Whitledge</div>
@@ -139,7 +139,7 @@ footer.fine strong{color:var(--ink)}
 
 <main class="page" id="page">
   <section>
-    <h2>Every year, ranked from best to worst</h2>
+    <h2>Asset class returns, ranked each year</h2>
     <p class="note">Each year runs from the best-performing asset class to the worst. The dotted line traces one class through the years; select a class below to trace it.</p>
     <p class="note tall-only">On a phone, each row is one year, ranked from best on the left to worst on the right.</p>
     <div class="legend" id="legend" role="group" aria-label="Trace an asset class"></div>
@@ -149,7 +149,7 @@ footer.fine strong{color:var(--ink)}
   </section>
 
   <section>
-    <h2>What happened to a hypothetical investor who bought last year’s winner</h2>
+    <h2>The cost of chasing</h2>
     <div class="chase">
       <div class="chart">
         <p class="note">In a hypothetical test, moving everything each January into last year’s best asset class left less than half of what the simple 60/40 portfolio earned over <span data-f="transitions">24</span> years.</p>
@@ -166,20 +166,20 @@ footer.fine strong{color:var(--ink)}
 
   <div class="row2">
     <section class="range">
-      <h2>How far one year can swing</h2>
+      <h2>The spread of single years</h2>
       <p class="note">Each bar runs from the asset class’s worst calendar year to its best. The tick marks its average year.</p>
       <svg id="range" viewBox="0 0 560 380" role="img" aria-label="Best, worst and average calendar-year return for each asset class"></svg>
       <p class="small">Average is the simple average of the calendar years, so it runs higher than the annualized return. Positive is the share of years with a gain.</p>
     </section>
     <section>
-      <h2>Every stock asset class lost more than half at its worst. The 60/40 lost 31%.</h2>
+      <h2>By the numbers</h2>
       <div class="tbl"><table id="tbl"></table></div>
       <p class="small">Sorted by annualized return. “$1,000 became” is the value at the end of <span data-f="end">2025</span> of $1,000 invested at the start of <span data-f="start">2001</span>. Sharpe is shown in a simplified form: the annualized return above cash, divided by the volatility of yearly returns. It measures the return earned for each unit of risk taken. Max drawdown is the largest fall from a month-end high to a later month-end low, so the deepest daily lows were somewhat lower; for all but bonds and cash, that was the 2007–2009 financial crisis. First and Last count the years each ranked at the top or bottom.</p>
     </section>
   </div>
 
   <section class="explain">
-    <h2>Why don’t the average year and the annualized return match?</h2>
+    <h2>Average year versus annualized return</h2>
     <p class="note">The average year is the simple average of the <span data-f="nyears">25</span> calendar-year returns. The annualized return is the steady yearly rate that would have produced the same ending value, the rate at which $1,000 left alone actually compounded. The two differ because returns vary from year to year, and compounding penalizes the variation: a 50% loss needs a 100% gain just to get back to even. The bigger the swings, the wider the gap. <span data-f="gapname">EM Equity</span> averaged <span data-f="gapavg">11.0%</span> a year but compounded at <span data-f="gapann">7.8%</span>. The simple 60/40 portfolio averaged <span data-f="sfavg">7.7%</span> and compounded at <span data-f="sfann">7.1%</span>.</p>
   </section>
 
