@@ -25,6 +25,7 @@ The site positions Jordan as an **educator and thought leader**, not as someone 
 **Brand element:** thin gold rule (1–2px tall, 36–48px wide) under section titles and the nav wordmark. Ties the design system together — use it.
 
 **Name:** always include middle initial — "Jordan M. Whitledge"
+**Website address (displayed text):** always written "JordanWhitledge.com" (capital J and W) in copy, signatures, and emails. Lowercase only inside actual URLs/hrefs.
 **Tagline:** "Common Sense Finance, Uncommon Wealth"
 **Credentials:** CFA® charterholder, CFP® professional, MBA, Adjunct Professor of Economics
 
