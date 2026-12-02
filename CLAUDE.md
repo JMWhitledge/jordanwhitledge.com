@@ -98,6 +98,7 @@ CLAUDE.md                                  This file
 - **Reading list (Resources `#reading`):** 25 books in four groups (Investing & Markets 9, Behavioral Finance & Decision-Making 6, History & Economics 7, Work & Character 3), curated title by title with Jordan in Dec 2026. Add or remove only with his say; no single-book groups.
 - **Resources:** worksheets and the "calculators coming soon" line removed (Dec 2026) — no placeholder promises on the live site. The Advisor's Alpha Checklist "Coming soon" card remains pending his decision.
 - **Each main page has exactly one `<h1>`** (About, The Brief, Speaking, Teaching, Resources, plus pages that already had one). Styling comes from classes, so tag changes don't alter looks.
+- **Link previews (Dec 2026):** the headshot is no longer used as a share image. The home page, About, Resources, The Brief, Speaking, Teaching, Contact and Subscribe (and `the-brief/_TEMPLATE.html`) use `/images/site-share.jpg` (1200x630: navy field, thin gold frame, "Common Sense Finance. *Uncommon Wealth.*", letterhead bottom left, JordanWhitledge.com bottom right). Jordan chose the card for About too. Source: `_build/site-og/og.html`; rebuild with `node _build/site-og/render.js` (checks the letterhead). Pages with their own card (Long View, checklist, asset-class returns, Brief issues) keep theirs. New Brief issues should get their own card in `the-brief/og/`. Apps cache previews: use LinkedIn Post Inspector, or add `?v=2` to a link, to see a change at once.
 - **Industry critiques are balanced** on About and Teaching (Dec 2026 rewrites credit good advisors/educators), per the compliance posture.
 
 ## Outstanding work
@@ -113,7 +114,7 @@ v1 site is content-complete. Remaining items are user-side (assets, page creatio
 
 ## Pending user input
 
-- **Headshot** — preview markup expects `headshot.jpg` at project root for local rendering. For Squarespace prod, upload via Image Block on About page.
+- **Headshot** — preview markup expects `headshot.jpg` at project root for local rendering. For Squarespace prod, upload via Image Block on About page. Not used for link previews (see Link previews).
 - **Custom domain email** — when iCloud+ Custom Email Domain is configured, swap `mailto:` line in `11-contact.html` and preview footer.
 - **Lead magnet** — live Dec 1, 2026 as "Where Good Advice Earns Its Keep" (renamed from "The Advisor's Alpha Checklist"; the speaking talk keeps the Advisor's Alpha title). Gated at `/advice-checklist` with the same Kit form (9657065) as The Long View, redirecting to the noindex `/advice-checklist-download`. Source and build steps: `_build/advice-checklist/README.md`. Twenty Yes / Not yet lines with clickable PDF boxes; Jordan rejected risk questionnaires (do not add one), absolute wording ("never," "every fee," a fixed % decline), knocks on investment choices or income investing, and a QR code. Route content changes through DCM compliance.
 - **Privacy Policy + Disclaimers content** — Squarespace pages at `/privacy`, `/disclaimers`
