@@ -66,6 +66,16 @@
   function xScale(f) { return function (v) { return f.l + (v - START) / (END - START) * (f.w - f.l - f.r); }; }
 
   var hovers = [];
+  function clearAll() {
+    hovers.forEach(function (o) { o.clear(); });
+    var tips = document.querySelectorAll('.lv-tip');
+    for (var k = 0; k < tips.length; k++) tips[k].style.display = 'none';
+    var lit = document.querySelectorAll('#lv-cycles polygon[opacity]');
+    for (k = 0; k < lit.length; k++) lit[k].removeAttribute('opacity');
+  }
+  document.addEventListener('pointerdown', function (e) {
+    if (!(e.target.closest && e.target.closest('.lv-chart svg'))) clearAll();
+  });
   function placeTip(tip, wrap, px, py) {
     tip.style.display = 'block';
     var w = tip.offsetWidth, W = wrap.clientWidth;
@@ -92,6 +102,7 @@
       }
     };
     function move(e) {
+      clearAll();
       var r = svg.getBoundingClientRect();
       var v = (e.clientX - r.left - f.l) / (f.w - f.l - f.r) * (END - START);
       var i = Math.max(1, Math.min(END - START, Math.round(v)));
@@ -99,7 +110,7 @@
     }
     hit.addEventListener('pointermove', move);
     hit.addEventListener('pointerdown', move);
-    hit.addEventListener('pointerleave', function () { hovers.forEach(function (o) { o.clear(); }); });
+    hit.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') clearAll(); });
     hovers.push(api);
   }
 
@@ -111,7 +122,7 @@
     var data = {}; var lo = Infinity, hi = 0;
     list.forEach(function (s) { data[s.k] = series(s.k); data[s.k].forEach(function (v) { lo = Math.min(lo, v); hi = Math.max(hi, v); }); });
     lo *= 0.7; hi *= 1.2;
-    var top = 10, bot = h - 26, x = xScale(f);
+    var top = f.narrow ? 10 : 34, bot = h - 26, x = xScale(f);
     var y = function (v) { return bot - (Math.log(v) - Math.log(lo)) / (Math.log(hi) - Math.log(lo)) * (bot - top); };
     RECESSIONS.forEach(function (r) { el('rect', { x: x(r[0]), y: top, width: Math.max(1.5, x(r[1]) - x(r[0])), height: bot - top, fill: 'var(--lv-band)' }, svg); });
     for (var p = 1e3; p <= hi; p *= 10) {
@@ -159,16 +170,14 @@
       labels.forEach(function (l) {
         var v = data[l.s.k][i];
         el('circle', { cx: px, cy: y(v), r: 4, fill: l.s.c, stroke: 'var(--paper)', 'stroke-width': 2 }, layer);
-        html += '<span>' + l.s.short + '<em style="font-style:normal">' + money(v) + '</em></span>';
+        html += '<span>' + l.s.short + '<em>' + money(v) + '</em></span>';
       });
       return html;
     });
-    var deck = document.getElementById('lv-deck-val');
-    if (deck) deck.textContent = '$' + (levels.st[levels.st.length - 1] / 1e6).toFixed(1) + ' million';
   }
 
   function renderCape() {
-    var wrap = document.getElementById('lv-cape'), f = frame(), h = 150;
+    var wrap = document.getElementById('lv-cape'), f = frame(), h = f.narrow ? 200 : 250;
     wrap.innerHTML = '';
     var svg = el('svg', { viewBox: '0 0 ' + f.w + ' ' + h, height: h, role: 'img', 'aria-label': 'Area chart of the Shiller CAPE ratio at each year end, 1928 to 2025.' }, wrap);
     var vals = rows.map(function (r) { return r.cape; }), med = median(vals), last = vals[vals.length - 1];
@@ -189,7 +198,7 @@
     hoverLayer(svg, f, bot, top, wrap, function (i, layer) {
       var r = rows[i - 1];
       el('circle', { cx: x(START + i), cy: y(r.cape), r: 4, fill: 'var(--navy)', stroke: 'var(--paper)', 'stroke-width': 2 }, layer);
-      return '<b>December ' + r.y + '</b><span>CAPE<em style="font-style:normal">' + r.cape.toFixed(1) + '</em></span>';
+      return '<b>December ' + r.y + '</b><span>CAPE<em>' + r.cape.toFixed(1) + '</em></span>';
     });
   }
   function decadeAxis(svg, f, x, bot) {
@@ -198,7 +207,7 @@
   }
 
   function renderRates() {
-    var wrap = document.getElementById('lv-rates'), f = frame(), h = 170;
+    var wrap = document.getElementById('lv-rates'), f = frame(), h = f.narrow ? 210 : 260;
     wrap.innerHTML = '';
     var svg = el('svg', { viewBox: '0 0 ' + f.w + ' ' + h, height: h, role: 'img', 'aria-label': 'Bars of annual inflation with a line of Treasury bill yields, 1928 to 2025.' }, wrap);
     var top = 8, bot = h - 24, x = xScale(f), lo = -0.12, hi = 0.20;
@@ -220,7 +229,7 @@
     decadeAxis(svg, f, x, h - 24 > y(lo) ? y(lo) : bot);
     hoverLayer(svg, f, bot, top, wrap, function (i) {
       var r = rows[i - 1];
-      return '<b>' + r.y + '</b><span>Inflation<em style="font-style:normal">' + pct(r.inf) + '</em></span><span>T-bills<em style="font-style:normal">' + pct(r.bl) + '</em></span>';
+      return '<b>' + r.y + '</b><span>Inflation<em>' + pct(r.inf) + '</em></span><span>T-bills<em>' + pct(r.bl) + '</em></span>';
     });
   }
 
@@ -251,9 +260,9 @@
       var pts = [x0.toFixed(1) + ',' + b.toFixed(1)].concat(c.path.map(function (p) { return x(p[0]).toFixed(1) + ',' + yr(p[1]).toFixed(1); }), [x1.toFixed(1) + ',' + b.toFixed(1)]);
       var shape = el('polygon', { points: pts.join(' '), fill: bear ? 'var(--s-inf)' : 'var(--s-st)', stroke: 'none' }, svg);
       var ann = Math.pow(1 + c.chg, 365.25 / c.days) - 1;
-      var html = '<b>' + (bear ? 'Bear market' : 'Bull market') + '</b>' + month(c.start) + ' to ' + month(c.end) + '<span>Change<em style="font-style:normal">' + (bear ? '' : '+') + pct(c.chg, 0) + '</em></span><span>Length<em style="font-style:normal">' + span(c) + '</em></span>';
-      shape.addEventListener('pointerenter', function () { tip.innerHTML = html; placeTip(tip, wrap, x1, 4); shape.setAttribute('opacity', 0.8); });
-      shape.addEventListener('pointerleave', function () { tip.style.display = 'none'; shape.removeAttribute('opacity'); });
+      var html = '<b>' + (bear ? 'Bear market' : 'Bull market') + '</b>' + month(c.start) + ' to ' + month(c.end) + '<span>Change<em>' + (bear ? '' : '+') + pct(c.chg, 0) + '</em></span><span>Length<em>' + span(c) + '</em></span>';
+      shape.addEventListener('pointerenter', function () { clearAll(); tip.innerHTML = html; placeTip(tip, wrap, x1, 4); shape.setAttribute('opacity', 0.8); });
+      shape.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') { tip.style.display = 'none'; shape.removeAttribute('opacity'); } });
       if (f.narrow) return;
       var lines, lx, ly, anchor = 'middle', col = bear ? 'var(--s-inf)' : 'var(--s-st)';
       if (bear) {
@@ -266,7 +275,7 @@
         if (c.m < 48 && c.end < '2025') return;
         lines = [span(c) + (c.end > '2025' ? ' so far' : ''), '+' + pct(c.chg, 0), pct(ann) + ' a year'];
         lx = (x0 + x1) / 2;
-        if (lx + 44 > x(END)) { anchor = 'start'; lx = x0 + 2; }
+        if (lx + 50 > f.w) { anchor = 'end'; lx = f.w - 2; }
         ly = y(c.chg) - 40;
       }
       lines.forEach(function (t, i) {
@@ -309,10 +318,10 @@
         el('text', { x: cx, y: y(mx) - 5, 'text-anchor': 'middle', class: 'body', style: 'font-size:11.5px' }, svg, pct(mx, 0));
         el('text', { x: cx, y: Math.min(bot + 12, y(mn) + 14), 'text-anchor': 'middle', class: 'body', style: 'font-size:11.5px' }, svg, pct(mn, 0));
         el('text', { x: cx, y: h - 8, 'text-anchor': 'middle', class: 'ink', style: 'font-size:11.5px' }, svg, pct(up, 0));
-        var html = '<b>' + s.name + ', ' + n + '-year</b><span>Best<em style="font-style:normal">' + pct(mx) + '</em></span><span>Median<em style="font-style:normal">' + pct(md) + '</em></span><span>Worst<em style="font-style:normal">' + pct(mn) + '</em></span><span>Positive<em style="font-style:normal">' + pct(up, 0) + ' of ' + a.length + '</em></span>';
+        var html = '<b>' + s.name + ', ' + n + '-year</b><span>Best<em>' + pct(mx) + '</em></span><span>Median<em>' + pct(md) + '</em></span><span>Worst<em>' + pct(mn) + '</em></span><span>Positive<em>' + pct(up, 0) + ' of ' + a.length + '</em></span>';
         var hit = el('rect', { x: cx - step / 2, y: 0, width: step, height: h, fill: 'transparent' }, svg);
-        hit.addEventListener('pointerenter', function () { tip.innerHTML = html; placeTip(tip, wrap, cx, 24); });
-        hit.addEventListener('pointerleave', function () { tip.style.display = 'none'; });
+        hit.addEventListener('pointerenter', function () { clearAll(); tip.innerHTML = html; placeTip(tip, wrap, cx, 24); });
+        hit.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') tip.style.display = 'none'; });
       });
     });
   }
@@ -337,19 +346,6 @@
     document.getElementById('lv-table-dec').innerHTML = d + '</tbody>';
   }
 
-  function notes() {
-    var bears = cycles.filter(function (c) { return c.kind === 'bear'; }), bulls = cycles.filter(function (c) { return c.kind === 'bull'; });
-    var medB = Math.round(median(bears.map(function (c) { return c.m; }))), medU = Math.round(median(bulls.map(function (c) { return c.m; })));
-    document.getElementById('lv-cycles-note').textContent = 'The S&P 500 has been through ' + bears.length + ' bear markets since 1928, roughly one every five years. The median bear lasted ' + medB + ' months and the median bull ' + medU + ', so the declines have tended to be short and the advances long.';
-    var one = rolling('st', 1), twenty = rolling('st', 20);
-    document.getElementById('lv-time-note').textContent = 'A single year in stocks has ranged from ' + pct(Math.min.apply(null, one), 0) + ' to ' + pct(Math.max.apply(null, one), 0) + '. No 20-year calendar window has lost money, and the worst one returned ' + pct(Math.min.apply(null, twenty)) + ' a year. Treasury bills flip that picture: almost no risk in a single year, and little to show after inflation over twenty.';
-    var c99 = rows.filter(function (r) { return r.y === 1999; })[0].cape, i99 = rows.findIndex(function (r) { return r.y === 2000; });
-    var g = 1; ret.st.slice(i99, i99 + 10).forEach(function (r) { g *= 1 + r; });
-    var r81 = rows.filter(function (r) { return r.y === 1981; })[0], i82 = rows.findIndex(function (r) { return r.y === 1982; }), g2 = 1;
-    ret.st.slice(i82, i82 + 10).forEach(function (r) { g2 *= 1 + r; });
-    document.getElementById('lv-cape-note').textContent = 'Price divided by ten years of inflation-adjusted earnings. CAPE closed 1999 at ' + c99.toFixed(0) + ' and stocks returned ' + pct(Math.pow(g, 0.1) - 1) + ' a year over the next decade. It closed 1981 at ' + r81.cape.toFixed(0) + ' and they returned ' + pct(Math.pow(g2, 0.1) - 1) + '. It has said more about the following ten years than the following one.';
-  }
-
   function legend(id, list) {
     document.getElementById(id).innerHTML = list.map(function (s) {
       return '<li' + (s.k === 'inf' ? ' data-inf' : '') + '><i style="border-color:' + s.c + (s.dash ? ';border-top-style:dashed' : '') + '"></i>' + s.name + '</li>';
@@ -371,7 +367,7 @@
   document.getElementById('lv-nominal').addEventListener('click', function () { toggle(false); });
 
   legend('lv-legend', SERIES); legend('lv-legend2', SERIES.slice(0, 4));
-  renderTables(); notes(); renderAll();
+  renderTables(); renderAll();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(renderAll);
   var last = document.getElementById('lv-main').clientWidth, t;
   window.addEventListener('resize', function () {
