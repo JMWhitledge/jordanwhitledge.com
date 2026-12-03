@@ -32,7 +32,7 @@
     var v = 1000; levels[k] = [v];
     ret[k].forEach(function (r) { v *= 1 + r; levels[k].push(v); });
   });
-  var state = { real: false };
+  var state = { real: false, timeReal: false };
 
   function el(tag, attrs, parent, text) {
     var n = document.createElementNS(SVGNS, tag);
@@ -41,7 +41,7 @@
     if (parent) parent.appendChild(n);
     return n;
   }
-  function pct(v, d) { return (v * 100).toFixed(d == null ? 1 : d).replace('-', '−') + '%'; }
+  function pct(v, d) { var s = (v * 100).toFixed(d == null ? 1 : d); if (+s === 0) s = s.replace('-', ''); return s.replace('-', '−') + '%'; }
   function money(v, compact) {
     if (v >= 1e6) return '$' + (v / 1e6).toFixed(1) + 'M';
     if (compact && v >= 1e4) return '$' + Math.round(v / 1e3) + 'K';
@@ -286,10 +286,10 @@
   }
 
   function rolling(k, n) {
-    var out = [];
-    for (var i = 0; i + n <= ret[k].length; i++) {
+    var out = [], r = state.timeReal ? realRet(k) : ret[k];
+    for (var i = 0; i + n <= r.length; i++) {
       var g = 1;
-      for (var j = i; j < i + n; j++) g *= 1 + ret[k][j];
+      for (var j = i; j < i + n; j++) g *= 1 + r[j];
       out.push(Math.pow(g, 1 / n) - 1);
     }
     return out;
@@ -318,7 +318,7 @@
         el('text', { x: cx, y: y(mx) - 5, 'text-anchor': 'middle', class: 'body', style: 'font-size:11.5px' }, svg, pct(mx, 0));
         el('text', { x: cx, y: Math.min(bot + 12, y(mn) + 14), 'text-anchor': 'middle', class: 'body', style: 'font-size:11.5px' }, svg, pct(mn, 0));
         el('text', { x: cx, y: h - 8, 'text-anchor': 'middle', class: 'ink', style: 'font-size:11.5px' }, svg, pct(up, 0));
-        var html = '<b>' + s.name + ', ' + n + '-year</b><span>Best<em>' + pct(mx) + '</em></span><span>Median<em>' + pct(md) + '</em></span><span>Worst<em>' + pct(mn) + '</em></span><span>Positive<em>' + pct(up, 0) + ' of ' + a.length + '</em></span>';
+        var html = '<b>' + s.name + ', ' + n + '-year' + (state.timeReal ? ', after inflation' : '') + '</b><span>Best<em>' + pct(mx) + '</em></span><span>Median<em>' + pct(md) + '</em></span><span>Worst<em>' + pct(mn) + '</em></span><span>Positive<em>' + pct(up, 0) + ' of ' + a.length + '</em></span>';
         var hit = el('rect', { x: cx - step / 2, y: 0, width: step, height: h, fill: 'transparent' }, svg);
         hit.addEventListener('pointerenter', function () { clearAll(); tip.innerHTML = html; placeTip(tip, wrap, cx, 24); });
         hit.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') tip.style.display = 'none'; });
@@ -365,6 +365,14 @@
   }
   document.getElementById('lv-real').addEventListener('click', function () { toggle(true); });
   document.getElementById('lv-nominal').addEventListener('click', function () { toggle(false); });
+  function toggleTime(real) {
+    state.timeReal = real;
+    document.getElementById('lv-time-real').setAttribute('aria-pressed', real);
+    document.getElementById('lv-time-nominal').setAttribute('aria-pressed', !real);
+    renderTime();
+  }
+  document.getElementById('lv-time-real').addEventListener('click', function () { toggleTime(true); });
+  document.getElementById('lv-time-nominal').addEventListener('click', function () { toggleTime(false); });
 
   legend('lv-legend', SERIES); legend('lv-legend2', SERIES.slice(0, 4));
   renderTables(); renderAll();

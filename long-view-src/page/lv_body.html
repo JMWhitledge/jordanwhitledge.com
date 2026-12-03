@@ -30,8 +30,14 @@
     <section>
       <h2>No 20-year stretch in stocks has lost money, even after inflation.</h2>
       <p class="lv-note">A single year has ranged from &minus;44% to +53%. Time did not remove the risk. It changed its shape.</p>
-      <p class="lv-how">Annualized returns for every rolling calendar-year window, before inflation. Each bar runs from worst to best, the light tick marks the median, and the figure beneath is the share of windows with a positive return. All four panels share one scale.</p>
-      <ul class="lv-legend" id="lv-legend2"></ul>
+      <p class="lv-how">Annualized returns for every rolling calendar-year window. Each bar runs from worst to best, the light tick marks the median, and the figure beneath is the share of windows with a positive return. All four panels share one scale.</p>
+      <div class="lv-row">
+        <ul class="lv-legend" id="lv-legend2"></ul>
+        <div class="lv-toggle" role="group" aria-label="Show returns">
+          <button type="button" id="lv-time-nominal" aria-pressed="true">As reported</button>
+          <button type="button" id="lv-time-real" aria-pressed="false">After inflation</button>
+        </div>
+      </div>
       <div class="lv-grid" id="lv-time"></div>
     </section>
 
