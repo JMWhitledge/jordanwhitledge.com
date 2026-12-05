@@ -13,7 +13,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Teaching | Jordan M. Whitledge</title>
-<meta name="description" content="Jordan M. Whitledge teaches economics and retirement planning at the university level, and leads financial-literacy workshops for organizations.">
+<meta name="description" content="Jordan M. Whitledge teaches Introduction to Economics and a retirement income course through University of Evansville continuing education.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Teaching | Jordan M. Whitledge">
 <meta property="og:description" content="Evidence-based writing, speaking, and teaching on investing, financial planning, and making smarter decisions with money.">
@@ -62,6 +62,45 @@
   ]
 }
 </script>
+<style>
+  /* Editorial layout shared by Speaking and Teaching (mirrors Resources) */
+  .ed { background:var(--paper); padding:88px 40px 104px; }
+  .ed-head { max-width:46rem; padding-bottom:56px; }
+  .ed-head h1 { font-family:var(--heading); font-weight:400; color:var(--navy); font-size:clamp(2.1rem,4vw,3rem); line-height:1.12; margin:0 0 18px; letter-spacing:-0.005em; }
+  .ed-head p { font-family:var(--essay); font-size:1.18rem; line-height:1.6; color:var(--charcoal); }
+  .ed-block { display:grid; grid-template-columns:220px minmax(0,1fr); gap:56px; border-top:1px solid rgba(27,42,74,0.28); padding-top:28px; }
+  .ed-block + .ed-block { margin-top:72px; }
+  .ed-rail h2 { font-family:var(--heading); font-weight:500; color:var(--navy); font-size:1.4rem; line-height:1.25; }
+  .ed-rail h2::after { content:''; display:block; width:36px; height:2px; background:var(--gold); margin:12px 0 14px; }
+  .ed-rail p { font-size:0.92rem; line-height:1.6; color:var(--slate); }
+  .ed-row { padding:0 0 28px; margin-bottom:28px; border-bottom:1px solid rgba(70,64,58,0.14); max-width:44em; }
+  .ed-row:last-child { margin-bottom:0; border-bottom:0; padding-bottom:0; }
+  .ed-row h3 { font-family:var(--heading); font-weight:400; color:var(--navy); font-size:1.65rem; line-height:1.2; margin:0 0 6px; }
+  .ed-for { font-family:var(--heading); font-style:italic; font-size:1rem; color:var(--slate); margin-bottom:12px; }
+  .ed-row p { font-size:1rem; line-height:1.65; color:var(--charcoal); }
+  .ed-row p + p { margin-top:10px; }
+  .ed-row a, .ed-prose a { color:var(--gold-hover); text-decoration:underline; text-underline-offset:2px; }
+  .ed-prose { max-width:40em; }
+  .ed-prose p { font-family:var(--essay); font-size:1.12rem; line-height:1.7; color:var(--charcoal); }
+  .ed-prose p + p { margin-top:16px; }
+  .ed-prose .ed-lead { font-size:1.45rem; line-height:1.45; color:var(--navy); }
+  .ed-list { list-style:none; max-width:44em; }
+  .ed-list li { padding:14px 0 16px; border-top:1px solid rgba(70,64,58,0.14); font-size:1rem; color:var(--charcoal); }
+  .ed-list li:first-child { border-top:0; padding-top:0; }
+  .ed-list b { font-family:var(--heading); font-weight:500; font-size:1.12rem; color:var(--navy); }
+  .ed-list i { font-family:var(--heading); color:var(--slate); }
+  .ed-close { margin-top:72px; border-top:1px solid rgba(27,42,74,0.28); padding-top:32px; display:flex; justify-content:space-between; align-items:center; gap:32px; flex-wrap:wrap; }
+  .ed-close p { font-family:var(--essay); font-size:1.18rem; color:var(--charcoal); max-width:34em; }
+  .ed-item { display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); gap:36px; align-items:center; padding:0 0 28px; margin-bottom:28px; border-bottom:1px solid rgba(70,64,58,0.14); text-decoration:none; color:inherit; }
+  .ed-item:last-child { margin-bottom:0; border-bottom:0; padding-bottom:0; }
+  .ed-item img { display:block; width:100%; height:auto; aspect-ratio:900/518; object-fit:cover; object-position:top left; border:1px solid rgba(70,64,58,0.16); box-shadow:0 10px 28px rgba(17,29,51,0.08); transition:box-shadow .2s; }
+  .ed-item:hover img { box-shadow:0 16px 40px rgba(17,29,51,0.16); }
+  .ed-item h3 { font-family:var(--heading); font-weight:400; color:var(--navy); font-size:1.5rem; line-height:1.2; margin:0 0 10px; }
+  .ed-item p { font-size:1rem; line-height:1.65; color:var(--charcoal); margin-bottom:12px; max-width:34em; }
+  .ed-item:hover .card-link { gap:10px; }
+  @media (max-width:1000px) { .ed-block { grid-template-columns:1fr; gap:20px; } .ed-rail p { max-width:36em; } }
+  @media (max-width:760px) { .ed { padding:56px 16px 72px; } .ed .container { padding:0; } .ed-item { grid-template-columns:1fr; gap:16px; } .ed-row h3 { font-size:1.4rem; } }
+</style>
 </head>
 <body class="subpage">
 <!-- NAV -->
@@ -83,40 +122,61 @@
   </div>
 </nav>
 <!-- ===================== TEACHING ===================== -->
-<section class="teaching" id="teaching">
+<section class="ed" id="teaching">
   <div class="container">
-    <div class="section-label reveal">Teaching</div>
-    <h1 class="section-title reveal">Financial literacy starts in the classroom.</h1>
-    <p class="section-subtitle reveal" style="margin-bottom:0;">I teach economics and retirement planning at the university level because I believe education creates better outcomes than salesmanship ever could.</p>
+    <header class="ed-head">
+      <h1 class="reveal">Teaching how to think about money.</h1>
+      <p class="reveal">I teach Introduction to Economics at the university level and lead a retirement income course through University of Evansville continuing education. The classroom keeps my thinking honest: students will not accept an answer they cannot follow.</p>
+    </header>
 
-    <div class="teaching-grid">
-      <div>
-        <div class="teaching-card reveal">
-          <h3>University Teaching</h3>
-          <p>I teach economics and retirement planning at the university level, showing students how to think critically about markets, incentives, and financial decisions. The classroom keeps me sharp, and it keeps my advice grounded in fundamentals, not fads.</p>
-        </div>
-        <div class="teaching-philosophy reveal">
-          <p>"The best financial education doesn't tell people what to think. It teaches them how to think: about risk, about trade-offs, about the difference between noise and signal."</p>
-        </div>
+    <div class="ed-block">
+      <div class="ed-rail reveal">
+        <h2>Courses</h2>
       </div>
       <div>
-        <div class="teaching-card reveal">
-          <h3>Workshops for Organizations</h3>
-          <p>I develop educational sessions for firms and professional groups on financial literacy, retirement readiness, equity compensation, and data-driven planning. These workshops are designed to educate, not sell.</p>
+        <div class="ed-row reveal">
+          <h3>Introduction to Economics</h3>
+          <p class="ed-for">University course</p>
+          <p>Incentives, markets, and the trade-offs behind every decision. The course is built for students who will make financial decisions for the rest of their lives, whether or not they ever work in finance.</p>
         </div>
-        <div class="teaching-card reveal" style="margin-top:24px;">
-          <h3>What Makes It Different</h3>
-          <p>Too much of what passes for financial education is really product marketing. Good educators and advisors resist that, and I hold myself to the same standard. I teach the same frameworks in the boardroom that I teach in the classroom, because the principles don't change based on your net worth.</p>
+        <div class="ed-row reveal">
+          <h3>Recreating Your Paycheck in Retirement</h3>
+          <p class="ed-for">University of Evansville continuing education</p>
+          <p>For adults approaching retirement: turning savings into income, how to think about Social Security timing, and planning for the years the market does not cooperate.</p>
         </div>
       </div>
     </div>
 
-    <div class="custom-talks reveal" style="margin-top:48px;">
-      <div>
-        <h3>Bring a workshop to your team</h3>
-        <p>Financial-wellness and planning sessions for firms, associations, and universities.</p>
+    <div class="ed-block">
+      <div class="ed-rail reveal">
+        <h2>How I teach</h2>
       </div>
-      <a href="/contact" class="btn-primary">Get in touch →</a>
+      <div class="ed-prose reveal">
+        <p class="ed-lead">The best financial education doesn&rsquo;t tell people what to think. It teaches them how to think: about risk, about trade-offs, about the difference between noise and signal.</p>
+        <p>Too much of what passes for financial education is really product marketing. Good educators and advisors resist that, and I hold myself to the same standard. I teach the same frameworks in the boardroom that I teach in the classroom, because the principles don&rsquo;t change based on your net worth.</p>
+      </div>
+    </div>
+
+    <div class="ed-block">
+      <div class="ed-rail reveal">
+        <h2>Lessons to explore</h2>
+        <p>Two interactive charts built the way I teach: start with the data, then draw the lesson.</p>
+      </div>
+      <div>
+        <a href="/long-view" class="ed-item reveal">
+          <img src="/images/long-view-thumb.jpg" width="900" height="518" alt="Preview of The Long View chart: growth of $1,000 across 98 years of markets." loading="lazy">
+          <div><h3>The Long View</h3><p>What $1,000 did across 98 years of markets: stocks, bonds, cash, inflation, valuations, and every bull and bear market since 1928.</p><span class="card-link">See the charts &rarr;</span></div>
+        </a>
+        <a href="/asset-class-returns" class="ed-item reveal">
+          <img src="/images/asset-class-returns-thumb.jpg" width="900" height="518" alt="Preview of A quarter century of winners and losers: eight asset classes and a 60/40 portfolio ranked by return each year from 2001 to 2025." loading="lazy">
+          <div><h3>A quarter century of winners and losers</h3><p>Eight asset classes and a simple 60/40 portfolio, ranked by return every year for 25 years, with the cost of chasing last year&rsquo;s winner.</p><span class="card-link">See the chart &rarr;</span></div>
+        </a>
+      </div>
+    </div>
+
+    <div class="ed-close reveal">
+      <p>Looking for a session for your organization? Workshops and talks are on the Speaking page.</p>
+      <a href="/speaking" class="btn-primary">See talks and workshops &rarr;</a>
     </div>
   </div>
 </section>

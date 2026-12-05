@@ -62,6 +62,45 @@
   ]
 }
 </script>
+<style>
+  /* Editorial layout shared by Speaking and Teaching (mirrors Resources) */
+  .ed { background:var(--paper); padding:88px 40px 104px; }
+  .ed-head { max-width:46rem; padding-bottom:56px; }
+  .ed-head h1 { font-family:var(--heading); font-weight:400; color:var(--navy); font-size:clamp(2.1rem,4vw,3rem); line-height:1.12; margin:0 0 18px; letter-spacing:-0.005em; }
+  .ed-head p { font-family:var(--essay); font-size:1.18rem; line-height:1.6; color:var(--charcoal); }
+  .ed-block { display:grid; grid-template-columns:220px minmax(0,1fr); gap:56px; border-top:1px solid rgba(27,42,74,0.28); padding-top:28px; }
+  .ed-block + .ed-block { margin-top:72px; }
+  .ed-rail h2 { font-family:var(--heading); font-weight:500; color:var(--navy); font-size:1.4rem; line-height:1.25; }
+  .ed-rail h2::after { content:''; display:block; width:36px; height:2px; background:var(--gold); margin:12px 0 14px; }
+  .ed-rail p { font-size:0.92rem; line-height:1.6; color:var(--slate); }
+  .ed-row { padding:0 0 28px; margin-bottom:28px; border-bottom:1px solid rgba(70,64,58,0.14); max-width:44em; }
+  .ed-row:last-child { margin-bottom:0; border-bottom:0; padding-bottom:0; }
+  .ed-row h3 { font-family:var(--heading); font-weight:400; color:var(--navy); font-size:1.65rem; line-height:1.2; margin:0 0 6px; }
+  .ed-for { font-family:var(--heading); font-style:italic; font-size:1rem; color:var(--slate); margin-bottom:12px; }
+  .ed-row p { font-size:1rem; line-height:1.65; color:var(--charcoal); }
+  .ed-row p + p { margin-top:10px; }
+  .ed-row a, .ed-prose a { color:var(--gold-hover); text-decoration:underline; text-underline-offset:2px; }
+  .ed-prose { max-width:40em; }
+  .ed-prose p { font-family:var(--essay); font-size:1.12rem; line-height:1.7; color:var(--charcoal); }
+  .ed-prose p + p { margin-top:16px; }
+  .ed-prose .ed-lead { font-size:1.45rem; line-height:1.45; color:var(--navy); }
+  .ed-list { list-style:none; max-width:44em; }
+  .ed-list li { padding:14px 0 16px; border-top:1px solid rgba(70,64,58,0.14); font-size:1rem; color:var(--charcoal); }
+  .ed-list li:first-child { border-top:0; padding-top:0; }
+  .ed-list b { font-family:var(--heading); font-weight:500; font-size:1.12rem; color:var(--navy); }
+  .ed-list i { font-family:var(--heading); color:var(--slate); }
+  .ed-close { margin-top:72px; border-top:1px solid rgba(27,42,74,0.28); padding-top:32px; display:flex; justify-content:space-between; align-items:center; gap:32px; flex-wrap:wrap; }
+  .ed-close p { font-family:var(--essay); font-size:1.18rem; color:var(--charcoal); max-width:34em; }
+  .ed-item { display:grid; grid-template-columns:minmax(0,300px) minmax(0,1fr); gap:36px; align-items:center; padding:0 0 28px; margin-bottom:28px; border-bottom:1px solid rgba(70,64,58,0.14); text-decoration:none; color:inherit; }
+  .ed-item:last-child { margin-bottom:0; border-bottom:0; padding-bottom:0; }
+  .ed-item img { display:block; width:100%; height:auto; aspect-ratio:900/518; object-fit:cover; object-position:top left; border:1px solid rgba(70,64,58,0.16); box-shadow:0 10px 28px rgba(17,29,51,0.08); transition:box-shadow .2s; }
+  .ed-item:hover img { box-shadow:0 16px 40px rgba(17,29,51,0.16); }
+  .ed-item h3 { font-family:var(--heading); font-weight:400; color:var(--navy); font-size:1.5rem; line-height:1.2; margin:0 0 10px; }
+  .ed-item p { font-size:1rem; line-height:1.65; color:var(--charcoal); margin-bottom:12px; max-width:34em; }
+  .ed-item:hover .card-link { gap:10px; }
+  @media (max-width:1000px) { .ed-block { grid-template-columns:1fr; gap:20px; } .ed-rail p { max-width:36em; } }
+  @media (max-width:760px) { .ed { padding:56px 16px 72px; } .ed .container { padding:0; } .ed-item { grid-template-columns:1fr; gap:16px; } .ed-row h3 { font-size:1.4rem; } }
+</style>
 </head>
 <body class="subpage">
 <!-- NAV -->
@@ -83,66 +122,60 @@
   </div>
 </nav>
 <!-- ===================== SPEAKING ===================== -->
-<section class="speaking" id="speaking">
+<section class="ed" id="speaking">
   <div class="container">
-    <div class="section-label reveal">Speaking</div>
-    <h1 class="section-title reveal">Presentations that change how people think about money.</h1>
-    <p class="section-subtitle reveal">I speak to organizations, associations, and universities. Every session is educational, evidence-based, and built for the audience in the room.</p>
-    <div class="speaking-proof reveal">Adjunct Professor of Economics <span>&middot;</span> University of Evansville continuing education <span>&middot;</span> Published in CFA Institute's <em>Enterprising Investor</em></div>
+    <header class="ed-head">
+      <h1 class="reveal">Talks grounded in evidence, built for the room.</h1>
+      <p class="reveal">I speak to organizations, associations, congregations, and universities. Every session is educational: no products, no pitch, and time set aside for questions.</p>
+    </header>
 
-    <div class="talks-grid">
-      <div class="talk-card reveal">
-        <div class="talk-number">Talk 01</div>
-        <h3>Recreating Your Paycheck in Retirement</h3>
-        <p>For pre-retirees and employer groups. How to turn a lifetime of savings into steady income: Social Security timing, withdrawal order, and a plan for the years the market does not cooperate. Also offered as a focused Social Security session, and through University of Evansville continuing education.</p>
-        <div class="talk-takeaways">
-          <h5>Audiences will learn:</h5>
-          <div class="takeaway-item"><div class="takeaway-dot"></div><span>How to turn a lifetime of savings into reliable monthly income</span></div>
-          <div class="takeaway-item"><div class="takeaway-dot"></div><span>When to claim Social Security for the largest lifetime benefit</span></div>
-          <div class="takeaway-item"><div class="takeaway-dot"></div><span>A withdrawal order that holds up when markets don't cooperate</span></div>
-        </div>
+    <div class="ed-block">
+      <div class="ed-rail reveal">
+        <h2>Talks</h2>
+        <p>The sessions I give most often. Each can be shortened, extended, or reshaped for the group.</p>
       </div>
-
-      <div class="talk-card reveal">
-        <div class="talk-number">Talk 02</div>
-        <h3>The Advisor's Alpha: Where Real Financial Value Comes From</h3>
-        <p>For professional associations, HR teams, and conferences. What the research says good advice is actually worth, and where that value shows up: planning, tax decisions, and steady guidance through hard markets, not stock picking.</p>
-        <div class="talk-takeaways">
-          <h5>Audiences will learn:</h5>
-          <div class="takeaway-item"><div class="takeaway-dot"></div><span>Where advice actually adds value, and where it doesn't</span></div>
-          <div class="takeaway-item"><div class="takeaway-dot"></div><span>Why tax efficiency matters more than picking investments</span></div>
-          <div class="takeaway-item"><div class="takeaway-dot"></div><span>A checklist for judging whether a plan captures that value (<a href="/advice-checklist">get it here</a>)</span></div>
+      <div>
+        <div class="ed-row reveal">
+          <h3>Recreating Your Paycheck in Retirement</h3>
+          <p class="ed-for">For pre-retirees and employer groups</p>
+          <p>How to turn a lifetime of savings into steady income: how to think about Social Security timing, the order to draw from accounts, and a plan for the years the market does not cooperate. Also offered as a focused Social Security session, and through University of Evansville continuing education.</p>
         </div>
-      </div>
-
-      <div class="talk-card reveal">
-        <div class="talk-number">Talk 03</div>
-        <h3>The Unforced Error: Why Discipline Beats Intelligence in Investing</h3>
-        <p>For corporate audiences, conferences, and universities. Why smart people make avoidable mistakes with money, and the simple structures that prevent them.</p>
-        <div class="talk-takeaways">
-          <h5>Audiences will learn:</h5>
-          <div class="takeaway-item"><div class="takeaway-dot"></div><span>The behavioral traps that quietly destroy long-term returns</span></div>
-          <div class="takeaway-item"><div class="takeaway-dot"></div><span>Why your reaction to the market matters more than the market</span></div>
-          <div class="takeaway-item"><div class="takeaway-dot"></div><span>Simple structures that keep you disciplined in a crisis</span></div>
+        <div class="ed-row reveal">
+          <h3>The Advisor&rsquo;s Alpha: Where Real Financial Value Comes From</h3>
+          <p class="ed-for">For professional associations, HR teams, and conferences</p>
+          <p>What the research says good advice is actually worth, and where that value shows up: planning, tax decisions, and steady guidance through hard markets, rather than stock picking. Attendees leave with a checklist for judging whether a plan captures that value (<a href="/advice-checklist">see the checklist</a>).</p>
+        </div>
+        <div class="ed-row reveal">
+          <h3>The Unforced Error: Why Discipline Beats Intelligence in Investing</h3>
+          <p class="ed-for">For corporate audiences, conferences, and universities</p>
+          <p>Why smart people make avoidable mistakes with money, why our reaction to the market often matters more than the market itself, and the simple structures that keep a plan intact through a crisis.</p>
         </div>
       </div>
     </div>
 
-    <!-- RECENT ENGAGEMENTS: uncomment and fill with real talks as you deliver them.
-    <div class="engagements reveal" style="margin-top:52px;">
-      <div class="section-label">Recent Engagements</div>
-      <ul style="list-style:none; margin-top:18px; display:grid; gap:12px; color:var(--charcoal); font-size:0.98rem;">
-        <li>Recreating Your Paycheck in Retirement &mdash; [Organization], [City], [Month YYYY]</li>
-        <li>The Advisor's Alpha &mdash; [Organization], [Month YYYY]</li>
+    <div class="ed-block">
+      <div class="ed-rail reveal">
+        <h2>Recent sessions</h2>
+      </div>
+      <ul class="ed-list reveal">
+        <li><b>Aligning Money and Meaning</b>, <i>United Methodist Women</i></li>
+        <li><b>Recreating Your Paycheck in Retirement</b>, <i>University of Evansville continuing education</i></li>
       </ul>
     </div>
-    -->
-    <div class="custom-talks reveal">
-      <div>
-        <h3>Custom Sessions</h3>
-        <p>Available on lifecycle portfolio design, informed by my research in <a href="https://rpc.cfainstitute.org/blogs/enterprising-investor/2026/clients-biggest-asset-isnt-their-portfolio" target="_blank" rel="noopener" style="color:var(--gold-light); text-decoration:underline;">CFA Institute's Enterprising Investor</a>, plus tax-efficient withdrawals, Social Security, and making decisions in uncertain economies.</p>
+
+    <div class="ed-block">
+      <div class="ed-rail reveal">
+        <h2>Format</h2>
       </div>
-      <a href="/contact" class="btn-primary">Inquire about speaking →</a>
+      <div class="ed-prose reveal">
+        <p>No two engagements are alike. I set the length and format with each host, whether that is a keynote, a classroom-style session, or a working session for a team.</p>
+        <p>Workshops for organizations cover financial literacy, retirement readiness, equity compensation, and data-driven planning. Custom topics include lifecycle portfolio design, informed by my research in <a href="https://rpc.cfainstitute.org/blogs/enterprising-investor/2026/clients-biggest-asset-isnt-their-portfolio" target="_blank" rel="noopener">CFA Institute&rsquo;s <em>Enterprising Investor</em></a>, along with tax-efficient withdrawals, Social Security, and making decisions in uncertain economies.</p>
+      </div>
+    </div>
+
+    <div class="ed-close reveal">
+      <p>Planning an event? Tell me about the audience and the date.</p>
+      <a href="/contact" class="btn-primary">Inquire about speaking &rarr;</a>
     </div>
   </div>
 </section>
