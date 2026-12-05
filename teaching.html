@@ -98,6 +98,15 @@
   .ed-item h3 { font-family:var(--heading); font-weight:400; color:var(--navy); font-size:1.5rem; line-height:1.2; margin:0 0 10px; }
   .ed-item p { font-size:1rem; line-height:1.65; color:var(--charcoal); margin-bottom:12px; max-width:34em; }
   .ed-item:hover .card-link { gap:10px; }
+  .ed-lesson { max-width:40em; }
+  .ed-lesson h3 { font-family:var(--heading); font-weight:400; color:var(--navy); font-size:1.65rem; line-height:1.2; margin:0 0 14px; }
+  .ed-lesson p { font-family:var(--essay); font-size:1.12rem; line-height:1.7; color:var(--charcoal); }
+  .ed-lesson p + p { margin-top:16px; }
+  .ed-lesson a { color:var(--gold-hover); text-decoration:underline; text-underline-offset:2px; }
+  .ed-fig { margin:24px 0 26px; }
+  .ed-fig svg { display:block; width:100%; max-width:560px; height:auto; }
+  .ed-lesson .ed-take { color:var(--navy); font-size:1.22rem; }
+  .ed-lesson .ed-fine { font-family:var(--body); font-size:0.82rem; color:var(--slate); margin-top:20px; }
   @media (max-width:1000px) { .ed-block { grid-template-columns:1fr; gap:20px; } .ed-rail p { max-width:36em; } }
   @media (max-width:760px) { .ed { padding:56px 16px 72px; } .ed .container { padding:0; } .ed-item { grid-template-columns:1fr; gap:16px; } .ed-row h3 { font-size:1.4rem; } }
 </style>
@@ -154,6 +163,39 @@
       <div class="ed-prose reveal">
         <p class="ed-lead">The best financial education doesn&rsquo;t tell people what to think. It teaches them how to think: about risk, about trade-offs, about the difference between noise and signal.</p>
         <p>Too much of what passes for financial education is really product marketing. Good educators and advisors resist that, and I hold myself to the same standard. I teach the same frameworks in the boardroom that I teach in the classroom, because the principles don&rsquo;t change based on your net worth.</p>
+      </div>
+    </div>
+
+    <div class="ed-block">
+      <div class="ed-rail reveal">
+        <h2>A short lesson</h2>
+        <p>One idea from the way I teach, start to finish.</p>
+      </div>
+      <div class="ed-lesson reveal">
+        <h3>Why the average year overstates what your money did</h3>
+        <p>Suppose $1,000 gains 50% one year and loses 50% the next. The average of those two years is zero, so it sounds as if you broke even. You did not. The $1,000 grew to $1,500, then fell to $750.</p>
+        <figure class="ed-fig">
+          <svg viewBox="0 36 560 194" role="img" aria-labelledby="lsn-t">
+            <title id="lsn-t">$1,000 rises to $1,500 after a 50% gain, then falls to $750 after a 50% loss, while the average return of zero implies $1,000.</title>
+            <line x1="40" y1="200" x2="540" y2="200" stroke="#46403A" stroke-opacity=".35"/>
+            <rect x="70" y="113.3" width="110" height="86.7" fill="#1B2A4A"/>
+            <rect x="225" y="70" width="110" height="130" fill="#1B2A4A"/>
+            <rect x="380" y="135" width="110" height="65" fill="#B5823F"/>
+            <line x1="40" y1="113.3" x2="540" y2="113.3" stroke="#6F675C" stroke-dasharray="5 5"/>
+            <text x="540" y="104" text-anchor="end" font-family="Source Sans 3, sans-serif" font-size="15" fill="#6F675C">What a 0% average implies: $1,000</text>
+            <g font-family="Newsreader, Georgia, serif" font-size="21" fill="#1B2A4A" text-anchor="middle">
+              <text x="125" y="105">$1,000</text><text x="280" y="61">$1,500</text><text x="435" y="174" fill="#FFFFFF">$750</text>
+            </g>
+            <g font-family="Source Sans 3, sans-serif" font-size="15" fill="#6F675C" text-anchor="middle">
+              <text x="125" y="220">Start</text><text x="280" y="220">After +50%</text><text x="435" y="220">After &minus;50%</text>
+            </g>
+          </svg>
+        </figure>
+        <p>The average year is the simple average of yearly returns. The annualized return is the rate at which money left alone actually compounded. The two differ because returns vary from year to year, and compounding penalizes the variation. The bigger the swings, the wider the gap.</p>
+        <!-- Numbers from /data/asset-class-returns.json (2001-2025). Update with the January asset-class refresh. -->
+        <p>Real markets show the same thing. From 2001 through 2025, emerging-market stocks averaged 11.0% a year but compounded at 7.8%. A simple 60/40 portfolio, with smaller swings, averaged 7.7% and compounded at 7.1% (<a href="/asset-class-returns">see the full chart</a>).</p>
+        <p class="ed-take">So when you hear an &ldquo;average return,&rdquo; ask which kind it is. Only the annualized return tells you what $1,000 left alone actually became.</p>
+        <p class="ed-fine">For educational purposes only. Past returns do not predict future results.</p>
       </div>
     </div>
 
