@@ -40,4 +40,9 @@ each section opens with a large gold numeral, its title, the short gold rule, an
 pull quote. A section that would open low on a column starts the next column instead. Exhibits 1, 3 and 4 are drawn
 as bar charts from the tables in `guide_body.html` (the web page keeps the tables); the script stops the build if their
 numbers stop adding up. Section 9 shares a page with the write-in worksheet; the takeaways get a page of their own;
-the yearly numbers are a reference page. No tracked all-caps labels. Ten pages.
+the yearly numbers are a reference page. No tracked all-caps labels.
+
+Fix pass the same day (Jordan: "wonky, big gaps", and the 61-day window showed pink in his viewer): every tint is now a
+solid palette color (no see-through rgba, which some PDF viewers blend badly); paragraphs may break across pages; a
+section moves to the next column only if it would open in the bottom seventh; a chart that would leave a gap waits
+one paragraph; the takeaways sit under the last section when they fit. Nine pages.
