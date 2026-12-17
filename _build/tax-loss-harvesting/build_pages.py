@@ -53,6 +53,32 @@ STYLE = """  .tlh-get { margin:0 0 40px; padding:18px 22px; border-top:2px solid
   .article-body .guide-table td + td { white-space:nowrap; }
   @media (max-width:600px) { .article-body .guide-table td + td { white-space:normal; } }
   .article-body h2#numbers { margin-top:2.4em; padding-top:1em; border-top:2px solid var(--navy); }
+  .article-body .contents { margin:2em 0 2.2em; padding:18px 0 14px; border-top:2px solid var(--navy); border-bottom:1px solid var(--warm-gray-2); font-family:var(--body); }
+  .article-body .contents-head { font-family:var(--heading); font-size:1.15rem; color:var(--navy); margin:0 0 8px; }
+  .article-body .contents ol { list-style:none; margin:0; padding:0; counter-reset:c; columns:2; column-gap:32px; }
+  .article-body .contents li { counter-increment:c; margin:0 0 6px; padding:0; font-size:0.95rem; line-height:1.4; break-inside:avoid; }
+  .article-body .contents li::before { content:counter(c); display:inline-block; min-width:1.4em; font-family:var(--heading); color:var(--gold-hover); }
+  .article-body .contents a, .article-body .contents-foot a { color:var(--charcoal); text-decoration:none; }
+  .article-body .contents a:hover { color:var(--gold-hover); text-decoration:underline; }
+  .article-body .contents-foot { margin:8px 0 0; padding-top:8px; border-top:1px solid var(--warm-gray-2); font-size:0.95rem; }
+  .article-body .practice { margin:1.6em 0 2em; padding:14px 0 15px; border-top:1px solid var(--gold); border-bottom:1px solid var(--gold); }
+  .article-body .practice p { margin:0; font-style:italic; color:var(--navy); }
+  .article-body .practice span { font-style:normal; font-weight:500; }
+  .article-body .exhibit { margin:1.8em 0 2em; }
+  .article-body .exhibit figcaption { font-family:var(--heading); font-size:1.15rem; line-height:1.35; color:var(--navy); margin-bottom:10px; }
+  .article-body .exhibit figcaption span { display:block; font-family:var(--body); font-size:0.78rem; font-weight:600; color:var(--gold-hover); margin-bottom:2px; }
+  .article-body .exhibit table { width:100%; border-collapse:collapse; font-family:var(--body); font-size:0.92rem; font-variant-numeric:tabular-nums; }
+  .article-body .exhibit th { text-align:left; font-weight:600; font-size:0.78rem; color:var(--slate); border-bottom:2px solid var(--navy); padding:0 8px 6px 0; vertical-align:bottom; }
+  .article-body .exhibit td { border-bottom:1px solid var(--warm-gray-2); padding:8px 8px 8px 0; vertical-align:top; line-height:1.4; }
+  .article-body .exhibit th:not(:first-child), .article-body .exhibit td:not(:first-child) { text-align:right; white-space:nowrap; padding-right:0; padding-left:12px; }
+  .article-body .exhibit .ex-note { font-family:var(--body); font-size:0.8rem; color:var(--slate); margin:8px 0 0; line-height:1.45; }
+  .article-body .w-bar { display:flex; height:38px; font-family:var(--body); font-size:0.8rem; font-weight:600; text-align:center; line-height:38px; }
+  .article-body .w-before, .article-body .w-after { flex:30; background:repeating-linear-gradient(135deg,rgba(27,42,74,.16) 0 4px,rgba(27,42,74,.06) 4px 9px); color:var(--navy); }
+  .article-body .w-sale { flex:7; background:var(--navy); color:#fff; }
+  .article-body .w-clear { flex:10; margin-left:5px; border:1.5px solid var(--gold); color:var(--gold-hover); line-height:35px; }
+  .article-body .w-key { display:flex; justify-content:space-between; gap:16px; font-family:var(--body); font-size:0.8rem; color:var(--slate); margin-top:6px; line-height:1.4; }
+  .article-body .w-key span:last-child { text-align:right; }
+  @media (max-width:600px) { .article-body .contents ol { columns:1; } .article-body .w-sale { flex:10; } .article-body .w-bar { font-size:0.7rem; } .article-body .exhibit table { font-size:0.82rem; } }
   .tlh-pdf { display:grid; grid-template-columns:200px 1fr; gap:28px; align-items:center; text-align:left; max-width:600px; margin:0 auto 30px; }
   .tlh-pdf img { width:100%; height:auto; display:block; box-shadow:0 14px 36px rgba(0,0,0,0.35); }
   .tlh-pdf p { margin:0 !important; }
@@ -76,7 +102,7 @@ main = f"""<!-- ===================== TAX-LOSS HARVESTING GUIDE ================
   <div class="article-rule"></div>
 
   <div class="tlh-get">
-    <p>Prefer it on paper? The guide is also a five-page PDF, free for subscribers to The Whitledge Brief.</p>
+    <p>Prefer it on paper? The guide is also a six-page PDF, free for subscribers to The Whitledge Brief.</p>
     <a href="#get-the-guide">Get the PDF &rarr;</a>
   </div>
 
@@ -91,7 +117,7 @@ main = f"""<!-- ===================== TAX-LOSS HARVESTING GUIDE ================
     <h2 class="reveal">Get the print-ready guide.</h2>
     <div class="tlh-pdf reveal">
       <img src="/images/tax-loss-harvesting-preview.jpg" width="1632" height="2112" alt="Page one of the guide, Tax-loss harvesting, done carefully, set in two columns under the letterhead." loading="lazy">
-      <p>Subscribe to The Whitledge Brief and download the five-page PDF right away. One evidence-based email a month on investing, planning, and better financial decisions.</p>
+      <p>Subscribe to The Whitledge Brief and download the six-page PDF right away. One evidence-based email a month on investing, planning, and better financial decisions.</p>
     </div>
     <form action="https://app.kit.com/forms/9657065/subscriptions" class="seva-form formkit-form reveal" method="post" data-sv-form="9657065" data-uid="37705c2d1f" data-format="inline" data-version="5" data-options='{{"settings":{{"after_subscribe":{{"action":"redirect","success_message":"You\\u2019re subscribed. Your download is ready at JordanWhitledge.com/{SLUG}-download.","redirect_url":"https://www.jordanwhitledge.com/{SLUG}-download"}},"recaptcha":{{"enabled":false}}}},"version":"5"}}'>
       <ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert"></ul>
@@ -125,7 +151,7 @@ body_dl = f"""<!-- ===================== TAX-LOSS HARVESTING DOWNLOAD ==========
     <div class="btns">
       <a href="{PDF}" class="btn-primary" download>Download the guide (PDF) &rarr;</a>
     </div>
-    <p style="font-size:0.85rem; color:var(--slate); margin-top:12px;">PDF &middot; 5 pages &middot; prints on letter-size paper</p>
+    <p style="font-size:0.85rem; color:var(--slate); margin-top:12px;">PDF &middot; 6 pages &middot; prints on letter-size paper</p>
     <p style="margin-top:28px;">The rules in the guide are written to last. The figures on its last page are for the 2026 tax year and are updated each January.</p>
     <p style="margin-top:18px;"><a href="/{SLUG}">&larr; Back to the guide</a></p>
   </div>
