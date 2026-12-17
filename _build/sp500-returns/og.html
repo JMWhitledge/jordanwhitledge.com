@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Link-preview image (1200x630) and Resources thumbnail (900x518). Render: node _build/sp500-returns/make_images.js -->
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;background:#F8F3EA;overflow:hidden}
+  body{width:1200px;height:630px;font-family:'Source Sans 3',sans-serif;color:#46403A;position:relative}
+  .band{background:#1B2A4A;height:178px;padding:48px 56px 0;box-sizing:border-box;display:flex;justify-content:space-between;gap:40px}
+  h1{font:400 36px/1.05 'Newsreader',Georgia,serif;color:#fff;margin:0;white-space:nowrap}
+  .dek{font-size:18px;line-height:1.4;color:#E8E2D4;margin:12px 0 0}
+  .mark{flex:none}
+  .name{font:400 26px/1.1 'Newsreader',Georgia,serif;color:#fff;white-space:nowrap}
+  .creds{font:italic 400 16px/1.3 'Newsreader',Georgia,serif;color:#D6AF72;opacity:.9;white-space:nowrap}
+  .creds sup{font-size:.55em;font-style:normal}
+  .chart{position:absolute;left:56px;right:56px;bottom:66px}
+  .cols{display:grid;grid-template-columns:repeat(11,1fr);gap:0 6px;align-items:end;position:relative}
+  .col{display:flex;flex-direction:column-reverse;gap:2px}
+  .yr{height:var(--h,15px);border-radius:2px;background:#1B2A4A;color:#fff;font:700 var(--fs,10px)/var(--h,15px) 'Source Sans 3',sans-serif;text-align:center;font-variant-numeric:tabular-nums}
+  .yr.dn{background:#B0564B}
+  .z{position:absolute;top:-6px;bottom:0;border-left:2px solid #B5823F}
+  .axis{position:relative;height:26px;border-top:1px solid #46403A;margin-top:5px}
+  .axis span{position:absolute;transform:translateX(-50%);padding-top:5px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+  .axis span.g{color:#B5823F}
+  .url{position:absolute;right:56px;bottom:24px;font:400 18px 'Newsreader',Georgia,serif;color:#B5823F}
+  .src{position:absolute;left:56px;bottom:26px;font-size:14px;color:#6F675C}
+  /* thumbnail: the chart alone on paper */
+  body.thumb{width:900px;height:518px}
+  body.thumb .band,body.thumb .url{display:none}
+  body.thumb .chart{left:36px;right:36px;bottom:52px}
+  body.thumb .src{left:36px;bottom:18px}
+</style></head><body>
+<div class="band">
+  <div><h1>Stocks rose in nearly three of every four years</h1><p class="dek" id="dek"></p></div>
+  <div class="mark"><div class="name">Jordan M. Whitledge</div><div class="creds">CFA<sup>®</sup>, CFP<sup>®</sup>, Adjunct Professor of Economics</div></div>
+</div>
+<div class="chart"><div class="cols" id="cols"></div><div class="axis" id="axis"></div></div>
+<div class="src" id="src"></div>
+<div class="url">JordanWhitledge.com</div>
+<script>
+{
+  const D = window.DATA, R = D.returns, thumb = location.hash === '#thumb';
+  if (thumb) document.body.classList.add('thumb');
+  document.documentElement.style.setProperty('--h', thumb ? '17px' : '13px'); document.documentElement.style.setProperty('--fs', thumb ? '10.5px' : '9.5px');
+  const pct = v => (v < 0 ? '−' : '+') + Math.abs(v).toFixed(1) + '%';
+  const avg = a => a.reduce((s, x) => s + x, 0) / a.length;
+  const up = R.map(x => x[1]).filter(r => r > 0), dn = R.map(x => x[1]).filter(r => r < 0);
+  document.getElementById('dek').textContent = `S&P 500, ${R[0][0]}–${R[R.length-1][0]}: up years averaged ${pct(avg(up))}, down years ${pct(avg(dn))}.`;
+  document.getElementById('src').textContent = thumb ? `S&P 500 calendar-year total returns, ${R[0][0]}–${R[R.length-1][0]}` : 'S&P 500 total returns by calendar year. Source: Aswath Damodaran, NYU Stern.';
+  const cols = Array.from({length: 11}, () => []);
+  R.forEach(([y, r]) => cols[Math.max(0, Math.min(10, Math.floor(r / 10) + 5))].push([y, r]));
+  const g = document.getElementById('cols');
+  g.innerHTML = cols.map(c => `<div class="col">${c.map(([y, r]) => `<div class="yr${r < 0 ? ' dn' : ''}">${y}</div>`).join('')}</div>`).join('') + '<div class="z" id="z"></div>';
+  const cs = g.querySelectorAll('.col'), gb = g.getBoundingClientRect();
+  const mid = k => (cs[k - 1].getBoundingClientRect().right + cs[k].getBoundingClientRect().left) / 2 - gb.left;
+  document.getElementById('axis').innerHTML = Array.from({length: 10}, (_, i) => { const e = (i - 4) * 10;
+    return `<span class="${e === 0 ? 'g' : ''}" style="left:${mid(i + 1)}px">${e === 0 ? '0%' : (e < 0 ? '−' : '+') + Math.abs(e) + '%'}</span>`; }).join('');
+  document.getElementById('z').style.left = (mid(5) - 1) + 'px';
+}
+</script>
+</body></html>
