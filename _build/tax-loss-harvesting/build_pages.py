@@ -53,6 +53,14 @@ STYLE = """  .tlh-get { margin:0 0 40px; padding:18px 22px; border-top:2px solid
   .article-body .guide-table td + td { white-space:nowrap; }
   @media (max-width:600px) { .article-body .guide-table td + td { white-space:normal; } }
   .article-body h2#numbers { margin-top:2.4em; padding-top:1em; border-top:2px solid var(--navy); }
+  .article-body .worth { margin:0 0 2.2em; padding:20px 22px 22px; background:var(--navy-deep); color:#fff; }
+  .article-body .worth-head { font-family:var(--heading); font-size:1.2rem; color:#fff; margin:0 0 14px; }
+  .article-body .worth ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,1fr); gap:20px 28px; }
+  .article-body .worth li { margin:0; padding:10px 0 0; border-top:1px solid #8C7A5A; }
+  .article-body .worth b { display:block; font-family:var(--heading); font-weight:400; font-size:1.9rem; line-height:1.1; color:var(--gold-light); }
+  .article-body .worth b i { font-size:1rem; }
+  .article-body .worth span { display:block; margin-top:6px; font-size:0.92rem; line-height:1.45; color:#E9E3D8; }
+  @media (max-width:480px) { .article-body .worth ul { grid-template-columns:1fr; } }
   .article-body .contents { margin:2em 0 2.2em; padding:18px 0 14px; border-top:2px solid var(--navy); border-bottom:1px solid var(--warm-gray-2); font-family:var(--body); }
   .article-body .contents-head { font-family:var(--heading); font-size:1.15rem; color:var(--navy); margin:0 0 8px; }
   .article-body .contents ol { list-style:none; margin:0; padding:0; counter-reset:c; columns:2; column-gap:32px; }
@@ -102,7 +110,7 @@ main = f"""<!-- ===================== TAX-LOSS HARVESTING GUIDE ================
   <div class="article-rule"></div>
 
   <div class="tlh-get">
-    <p>Prefer it on paper? The guide is also a nine-page PDF, free for subscribers to The Whitledge Brief.</p>
+    <p>Prefer it on paper? The guide is also a ten-page PDF, free for subscribers to The Whitledge Brief.</p>
     <a href="#get-the-guide">Get the PDF &rarr;</a>
   </div>
 
@@ -117,7 +125,7 @@ main = f"""<!-- ===================== TAX-LOSS HARVESTING GUIDE ================
     <h2 class="reveal">Get the print-ready guide.</h2>
     <div class="tlh-pdf reveal">
       <img src="/images/tax-loss-harvesting-preview.jpg" width="1632" height="2112" alt="Page one of the guide, Tax-loss harvesting, done carefully, set in two columns under the letterhead." loading="lazy">
-      <p>Subscribe to The Whitledge Brief and download the nine-page PDF right away. One evidence-based email a month on investing, planning, and better financial decisions.</p>
+      <p>Subscribe to The Whitledge Brief and download the ten-page PDF right away. One evidence-based email a month on investing, planning, and better financial decisions.</p>
     </div>
     <form action="https://app.kit.com/forms/9657065/subscriptions" class="seva-form formkit-form reveal" method="post" data-sv-form="9657065" data-uid="37705c2d1f" data-format="inline" data-version="5" data-options='{{"settings":{{"after_subscribe":{{"action":"redirect","success_message":"You\\u2019re subscribed. Your download is ready at JordanWhitledge.com/{SLUG}-download.","redirect_url":"https://www.jordanwhitledge.com/{SLUG}-download"}},"recaptcha":{{"enabled":false}}}},"version":"5"}}'>
       <ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert"></ul>
@@ -151,7 +159,7 @@ body_dl = f"""<!-- ===================== TAX-LOSS HARVESTING DOWNLOAD ==========
     <div class="btns">
       <a href="{PDF}" class="btn-primary" download>Download the guide (PDF) &rarr;</a>
     </div>
-    <p style="font-size:0.85rem; color:var(--slate); margin-top:12px;">PDF &middot; 9 pages &middot; prints on letter-size paper</p>
+    <p style="font-size:0.85rem; color:var(--slate); margin-top:12px;">PDF &middot; 10 pages &middot; prints on letter-size paper</p>
     <p style="margin-top:28px;">The rules in the guide are written to last. The figures on its last page are for the 2026 tax year and are updated each January.</p>
     <p style="margin-top:18px;"><a href="/{SLUG}">&larr; Back to the guide</a></p>
   </div>

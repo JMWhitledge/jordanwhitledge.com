@@ -45,4 +45,9 @@ the yearly numbers are a reference page. No tracked all-caps labels.
 Fix pass the same day (Jordan: "wonky, big gaps", and the 61-day window showed pink in his viewer): every tint is now a
 solid palette color (no see-through rgba, which some PDF viewers blend badly); paragraphs may break across pages; a
 section moves to the next column only if it would open in the bottom seventh; a chart that would leave a gap waits
-one paragraph; the takeaways sit under the last section when they fit. Nine pages.
+one paragraph; the takeaways sit under the last section when they fit.
+
+Value band (Dec 17, 2026, Jordan approved the wording): "What harvesting can be worth", four figures from the guide
+($2,780; $3,000 a year; $3,336, kept for good; $0). It sits at the top of guide_body.html, so the web page shows it under
+the subtitle (2 by 2) and the PDF sets it at the foot of page 1, which is now an opening page; section 1 starts page 2.
+No annual tax-alpha percentage on purpose (it would be hypothetical performance). Ten pages.

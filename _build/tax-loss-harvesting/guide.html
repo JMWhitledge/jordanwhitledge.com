@@ -50,6 +50,19 @@ body{font-family:var(--heading);color:var(--charcoal);-webkit-font-smoothing:ant
 .contents-foot{display:flex;gap:6pt;font-size:9.6pt;line-height:1.3;padding:4pt 0 4pt 20pt;border-bottom:0.75px solid var(--hair)}
 .contents-foot a{color:var(--charcoal);text-decoration:none;flex:1}
 
+/* ---- page 1: what harvesting can be worth ---- */
+.worth{background:var(--navy-deep);color:#fff;margin:auto var(--side) 0.3in;padding:15pt 18pt 17pt}
+.opening .intro{margin-top:0.5in}
+.opening .intro .lede{font-size:12pt;line-height:1.55;margin-bottom:9pt}
+.opening .contents li{padding:5pt 0}
+.worth-head{font-size:15pt;color:#fff;margin-bottom:11pt}
+.worth ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0 16pt}
+.worth li{border-top:1px solid #8C7A5A;padding-top:7pt}
+.worth b{display:block;font-weight:400;font-size:25pt;line-height:1.1;color:var(--gold-light);white-space:nowrap}
+.worth b i{font-style:italic;font-size:11pt;color:var(--gold-light)}
+.worth span{display:block;font-size:9.6pt;line-height:1.42;color:#E9E3D8;margin-top:4pt}
+.intro{padding-bottom:0;border-bottom:none}
+
 /* ---- the text: two columns, poured page by page ---- */
 .body{margin:0.32in var(--side) 0.1in;flex:1;min-height:0;column-count:2;column-gap:0.38in;column-fill:auto;
   font-size:10.4pt;line-height:1.47;hyphens:auto;-webkit-hyphens:auto}
@@ -211,7 +224,7 @@ function pour(list, body, cls) {
     if ((blk.tagName === 'FIGURE' || blk.classList.contains('callout')) && !blk.dataset.waited && blocks[k + 1] && blocks[k + 1].tagName === 'P') {
       const r = body.getBoundingClientRect(), f = blk.getBoundingClientRect(), prev = blk.previousElementSibling;
       const pr = prev ? [...prev.getClientRects()].pop() : null;
-      if (pr && f.top - r.top < 24 && pr.right < f.left && r.bottom - pr.bottom > 48) {
+      if (pr && f.right <= r.right + 1 && f.top - r.top < 24 && pr.right < f.left && r.bottom - pr.bottom > 48) {
         body.removeChild(blk); blk.dataset.waited = '1'; blocks.splice(k + 2, 0, blk); continue;
       }
     }
@@ -222,6 +235,13 @@ function pour(list, body, cls) {
     }
     if (!over(body)) continue;
     blk.classList.remove('newcol');
+    // A chart that will not fit at the foot of a page lets up to two following paragraphs fill the page first,
+    // and opens the next page instead (as a printed report would place it).
+    if (blk.tagName === 'FIGURE' && !blk.dataset.waited && blocks[k + 1] && blocks[k + 1].tagName === 'P') {
+      body.removeChild(blk); blk.dataset.waited = '1';
+      const n = blocks[k + 2] && blocks[k + 2].tagName === 'P' ? 2 : 1;
+      blocks.splice(k + 1 + n, 0, blk); continue;
+    }
     body.removeChild(blk);
     if (blk.tagName === 'P') {
       // split a paragraph at a word, leaving at least a few lines on each side
@@ -349,8 +369,13 @@ function paginate() {
   intro.filter(e => e.tagName === 'P').forEach(p => { p.classList.add('lede'); lede.appendChild(p); });
   ib.appendChild(lede); ib.appendChild(intro.find(e => e.classList.contains('contents')));
   b1.parentElement.insertBefore(ib, b1);
+  const worth = intro.find(e => e.classList.contains('worth'));
+  if (!worth || worth.querySelectorAll('li').length !== 4) throw new Error('value band missing');
+  b1.parentElement.insertBefore(worth, b1);
   alignMark(); // sets the hero's final height, and so the room on page 1
-  const lastBody = pour(blocks, b1, '');
+  const opening = b1.parentElement; opening.classList.add('opening'); b1.remove();
+  if (opening.scrollHeight > opening.clientHeight + 1) throw new Error('page 1 overflows');
+  const lastBody = pour(blocks, newPage(false, ''), '');
 
   // The guide in brief: under the last section if it fits (the text above it is balanced), otherwise a page of its own.
   const bandHTML = '<div class="close-band"><h2>The guide in brief</h2><p>The whole guide on one page.</p></div>';

@@ -31,6 +31,7 @@ if (/[\u2013\u2014]/.test(BODY)) { console.error('An en or em dash is in guide_b
 
   const report = await p.evaluate(() => [...document.querySelectorAll('.page')].map((pg, i) => {
     const body = pg.querySelector('.body, .closing');
+    if (!body) { const o = pg.scrollHeight > pg.clientHeight + 1 ? 1 : 0; return { page: i + 1, overflowX: 0, overflowY: o * 99, room: 0, blocks: 0, endsOnHeading: false }; }
     const r = body.getBoundingClientRect(), boxes = [...body.children].flatMap(e => [...e.getClientRects()]);
     return { page: i + 1, overflowX: Math.round(Math.max(0, ...boxes.map(x => x.right - r.right))), overflowY: Math.round(Math.max(0, ...boxes.map(x => x.bottom - r.bottom))),
              room: Math.round(r.bottom - Math.max(...boxes.filter(x => x.right > r.left + r.width / 2).map(x => x.bottom), r.top)),
@@ -41,7 +42,7 @@ if (/[\u2013\u2014]/.test(BODY)) { console.error('An en or em dash is in guide_b
   // Every paragraph, heading, and list item in the source must appear in the PDF, once.
   const text = s => s.replace(/<[^>]+>/g, '').replace(/&rsquo;/g, '\u2019').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
   const pieces = [...BODY.matchAll(/<(p|h2|h3|li|td)>([\s\S]*?)<\/\1>/g)].map(m => text(m[2]).replace(/^In practice\.\s*/, '')).filter(Boolean);
-  const printed = await p.evaluate(() => [...document.querySelectorAll('#out .intro, #out .body, #out .closing')].map(e => e.innerText).join(' ').replace(/\s+/g, ' '));
+  const printed = await p.evaluate(() => [...document.querySelectorAll('#out .intro, #out .worth, #out .body, #out .closing')].map(e => e.innerText).join(' ').replace(/\s+/g, ' '));
   const missing = pieces.filter(s => !printed.includes(s.replace(/\s+/g, ' ')));
   if (missing.length) { console.error('Missing from the PDF:', missing.slice(0, 5)); process.exit(1); }
 
