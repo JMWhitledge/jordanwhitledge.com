@@ -1,0 +1,158 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Tax-Loss Harvesting, Done Carefully | Jordan M. Whitledge</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Sans+3:wght@400;500;600&display=block" rel="stylesheet">
+<!-- PDF source. The guide's wording lives in guide_body.html (shared with the web page); build.js
+     injects it at BODY below, then paginate() pours it into letter-size pages. Edit the wording there, not here. -->
+<style>
+:root{--navy:#1B2A4A;--navy-deep:#111D33;--gold:#B5823F;--gold-light:#D6AF72;--gold-hover:#916835;--charcoal:#46403A;--slate:#6F675C;--paper:#F8F3EA;
+--heading:'Newsreader',Georgia,serif;--body:'Source Sans 3',sans-serif;--hair:rgba(70,64,58,0.22)}
+@page{size:8.5in 11in;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff}
+body{font-family:var(--body);color:var(--charcoal);-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#src{display:none}
+.page{width:8.5in;height:11in;background:var(--paper);position:relative;overflow:hidden;page-break-after:always;display:flex;flex-direction:column}
+.page:last-child{page-break-after:auto}
+
+/* letterhead band: copied from the advice checklist (flush-left mark, name on the headline's baseline,
+   credentials on the subtitle's first line, gold italic serif, no rule) */
+.top{background:var(--navy-deep);color:#fff;padding:0.34in 0.6in 0.3in;display:flex;justify-content:space-between;gap:0.45in;align-items:flex-start}
+.eyebrow{font-size:8.5pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.top h1{font-family:var(--heading);font-weight:400;font-size:23pt;line-height:1.1;margin-top:5pt;white-space:nowrap;letter-spacing:-0.005em}
+.deck{font-size:10.5pt;color:#E9E3D8;margin-top:6pt;max-width:4.6in;line-height:1.4}
+.mark{text-align:left;flex:none}
+.mark b{display:block;font-family:var(--heading);font-weight:400;font-size:15.6pt;line-height:1.1;white-space:nowrap}
+.mark .cred{display:block;font-family:var(--heading);font-style:italic;font-size:9pt;line-height:1.3;color:var(--gold-light);opacity:.9;white-space:nowrap}
+.mark .cred sup{font-size:.55em;font-style:normal}
+.top.slim{padding:0.22in 0.6in 0.2in;align-items:flex-end}
+.top.slim .eyebrow{font-size:8pt;padding-bottom:1.5pt}
+.top.slim .mark b{font-size:12.5pt}
+.top.slim .mark .cred{font-size:8pt;margin-top:2pt}
+
+/* the text: two columns of serif, poured page by page */
+.body{margin:0.26in 0.6in 0.12in;flex:1;min-height:0;column-count:2;column-gap:0.34in;column-fill:auto;
+  font-family:var(--heading);font-size:9.9pt;line-height:1.43;hyphens:auto;-webkit-hyphens:auto}
+.body.single{column-count:1}
+.body p{margin-bottom:5.5pt;orphans:3;widows:3}
+.body h2{font-family:var(--heading);font-weight:500;font-size:13pt;line-height:1.2;color:var(--navy);margin:11pt 0 5pt;break-after:avoid}
+.body > h2:first-child,.body > h3:first-child{margin-top:0}
+.body h3{font-family:var(--heading);font-weight:500;font-size:11pt;color:var(--navy);margin:8pt 0 3pt;break-after:avoid}
+.body strong{font-weight:500;color:var(--navy)}
+.body em{font-style:italic}
+.body ul,.body ol{margin:2pt 0 6pt 13pt}
+.body li{margin-bottom:3pt;padding-left:2pt}
+.body li::marker{color:var(--gold-hover)}
+.body .lede{font-size:10.6pt;line-height:1.45}
+
+/* the yearly numbers page */
+table.guide-table{width:100%;border-collapse:collapse;margin:6pt 0 10pt;font-family:var(--body);font-size:9.6pt;font-variant-numeric:tabular-nums}
+.guide-table th{text-align:left;font-weight:600;font-size:8pt;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);border-bottom:1.4px solid var(--navy);padding:0 6pt 5pt 0}
+.guide-table td{border-bottom:0.75px solid var(--hair);padding:5pt 6pt 5pt 0;vertical-align:top}
+.guide-table td:first-child{font-family:var(--heading);color:var(--navy);font-size:10pt}
+.body .span{column-span:all}
+.body h2.span{border-top:1.4px solid var(--navy);padding-top:9pt;margin-top:14pt}
+.numbers .body{font-size:10.2pt}
+.numbers .body ul{margin-left:13pt}
+
+.foot{padding:0 0.6in 0.32in;font-size:7.3pt;line-height:1.45;color:var(--slate)}
+.foot .line{border-top:0.75px solid var(--hair);padding-top:6pt}
+.foot strong{color:var(--charcoal);font-weight:600}
+.pg{display:flex;justify-content:space-between;align-items:baseline;margin-top:7pt;font-size:7.5pt;color:var(--slate)}
+.pg b{font-family:var(--heading);font-weight:400;color:var(--navy);font-size:9pt}
+</style></head>
+<body>
+<div id="src"><!--BODY--></div>
+<div id="out"></div>
+
+<script>
+const TITLE = 'Tax-loss harvesting, done carefully';
+const MARK = '<div class="mark"><b>Jordan M. Whitledge</b><span class="cred">CFA<sup>®</sup>, CFP<sup>®</sup>, Adjunct Professor of Economics</span></div>';
+
+function newPage(first, cls) {
+  const pg = document.createElement('section');
+  pg.className = 'page' + (cls ? ' ' + cls : '');
+  pg.innerHTML = first
+    ? `<header class="top"><div><div class="eyebrow">A guide from The Whitledge Brief</div><h1>${TITLE}</h1>
+         <p class="deck">What a loss is worth, the rules that can take it away, and where harvesting fits in a larger plan.</p></div>
+         ${MARK.replace('class="mark"', 'class="mark" id="mark"')}</header>`
+    : `<header class="top slim"><div class="eyebrow">${TITLE}, continued</div>${MARK}</header>`;
+  pg.insertAdjacentHTML('beforeend', '<div class="body"></div><footer class="foot"><div class="pg"><b>' + TITLE + '</b><span class="n"></span></div></footer>');
+  document.getElementById('out').appendChild(pg);
+  return pg.querySelector('.body');
+}
+// A two-column body overflows sideways (a third column), a single-column one downward.
+// Measured from the last block's own boxes, since a multi-column box reports its scroll width unreliably.
+const over = b => {
+  const r = b.getBoundingClientRect(), last = b.lastElementChild;
+  if (!last) return false;
+  const boxes = [...last.getClientRects()];
+  return boxes.some(x => x.right > r.right + 1 || x.bottom > r.bottom + 1);
+};
+
+function pour(blocks, body, cls) {
+  for (const blk of blocks) {
+    body.appendChild(blk);
+    if (!over(body)) continue;
+    body.removeChild(blk);
+    if ((blk.tagName === 'UL' || blk.tagName === 'OL') && blk.children.length > 1) {
+      // split a list item by item, keeping numbering
+      const part = blk.cloneNode(false); body.appendChild(part);
+      const start = +(blk.getAttribute('start') || 1); let moved = 0;
+      while (blk.children.length) {
+        part.appendChild(blk.children[0]);
+        if (over(body)) { blk.insertBefore(part.lastElementChild, blk.firstChild); break; }
+        moved++;
+      }
+      if (!moved) body.removeChild(part);
+      if (blk.tagName === 'OL') blk.setAttribute('start', start + moved);
+    }
+    // keep a heading with what follows it
+    const carry = [];
+    while (body.lastElementChild && /^H[23]$/.test(body.lastElementChild.tagName)) carry.unshift(body.removeChild(body.lastElementChild));
+    body = newPage(false, cls);
+    if (cls === 'numbers') body.classList.add('single');
+    while (carry.length) body.appendChild(carry.shift());
+    body.appendChild(blk);
+    if (over(body)) throw new Error('A block is taller than a page: ' + blk.textContent.slice(0, 60));
+  }
+  return body;
+}
+
+function paginate() {
+  const src = [...document.getElementById('src').children];
+  const cut = src.findIndex(e => e.tagName === 'H2' && /^The numbers/.test(e.textContent));
+  const main = src.slice(0, cut), numbers = src.slice(cut);
+  // The opening paragraphs are set a little larger.
+  main.slice(0, main.findIndex(e => e.tagName === 'H2')).forEach(e => e.classList.add('lede'));
+  const end = pour(main, newPage(true), '');
+  // The yearly numbers sit full width under the last section when they fit (the columns above balance),
+  // and otherwise take a page of their own.
+  end.style.columnFill = 'balance';
+  numbers.forEach(e => { e.classList.add('span'); end.appendChild(e); });
+  if (numbers.some(e => [...e.getClientRects()].some(x => x.bottom > end.getBoundingClientRect().bottom + 1))) {
+    numbers.forEach(e => { end.removeChild(e); e.classList.remove('span'); });
+    end.style.columnFill = '';
+    const nb = newPage(false, 'numbers'); nb.classList.add('single');
+    pour(numbers, nb, 'numbers');
+  }
+  const last = document.querySelector('.page:last-child .foot');
+  last.insertAdjacentHTML('afterbegin', '<div class="line"><p><strong>For educational purposes only.</strong> This guide is general information, not personalized tax, legal, or investment advice, and it is not a recommendation of any security or strategy. It reflects Jordan M. Whitledge&rsquo;s personal views. Tax rules change, and your situation is your own; consult a qualified tax professional before acting. The figures on this page are for the 2026 tax year and are updated each January.</p></div>');
+  const pages = [...document.querySelectorAll('.page')];
+  pages.forEach((p, i) => p.querySelector('.n').textContent = (i === pages.length - 1 ? '© 2026 Jordan M. Whitledge · JordanWhitledge.com · ' : '') + (i + 1) + ' of ' + pages.length);
+  document.getElementById('src').remove();
+}
+
+// Letterhead alignment: name on the headline's baseline, credentials on the subtitle's first line.
+function baseline(el){const m=document.createElement('span');m.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';el.insertBefore(m,el.firstChild);const y=m.getBoundingClientRect().top;m.remove();return y;}
+function alignMark(){
+  const mark=document.getElementById('mark'), top=mark.parentElement;
+  const nm=mark.querySelector('b'), cr=mark.querySelector('.cred');
+  mark.style.marginTop='0px'; cr.style.marginTop='0px';
+  mark.style.marginTop=(baseline(top.querySelector('h1'))-baseline(nm))+'px';
+  cr.style.marginTop=(baseline(top.querySelector('.deck'))-baseline(cr))+'px';
+}
+// Load every face first: the source is hidden, so the browser would otherwise fetch fonts only after layout.
+Promise.all(['400 12px Newsreader','500 12px Newsreader','italic 400 12px Newsreader','400 12px "Source Sans 3"','600 12px "Source Sans 3"']
+  .map(f => document.fonts.load(f))).then(() => document.fonts.ready).then(() => { paginate(); alignMark(); document.body.dataset.aligned = '1'; });
+</script>
+</body></html>

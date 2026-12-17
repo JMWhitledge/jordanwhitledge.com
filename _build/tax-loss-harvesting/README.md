@@ -1,0 +1,34 @@
+# Tax-loss harvesting guide (`/tax-loss-harvesting`)
+
+"Tax-loss harvesting, done carefully": a long-form guide, free to read on the page, with a five-page print edition
+behind the Kit form (9657065, redirecting to the noindex `/tax-loss-harvesting-download`), the same soft gate as the
+advice checklist. Written to last; the figures that change each year sit in one table at the end ("The numbers for
+the 2026 tax year"). This folder is not served (`_build` is in `.vercelignore`).
+
+| File | What it is |
+|---|---|
+| `guide_body.html` | The wording, shared by the page and the PDF. Edit the guide here. Approved by Jordan, Dec 17, 2026. |
+| `guide.html` | The print layout: letterhead band, two serif columns, paginated in the browser. |
+| `build.js` | Renders the PDF to `/downloads/tlh-4e9b72c15a/` and `/images/tax-loss-harvesting-preview.jpg`. Fails if the letterhead drifts, a page overflows or ends on a heading, any source line is missing from the PDF, or a dash appears. |
+| `build_pages.py` | Writes `/tax-loss-harvesting.html` and `/tax-loss-harvesting-download.html`, taking head, nav and footer from the advice checklist pages. |
+| `og.html`, `make_images.js` | The link-preview card (`/images/tax-loss-harvesting-social.jpg`, 1200x630) and the Resources thumbnail (900x518). Its four figures restate section 2 of the guide. |
+
+## Rebuild
+
+Needs Playwright (preinstalled) and pdf-lib: `npm install -g pdf-lib@1.17.1`.
+
+```
+NODE_PATH=$(npm root -g) node _build/tax-loss-harvesting/build.js
+python3 _build/tax-loss-harvesting/build_pages.py
+node _build/tax-loss-harvesting/make_images.js
+```
+
+## Each January
+
+Update the table and list under "The numbers for ... tax year" in `guide_body.html` (capital gains brackets, standard
+deduction, last trading day and wash sale date, filing deadline, any charitable changes; the $3,000 and NIIT
+thresholds are not indexed), change "2026" in the page meta line and in the PDF disclaimer and download page,
+rebuild, preview on a branch, and route through DCM compliance before it goes live.
+
+Content changes go through DCM compliance. A shorter, DCM-branded advisor checklist is cut from this guide; keep the
+two in step when either changes, but never mix their branding.
