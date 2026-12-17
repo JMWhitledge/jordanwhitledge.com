@@ -30,7 +30,7 @@ if (/[\u2013\u2014]/.test(BODY)) { console.error('An en or em dash is in guide_b
   if (errors.length) { console.error('Page errors:', errors); process.exit(1); }
 
   const report = await p.evaluate(() => [...document.querySelectorAll('.page')].map((pg, i) => {
-    const body = pg.querySelector('.body');
+    const body = pg.querySelector('.body, .closing');
     const r = body.getBoundingClientRect(), boxes = [...body.children].flatMap(e => [...e.getClientRects()]);
     return { page: i + 1, overflowX: Math.round(Math.max(0, ...boxes.map(x => x.right - r.right))), overflowY: Math.round(Math.max(0, ...boxes.map(x => x.bottom - r.bottom))),
              room: Math.round(r.bottom - Math.max(...boxes.filter(x => x.right > r.left + r.width / 2).map(x => x.bottom), r.top)),

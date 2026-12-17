@@ -32,3 +32,12 @@ rebuild, preview on a branch, and route through DCM compliance before it goes li
 
 Content changes go through DCM compliance. A shorter, DCM-branded advisor checklist is cut from this guide; keep the
 two in step when either changes, but never mix their branding.
+
+## PDF layout, second pass (Dec 17, 2026)
+
+Jordan asked for a layout closer to a designed guide, in his colors. `guide.html` now sets 10.4pt serif in two columns;
+each section opens with a large gold numeral, its title, the short gold rule, and its "In practice" line moved up as a
+pull quote. A section that would open low on a column starts the next column instead. Exhibits 1, 3 and 4 are drawn
+as bar charts from the tables in `guide_body.html` (the web page keeps the tables); the script stops the build if their
+numbers stop adding up. Section 9 shares a page with the write-in worksheet; the takeaways get a page of their own;
+the yearly numbers are a reference page. No tracked all-caps labels. Ten pages.

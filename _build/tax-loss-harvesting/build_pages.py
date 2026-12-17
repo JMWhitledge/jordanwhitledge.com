@@ -102,7 +102,7 @@ main = f"""<!-- ===================== TAX-LOSS HARVESTING GUIDE ================
   <div class="article-rule"></div>
 
   <div class="tlh-get">
-    <p>Prefer it on paper? The guide is also a seven-page PDF, free for subscribers to The Whitledge Brief.</p>
+    <p>Prefer it on paper? The guide is also a ten-page PDF, free for subscribers to The Whitledge Brief.</p>
     <a href="#get-the-guide">Get the PDF &rarr;</a>
   </div>
 
@@ -117,7 +117,7 @@ main = f"""<!-- ===================== TAX-LOSS HARVESTING GUIDE ================
     <h2 class="reveal">Get the print-ready guide.</h2>
     <div class="tlh-pdf reveal">
       <img src="/images/tax-loss-harvesting-preview.jpg" width="1632" height="2112" alt="Page one of the guide, Tax-loss harvesting, done carefully, set in two columns under the letterhead." loading="lazy">
-      <p>Subscribe to The Whitledge Brief and download the seven-page PDF right away. One evidence-based email a month on investing, planning, and better financial decisions.</p>
+      <p>Subscribe to The Whitledge Brief and download the ten-page PDF right away. One evidence-based email a month on investing, planning, and better financial decisions.</p>
     </div>
     <form action="https://app.kit.com/forms/9657065/subscriptions" class="seva-form formkit-form reveal" method="post" data-sv-form="9657065" data-uid="37705c2d1f" data-format="inline" data-version="5" data-options='{{"settings":{{"after_subscribe":{{"action":"redirect","success_message":"You\\u2019re subscribed. Your download is ready at JordanWhitledge.com/{SLUG}-download.","redirect_url":"https://www.jordanwhitledge.com/{SLUG}-download"}},"recaptcha":{{"enabled":false}}}},"version":"5"}}'>
       <ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert"></ul>
@@ -151,7 +151,7 @@ body_dl = f"""<!-- ===================== TAX-LOSS HARVESTING DOWNLOAD ==========
     <div class="btns">
       <a href="{PDF}" class="btn-primary" download>Download the guide (PDF) &rarr;</a>
     </div>
-    <p style="font-size:0.85rem; color:var(--slate); margin-top:12px;">PDF &middot; 7 pages &middot; prints on letter-size paper</p>
+    <p style="font-size:0.85rem; color:var(--slate); margin-top:12px;">PDF &middot; 10 pages &middot; prints on letter-size paper</p>
     <p style="margin-top:28px;">The rules in the guide are written to last. The figures on its last page are for the 2026 tax year and are updated each January.</p>
     <p style="margin-top:18px;"><a href="/{SLUG}">&larr; Back to the guide</a></p>
   </div>

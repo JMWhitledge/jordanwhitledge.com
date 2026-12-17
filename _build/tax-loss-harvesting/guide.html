@@ -1,153 +1,170 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <title>Tax-Loss Harvesting, Done Carefully | Jordan M. Whitledge</title>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Sans+3:wght@400;500;600&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Source+Sans+3:wght@400;500;600&display=block" rel="stylesheet">
 <!-- PDF source. The guide's wording lives in guide_body.html (shared with the web page); build.js
-     injects it at BODY below, then paginate() pours it into letter-size pages. Edit the wording there, not here. -->
+     injects it at BODY below, then paginate() lays it out on letter-size pages. Edit the wording there, not here.
+     Layout (Dec 17, 2026, second pass): room to read. 10.4pt serif in two columns; each section opens at the top
+     of a column with a large numeral, its title, the site's short gold rule, and its takeaway as a pull quote;
+     exhibits drawn as charts from the tables in guide_body.html; a closing sheet with the takeaways and a
+     write-in worksheet; the yearly numbers on a reference page of their own. No tracked all-caps labels. -->
 <style>
-:root{--navy:#1B2A4A;--navy-deep:#111D33;--gold:#B5823F;--gold-light:#D6AF72;--gold-hover:#916835;--charcoal:#46403A;--slate:#6F675C;--paper:#F8F3EA;
---heading:'Newsreader',Georgia,serif;--body:'Source Sans 3',sans-serif;--hair:rgba(70,64,58,0.22)}
+:root{--navy:#1B2A4A;--navy-deep:#111D33;--gold:#B5823F;--gold-light:#D6AF72;--gold-hover:#916835;--charcoal:#46403A;--slate:#6F675C;--paper:#F8F3EA;--warm:#ECE2CE;
+--heading:'Newsreader',Georgia,serif;--body:'Source Sans 3',sans-serif;--hair:rgba(70,64,58,0.2);--side:0.65in}
 @page{size:8.5in 11in;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#fff}
-body{font-family:var(--body);color:var(--charcoal);-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:var(--heading);color:var(--charcoal);-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 #src{display:none}
 .page{width:8.5in;height:11in;background:var(--paper);position:relative;overflow:hidden;page-break-after:always;display:flex;flex-direction:column}
 .page:last-child{page-break-after:auto}
 
-/* letterhead band: copied from the advice checklist (flush-left mark, name on the headline's baseline,
-   credentials on the subtitle's first line, gold italic serif, no rule) */
-.top{background:var(--navy-deep);color:#fff;padding:0.34in 0.6in 0.3in;display:flex;justify-content:space-between;gap:0.45in;align-items:flex-start}
-.eyebrow{font-size:8.5pt;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.top h1{font-family:var(--heading);font-weight:400;font-size:23pt;line-height:1.1;margin-top:5pt;white-space:nowrap;letter-spacing:-0.005em}
-.deck{font-size:10.5pt;color:#E9E3D8;margin-top:6pt;max-width:4.6in;line-height:1.4}
+/* ---- letterhead bands (flush-left mark, name on the headline's baseline, credentials on the subtitle's first line,
+        gold italic serif, no rule; copied from the advice checklist) ---- */
+.top{background:var(--navy-deep);color:#fff;display:flex;justify-content:space-between;gap:0.3in;align-items:flex-start}
 .mark{text-align:left;flex:none}
 .mark b{display:block;font-family:var(--heading);font-weight:400;font-size:15.6pt;line-height:1.1;white-space:nowrap}
 .mark .cred{display:block;font-family:var(--heading);font-style:italic;font-size:9pt;line-height:1.3;color:var(--gold-light);opacity:.9;white-space:nowrap}
 .mark .cred sup{font-size:.55em;font-style:normal}
-.top.slim{padding:0.22in 0.6in 0.2in;align-items:flex-end}
-.top.slim .eyebrow{font-size:8pt;padding-bottom:1.5pt}
+.top.hero{display:block;padding:0.42in var(--side) 0.38in}
+.hero .kicker{font-style:italic;font-size:10pt;color:var(--gold-light)}
+.hero-main{display:flex;justify-content:space-between;gap:0.3in;align-items:flex-start;margin-top:9pt}
+.top h1{font-family:var(--heading);font-weight:400;font-size:24pt;line-height:1.1;white-space:nowrap;letter-spacing:-0.01em}
+.deck{font-style:italic;font-size:12pt;color:#E9E3D8;margin-top:8pt;max-width:4.3in;line-height:1.4}
+.top.slim{padding:0.2in var(--side) 0.18in;align-items:flex-end}
+.top.slim .run{font-style:italic;font-size:10pt;color:var(--gold-light);padding-bottom:1pt}
 .top.slim .mark b{font-size:12.5pt}
 .top.slim .mark .cred{font-size:8pt;margin-top:2pt}
 
-/* the text: two columns of serif, poured page by page */
-.body{margin:0.26in 0.6in 0.12in;flex:1;min-height:0;column-count:2;column-gap:0.34in;column-fill:auto;
-  font-family:var(--heading);font-size:9.6pt;line-height:1.42;hyphens:auto;-webkit-hyphens:auto}
+/* ---- page 1 opening: the introduction beside the contents ---- */
+.intro{display:grid;grid-template-columns:1fr 2.35in;gap:0.42in;margin:0.36in var(--side) 0;padding-bottom:0.26in;border-bottom:0.75px solid var(--hair)}
+.intro .lede{font-size:11.4pt;line-height:1.5;margin-bottom:7pt;hyphens:auto}
+.intro .lede:first-child::first-letter{float:left;font-weight:500;font-size:46pt;line-height:.82;padding:4pt 6pt 0 0;color:var(--navy)}
+.intro .lede:last-child{margin-bottom:0;font-style:italic;color:var(--slate)}
+.contents{align-self:start;border-top:2px solid var(--navy);padding-top:8pt}
+.contents-head{font-size:13pt;color:var(--navy);margin-bottom:5pt}
+.contents ol{list-style:none;counter-reset:c}
+.contents li{counter-increment:c;display:flex;align-items:baseline;gap:6pt;font-size:9.6pt;line-height:1.3;padding:4pt 0;border-bottom:0.75px solid var(--hair)}
+.contents li::before{content:counter(c,decimal-leading-zero);font-style:italic;color:var(--gold-hover);min-width:14pt}
+.contents a{color:var(--charcoal);text-decoration:none;flex:1}
+.contents .pn{color:var(--slate);font-variant-numeric:tabular-nums}
+.contents-foot{display:flex;gap:6pt;font-size:9.6pt;line-height:1.3;padding:4pt 0 4pt 20pt;border-bottom:0.75px solid var(--hair)}
+.contents-foot a{color:var(--charcoal);text-decoration:none;flex:1}
+
+/* ---- the text: two columns, poured page by page ---- */
+.body{margin:0.32in var(--side) 0.1in;flex:1;min-height:0;column-count:2;column-gap:0.38in;column-fill:auto;
+  font-size:10.4pt;line-height:1.47;hyphens:auto;-webkit-hyphens:auto}
 .body.single{column-count:1}
-.body p{margin-bottom:5.5pt;orphans:3;widows:3}
-.body h2{font-family:var(--heading);font-weight:500;font-size:13pt;line-height:1.2;color:var(--navy);margin:11pt 0 5pt;break-after:avoid}
-.body > h2:first-child,.body > h3:first-child{margin-top:0}
-.body h3{font-family:var(--heading);font-weight:500;font-size:11pt;color:var(--navy);margin:8pt 0 3pt;break-after:avoid}
+.body.pouring{padding-bottom:4px}
+.body p{margin-bottom:6.5pt;orphans:3;widows:3}
+.body h3{font-weight:500;font-size:12pt;line-height:1.25;color:var(--navy);margin:11pt 0 4pt;break-after:avoid}
+.body > h3:first-child{margin-top:0}
 .body strong{font-weight:500;color:var(--navy)}
-.body em{font-style:italic}
-.body ul,.body ol{margin:2pt 0 6pt 13pt}
-.body li{margin-bottom:3pt;padding-left:2pt}
-.body li::marker{color:var(--gold-hover)}
-.body .lede{font-size:10.3pt;line-height:1.45}
+.body ul,.body ol{margin:2pt 0 8pt 14pt}
+.body li{margin-bottom:4pt;padding-left:2pt}
+.body li::marker{color:var(--gold)}
 
-/* the yearly numbers page */
-table.guide-table{width:100%;border-collapse:collapse;margin:6pt 0 10pt;font-family:var(--body);font-size:9.6pt;font-variant-numeric:tabular-nums}
-.guide-table th{text-align:left;font-weight:600;font-size:8pt;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);border-bottom:1.4px solid var(--navy);padding:0 6pt 5pt 0}
-.guide-table td{border-bottom:0.75px solid var(--hair);padding:5pt 6pt 5pt 0;vertical-align:top}
-.guide-table td:first-child{font-family:var(--heading);color:var(--navy);font-size:10pt}
-/* contents, takeaways, exhibits */
-.body .contents{margin:4pt 0 10pt;padding:7pt 0 6pt;border-top:1.4px solid var(--navy);border-bottom:0.75px solid var(--hair);font-family:var(--body);break-inside:avoid}
-.body .contents-head{font-family:var(--heading);font-size:11pt;color:var(--navy);margin-bottom:3pt}
-.body .contents ol{list-style:none;margin:0;counter-reset:c}
-.body .contents li{counter-increment:c;display:flex;align-items:baseline;gap:5pt;font-size:8.8pt;line-height:1.35;margin:0 0 1.5pt;padding:0}
-.body .contents li::before{content:counter(c);font-family:var(--heading);color:var(--gold-hover);min-width:9pt}
-.body .contents a,.body .contents-foot a{color:var(--charcoal);text-decoration:none;flex:1}
-.body .contents .pn{color:var(--slate);font-variant-numeric:tabular-nums}
-.body .contents-foot{display:flex;font-size:8.8pt;margin:3pt 0 0;padding-top:3pt;border-top:0.75px solid var(--hair)}
-.body .practice{margin:7pt 0 9pt;padding:5pt 0 5.5pt;border-top:1px solid var(--gold);border-bottom:1px solid var(--gold);break-inside:avoid}
-.body .practice p{margin:0;font-style:italic;color:var(--navy);font-size:9.6pt;line-height:1.4}
-.body .practice span{font-style:normal;font-weight:500}
-.body .exhibit{margin:6pt 0 9pt;break-inside:avoid}
-.body .exhibit figcaption{font-family:var(--heading);font-size:10pt;line-height:1.3;color:var(--navy);margin-bottom:4pt}
-.body .exhibit figcaption span{display:block;font-family:var(--body);font-size:7.5pt;font-weight:600;color:var(--gold-hover);margin-bottom:1pt}
-.body .exhibit table{width:100%;border-collapse:collapse;font-family:var(--body);font-size:8.4pt;font-variant-numeric:tabular-nums}
-.body .exhibit th{text-align:left;font-weight:600;color:var(--slate);font-size:7.5pt;border-bottom:1.2px solid var(--navy);padding:0 4pt 3pt 0;vertical-align:bottom}
-.body .exhibit td{border-bottom:0.75px solid var(--hair);padding:3pt 4pt 3pt 0;vertical-align:top;line-height:1.3}
-.body .exhibit th:not(:first-child),.body .exhibit td:not(:first-child){text-align:right;white-space:nowrap;padding-right:0;padding-left:6pt}
-.body .exhibit .ex-note{font-family:var(--body);font-size:7.5pt;color:var(--slate);margin:3pt 0 0;line-height:1.35}
-.body .window .w-bar{display:flex;height:22pt;font-family:var(--body);font-size:7.5pt;font-weight:600;text-align:center;line-height:22pt}
-.body .w-before,.body .w-after{flex:30;background:repeating-linear-gradient(135deg,rgba(27,42,74,.16) 0 3px,rgba(27,42,74,.06) 3px 7px);color:var(--navy)}
-.body .w-sale{flex:7;background:var(--navy);color:#fff}
-.body .w-clear{flex:10;margin-left:3pt;border:1.2px solid var(--gold);color:var(--gold-hover);line-height:19.6pt}
-.body .w-key{display:flex;justify-content:space-between;gap:8pt;font-family:var(--body);font-size:7.5pt;color:var(--slate);margin-top:3pt;line-height:1.3}
-.body .w-key span:last-child{text-align:right}
-/* closing page */
-.body .summary-intro{font-style:italic;color:var(--slate);margin-bottom:6pt}
-.body ol.summary{margin:0 0 6pt 0;list-style:none;counter-reset:s}
-.body ol.summary li{counter-increment:s;position:relative;padding:3.5pt 0 3.5pt 18pt;margin:0;border-bottom:0.75px solid var(--hair);font-size:10.2pt;line-height:1.4}
-.body ol.summary li::before{content:counter(s);position:absolute;left:0;font-family:var(--heading);color:var(--gold-hover)}
-.body .span{column-span:all}
-.body .span .guide-table td,.body table.span td{padding:3.5pt 6pt 3.5pt 0}
-.body ul.span li{margin-bottom:2pt}
-.body h2.span{border-top:1.4px solid var(--navy);padding-top:9pt;margin-top:14pt}
-.numbers .body{font-size:10.2pt}
-.numbers .body ul{margin-left:13pt}
+/* section opener: numeral, title, gold rule, takeaway */
+.opener{break-inside:avoid;margin:0 0 10pt}
+.opener{break-after:avoid}
+.body:not(.single) .opener:not(:first-child){margin-top:16pt}
+.body .opener.newcol{break-before:column;margin-top:0}
+.op-num{font-style:italic;font-size:34pt;line-height:1;color:var(--gold)}
+.opener h2{font-weight:400;font-size:18.5pt;line-height:1.15;color:var(--navy);margin-top:3pt;letter-spacing:-0.005em}
+.op-rule{width:42px;height:1.5px;background:var(--gold);margin:9pt 0 9pt}
+.op-dek{font-style:italic;font-size:12pt;line-height:1.42;color:var(--navy);margin:0 0 2pt !important}
 
-.foot{padding:0 0.6in 0.32in;font-size:7.3pt;line-height:1.45;color:var(--slate)}
+/* the one shaded note */
+.callout{background:var(--warm);padding:9pt 11pt 10pt;margin:6pt 0 10pt;break-inside:avoid}
+.callout b{display:block;font-weight:500;font-size:11.5pt;color:var(--navy);margin-bottom:3pt}
+.callout p{margin:0 !important;font-size:10pt;line-height:1.45}
+
+/* ---- exhibits ---- */
+.exhibit{margin:8pt 0 12pt;padding-top:7pt;border-top:1.5px solid var(--navy);break-inside:avoid}
+.exhibit figcaption{font-size:11.5pt;line-height:1.3;color:var(--navy);margin-bottom:8pt}
+.exhibit figcaption span{display:block;font-style:italic;font-size:9.6pt;color:var(--gold-hover);margin-bottom:1pt}
+.exhibit .ex-note{font-style:italic;font-size:8.6pt;line-height:1.4;color:var(--slate);margin:7pt 0 0 !important}
+.chart{font-family:var(--body);font-variant-numeric:tabular-nums}
+.chart .row{margin-bottom:7pt}
+.chart .lab{display:flex;justify-content:space-between;gap:8pt;font-family:var(--heading);font-size:9.6pt;line-height:1.3;color:var(--charcoal);margin-bottom:2.5pt}
+.chart .lab em{font-style:normal;font-family:var(--body);font-size:8.4pt;color:var(--slate);white-space:nowrap}
+.chart .track{position:relative;height:13pt;display:flex;align-items:center}
+.chart .bar{position:absolute;top:0;bottom:0;background:var(--navy)}
+.chart .bar.gold{background:var(--gold)}
+.chart .bar.hatch{background:repeating-linear-gradient(135deg,rgba(27,42,74,.5) 0 2px,rgba(27,42,74,.12) 2px 5px)}
+.chart .val{position:absolute;font-size:9pt;font-weight:600;color:var(--navy);white-space:nowrap;padding-left:5pt}
+.chart .val.zero{color:var(--gold-hover)}
+.chart .none{position:absolute;left:0;top:0;bottom:0;width:62%;border:1px dashed rgba(145,104,53,.7)}
+/* lots chart: bars run from each lot's cost to today's price */
+.lots .track{height:14pt}
+.lots .scale{position:relative;height:12pt;font-size:8pt;color:var(--slate);margin-bottom:3pt}
+.lots .scale span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.lots .price{position:absolute;top:0;bottom:0;width:0;border-left:1.2px solid var(--navy)}
+.lots .grid{position:relative}
+.lots .track .price{top:-3pt;bottom:-3pt}
+.lots .res{position:absolute;font-size:9pt;font-weight:600;white-space:nowrap}
+.lots .res.gain{color:var(--navy)}
+.lots .res.loss{color:var(--gold-hover)}
+.key{display:flex;gap:12pt;font-family:var(--body);font-size:8pt;color:var(--slate);margin-top:2pt}
+.key i{display:inline-block;width:9pt;height:7pt;margin-right:4pt;vertical-align:-0.5pt}
+/* the 61-day window */
+.window .w-bar{display:flex;height:24pt;font-family:var(--body);font-size:8.2pt;font-weight:600;text-align:center;line-height:24pt}
+.w-before,.w-after{flex:30;background:repeating-linear-gradient(135deg,rgba(27,42,74,.2) 0 2px,rgba(27,42,74,.06) 2px 6px);color:var(--navy)}
+.w-sale{flex:8;background:var(--navy);color:#fff}
+.w-clear{flex:10;margin-left:3pt;border:1.3px solid var(--gold);color:var(--gold-hover);line-height:21.4pt}
+.w-key{display:flex;justify-content:space-between;gap:10pt;font-family:var(--body);font-size:8.2pt;color:var(--slate);margin-top:4pt;line-height:1.3}
+.w-key span:last-child{text-align:right}
+
+/* the checklist, with boxes to tick */
+.body ol.check{list-style:none;margin:0 0 6pt}
+.body ol.check li{position:relative;padding:5pt 0 5pt 20pt;margin:0;border-bottom:0.75px solid var(--hair);line-height:1.4}
+.body ol.check li::before{content:"";position:absolute;left:0;top:7pt;width:9pt;height:9pt;border:1.1px solid var(--navy)}
+
+/* ---- closing sheet ---- */
+.closing{margin:0.32in var(--side) 0.1in;flex:1;min-height:0;display:flex;flex-direction:column}
+.close-band{background:var(--navy-deep);color:#fff;padding:15pt 18pt 14pt}
+.close-band h2{font-weight:400;font-size:21pt;line-height:1.15}
+.close-band p{font-style:italic;color:#E9E3D8;font-size:11pt;margin-top:4pt}
+ol.summary{list-style:none;counter-reset:s;margin:10pt 0 0;flex:1;display:flex;flex-direction:column;justify-content:space-around}
+ol.summary li{counter-increment:s;position:relative;padding:10pt 0.5in 11pt 0.72in;border-bottom:0.75px solid var(--hair);font-size:13.4pt;line-height:1.4;color:var(--navy)}
+ol.summary li:last-child{border-bottom:none}
+ol.summary li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:4pt;font-style:italic;font-size:26pt;line-height:1;color:var(--gold)}
+.tools .body{display:flex;flex-direction:column}
+.tools .opener{margin-bottom:6pt}
+.body ol.check.two,.tools ol.check{columns:2;column-gap:0.38in}
+.tools ol.check li{break-inside:avoid}
+.sheet{margin-top:auto;padding-top:0.2in}
+.sheet h2{font-weight:400;font-size:18.5pt;color:var(--navy)}
+.sheet .op-rule{margin:8pt 0 4pt}
+.sheet .ws{display:grid;grid-template-columns:2.7in 1fr;column-gap:0.25in}
+.sheet .ws div{display:contents}
+.sheet .ws span{font-size:11pt;color:var(--charcoal);padding:22pt 0 4pt}
+.sheet .ws span:last-child{border-bottom:1px solid var(--navy);text-align:right;color:var(--slate);font-family:var(--body);font-size:10pt}
+.sheet .ws div:last-child span:first-child{font-weight:500;color:var(--navy)}
+.sheet .ws div:last-child span:last-child{border-bottom-width:2px}
+
+/* ---- the yearly numbers: a reference page ---- */
+.numbers .body{font-size:10.6pt}
+.numbers .opener{margin-bottom:4pt}
+table.guide-table{width:100%;border-collapse:collapse;margin:10pt 0 16pt;font-family:var(--body);font-size:10pt;font-variant-numeric:tabular-nums}
+.guide-table th{text-align:left;font-family:var(--heading);font-weight:500;font-size:10pt;color:var(--navy);border-bottom:1.5px solid var(--navy);padding:0 8pt 6pt 0;vertical-align:bottom}
+.guide-table td{border-bottom:0.75px solid var(--hair);padding:8pt 8pt 8pt 0;vertical-align:top}
+.guide-table td:first-child{font-family:var(--heading);color:var(--navy);font-size:10.6pt}
+.guide-table tbody tr:nth-child(odd) td{background:rgba(236,226,206,.45)}
+.guide-table td:first-child,.guide-table th:first-child{padding-left:6pt}
+.guide-table td:not(:first-child),.guide-table th:not(:first-child){white-space:nowrap}
+.body ul.facts{list-style:none;margin:0;border-top:1.5px solid var(--navy)}
+.body ul.facts li{display:grid;grid-template-columns:2.35in 1fr;column-gap:0.3in;padding:8pt 0;margin:0;border-bottom:0.75px solid var(--hair);line-height:1.45}
+.body ul.facts li strong{font-weight:500}
+
+.foot{padding:0 var(--side) 0.32in;font-family:var(--body);font-size:7.3pt;line-height:1.45;color:var(--slate)}
 .foot .line{border-top:0.75px solid var(--hair);padding-top:6pt}
 .foot strong{color:var(--charcoal);font-weight:600}
-.pg{display:flex;justify-content:space-between;align-items:baseline;margin-top:7pt;font-size:7.5pt;color:var(--slate)}
-.pg b{font-family:var(--heading);font-weight:400;color:var(--navy);font-size:9pt}
-
-/* ===== Editorial layout (Dec 17, 2026): title band with rows, drop cap, numbered small-caps heads,
-   double-ruled takeaways, exhibit labels, contents table, running footer, closing sheet with worksheet ===== */
-.top.hero{display:block;padding:0.24in 0.6in 0.16in}
-.top.hero + .body{margin-top:0.2in}
-.hero-row,.hero-foot{display:flex;justify-content:space-between;align-items:baseline}
-.hero-row .eyebrow{font-size:8pt;letter-spacing:.18em}
-.hero-main{display:flex;justify-content:space-between;gap:0.3in;align-items:flex-start;margin-top:8pt}
-.top.hero h1{font-size:23.5pt;margin-top:0;letter-spacing:-0.01em}
-.top.hero .deck{font-family:var(--heading);font-style:italic;font-size:11.5pt;color:#E9E3D8;max-width:4.4in;line-height:1.4;margin-top:7pt}
-.hero-foot{margin-top:10pt;padding-top:6pt;border-top:1px solid rgba(214,175,114,.55);font-family:var(--heading);font-size:9pt;color:rgba(255,255,255,.7)}
-.hero-foot i{font-style:italic}
-.body .lede:first-child::first-letter{float:left;font-family:var(--heading);font-weight:500;font-size:44pt;line-height:.8;padding:3pt 5pt 0 0;color:var(--navy)}
-.body h2{font-size:12.6pt;font-variant-caps:small-caps;letter-spacing:.02em;margin:12pt 0 5pt}
-.body h2 .num{font-style:italic;font-variant-caps:normal;color:var(--gold-hover);margin-right:4pt;letter-spacing:0}
-.body h3{font-variant-caps:small-caps;letter-spacing:.02em;font-size:10.6pt}
-.body .practice{margin:8pt 0 10pt;padding:6pt 6pt 7pt;border-top:3px double var(--navy);border-bottom:3px double var(--navy);text-align:center}
-.body .practice span{display:block;font-family:var(--body);font-style:normal;font-weight:600;font-size:7.4pt;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-hover);margin-bottom:3pt}
-.body .practice p{font-weight:500;font-size:9.8pt;line-height:1.38}
-.body .exhibit figcaption{font-family:var(--body);font-size:7.6pt;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--navy);line-height:1.35;margin-bottom:4pt}
-.body .exhibit figcaption span{display:inline;font-size:inherit;color:var(--gold-hover);margin:0}
-.body .exhibit figcaption span::after{content:":";color:var(--navy)}
-.body .exhibit th{font-family:var(--heading);font-weight:500;font-size:8.6pt;font-variant-caps:small-caps;letter-spacing:.02em;color:var(--navy);text-transform:none}
-.body .exhibit td:first-child{font-family:var(--heading);font-size:8.8pt}
-.body .exhibit .ex-note{font-family:var(--heading);font-style:italic;font-size:7.8pt;text-align:center}
-.body .callout{background:rgba(27,42,74,.07);padding:7pt 9pt 7.5pt;margin:7pt 0 9pt;break-inside:avoid}
-.body .callout b{display:block;font-family:var(--body);font-weight:600;font-size:7.4pt;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);margin-bottom:3pt}
-.body .callout p{margin:0;font-family:var(--body);font-size:8.9pt;line-height:1.42}
-.body .contents{border-top:3px double var(--navy);border-bottom:none;padding-top:7pt}
-.body .contents-head{font-family:var(--body);font-weight:600;font-size:7.6pt;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);margin-bottom:4pt}
-.body .contents li{font-family:var(--heading);font-size:9pt;padding:2.5pt 0;margin:0;border-bottom:0.75px solid var(--hair)}
-.body .contents li::before{content:counter(c,decimal-leading-zero);font-style:italic;min-width:16pt}
-.body .contents-foot{font-family:var(--heading);font-size:9pt;border-top:none;border-bottom:0.75px solid var(--hair);padding:2.5pt 0 2.5pt 21pt;margin:0}
-.foot .pg{border-top:0.75px solid var(--hair);padding-top:6pt}
-.foot .pg i{font-family:var(--heading);font-size:8.5pt;color:var(--slate)}
-/* closing sheet */
-.close-band{background:var(--navy-deep);color:#fff;padding:12pt 14pt 11pt;margin-bottom:10pt}
-.close-band h2{color:#fff;font-size:19pt;font-variant-caps:normal;letter-spacing:0;margin:0}
-.close-band p{font-style:italic;color:#E9E3D8;font-size:10pt;margin:3pt 0 0}
-.close-grid{display:grid;grid-template-columns:1fr 2.35in;gap:0.3in;margin-bottom:6pt}
-.body ol.summary li{font-size:9.6pt;line-height:1.38;padding:3.5pt 0 3.5pt 20pt}
-.body ol.summary li::before{content:counter(s,decimal-leading-zero);font-style:italic}
-.sheet{border:1.2px solid var(--navy);padding:9pt 11pt 10pt;align-self:start;font-family:var(--body)}
-.sheet b{display:block;font-weight:600;font-size:7.4pt;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);margin-bottom:5pt}
-.sheet div{display:flex;justify-content:space-between;gap:6pt;font-size:8.6pt;padding:6.5pt 0 2pt;border-bottom:0.75px dotted var(--slate)}
-.sheet div:last-child{font-weight:600;color:var(--navy);border-bottom:1px solid var(--navy)}
-.sheet div span:last-child{color:var(--slate)}
-.single ol.two{columns:2;column-gap:0.4in}
-.single ol.two li{break-inside:avoid}
-.single .close-band{margin-top:16pt}
-.body.pouring{padding-bottom:4px}
+.pg{display:flex;justify-content:space-between;align-items:baseline;margin-top:7pt;border-top:0.75px solid var(--hair);padding-top:6pt;font-size:7.5pt}
+.pg i{font-family:var(--heading);font-size:9pt}
 </style></head>
 <body>
 <div id="src"><!--BODY--></div>
 <div id="out"></div>
-
 <script>
 const TITLE = 'Tax-loss harvesting, done carefully';
 const MARK = '<div class="mark"><b>Jordan M. Whitledge</b><span class="cred">CFA<sup>®</sup>, CFP<sup>®</sup>, Adjunct Professor of Economics</span></div>';
@@ -156,29 +173,36 @@ function newPage(first, cls) {
   const pg = document.createElement('section');
   pg.className = 'page' + (cls ? ' ' + cls : '');
   pg.innerHTML = first
-    ? `<header class="top hero"><div class="hero-row"><span class="eyebrow">The Whitledge Brief</span><span class="eyebrow">For the 2026 tax year</span></div>
+    ? `<header class="top hero"><p class="kicker">The Whitledge Brief &middot; For the 2026 tax year</p>
          <div class="hero-main"><div><h1>${TITLE}</h1>
          <p class="deck">What a loss is worth, the rules that can take it away, and where harvesting fits in a larger plan.</p></div>
-         ${MARK.replace('class="mark"', 'class="mark" id="mark"')}</div>
-         <div class="hero-foot"><span>JordanWhitledge.com</span><i>Nine sections, eight takeaways, one worksheet</i></div></header>`
-    : `<header class="top slim"><div class="eyebrow">${TITLE}, continued</div>${MARK}</header>`;
+         ${MARK.replace('class="mark"', 'class="mark" id="mark"')}</div></header>`
+    : `<header class="top slim"><div class="run">${TITLE}</div>${MARK}</header>`;
   pg.insertAdjacentHTML('beforeend', '<div class="body pouring"></div><footer class="foot"><div class="pg"><i class="n"></i><span>For educational purposes only</span></div></footer>');
   document.getElementById('out').appendChild(pg);
-  return pg.querySelector('.body');
+  const body = pg.querySelector('.body');
+  if (cls === 'numbers') body.classList.add('single');
+  return body;
 }
 // A two-column body overflows sideways (a third column), a single-column one downward.
 // Measured from the last block's own boxes, since a multi-column box reports its scroll width unreliably.
 const over = b => {
   const r = b.getBoundingClientRect(), last = b.lastElementChild;
   if (!last) return false;
-  const boxes = [...last.getClientRects()];
-  return boxes.some(x => x.right > r.right + 1 || x.bottom > r.bottom + 1);
+  return [...last.getClientRects()].some(x => x.right > r.right + 1 || x.bottom > r.bottom + 1);
 };
+const sticky = e => e && (/^H[23]$/.test(e.tagName) || e.classList.contains('opener'));
 
 function pour(blocks, body, cls) {
   for (const blk of blocks) {
     body.appendChild(blk);
+    // A section that would open in the lower part of a column starts the next column instead.
+    if (blk.classList.contains('opener') && !body.classList.contains('single') && blk !== body.firstElementChild) {
+      const r = body.getBoundingClientRect(), t = blk.getBoundingClientRect().top - r.top;
+      if (t > r.height * 0.58) blk.classList.add('newcol');
+    }
     if (!over(body)) continue;
+    blk.classList.remove('newcol');
     body.removeChild(blk);
     if ((blk.tagName === 'UL' || blk.tagName === 'OL') && blk.children.length > 1) {
       // split a list item by item, keeping numbering
@@ -192,11 +216,10 @@ function pour(blocks, body, cls) {
       if (!moved) body.removeChild(part);
       if (blk.tagName === 'OL') blk.setAttribute('start', start + moved);
     }
-    // keep a heading with what follows it
+    // keep a heading or section opener with what follows it
     const carry = [];
-    while (body.lastElementChild && /^H[23]$/.test(body.lastElementChild.tagName)) carry.unshift(body.removeChild(body.lastElementChild));
+    while (sticky(body.lastElementChild)) carry.unshift(body.removeChild(body.lastElementChild));
     body = newPage(false, cls);
-    if (cls === 'numbers') body.classList.add('single');
     while (carry.length) body.appendChild(carry.shift());
     body.appendChild(blk);
     if (over(body)) throw new Error('A block is taller than a page: ' + blk.textContent.slice(0, 60));
@@ -204,46 +227,110 @@ function pour(blocks, body, cls) {
   return body;
 }
 
+// ---- exhibits drawn from their tables (the tables stay as they are on the web page) ----
+const rowsOf = fig => [...fig.querySelectorAll('tbody tr')].map(tr => [...tr.children].map(td => td.innerHTML));
+const num = s => +s.replace(/[^0-9.]/g, '');
+function drawExhibits(scope) {
+  const figs = [...scope.querySelectorAll('figure.exhibit')];
+  const byNo = n => figs.find(f => f.querySelector('figcaption span').textContent.trim() === 'Exhibit ' + n);
+  // 1. What a $10,000 loss is worth: one bar per row, scaled to the largest saving.
+  { const f = byNo(1), rows = rowsOf(f), max = Math.max(...rows.map(r => num(r[2])));
+    if (rows.length !== 5) throw new Error('Exhibit 1 should have 5 rows');
+    f.querySelector('table').outerHTML = '<div class="chart">' + rows.map(([lab, rate, val]) => {
+      const w = num(val) / max * 64;
+      return '<div class="row"><div class="lab"><span>' + lab + '</span><em>' + rate + '</em></div><div class="track">' +
+        (w ? '<i class="bar" style="left:0;width:' + w + '%"></i><b class="val" style="left:' + w + '%">' + val + '</b>'
+           : '<i class="none"></i><b class="val zero" style="left:62%">' + val + '</b>') + '</div></div>';
+    }).join('') + '</div>'; }
+  // 3. One stock, three lots: each bar runs from the lot's cost to today's price of $86.
+  { const f = byNo(3), rows = rowsOf(f), price = 86, lo = 40, hi = 120, x = v => (v - lo) / (hi - lo) * 72;
+    if (!/sold at \$86/.test(f.querySelector('figcaption').textContent)) throw new Error('Exhibit 3 price changed; update the chart');
+    f.querySelector('table').outerHTML = '<div class="chart lots"><div class="scale">' +
+      [40, 60, 80, 100, 120].map(v => '<span style="left:' + x(v) + '%">$' + v + '</span>').join('') + '</div><div class="grid">' +
+      rows.map(([lab, cost, res]) => { const c = num(cost), a = Math.min(c, price), b = Math.max(c, price), loss = /loss/.test(res);
+        return '<div class="row"><div class="lab"><span>' + lab + ', bought at ' + cost + '</span></div><div class="track">' +
+          '<i class="bar' + (loss ? ' gold' : '') + '" style="left:' + x(a) + '%;width:' + (x(b) - x(a)) + '%"></i><i class="price" style="left:' + x(price) + '%"></i>' +
+          '<b class="res ' + (loss ? 'loss' : 'gain') + '" style="left:76%">' + res + '</b></div></div>'; }).join('') +
+      '</div><div class="key"><span><i style="background:var(--navy)"></i>Gain</span><span><i style="background:var(--gold)"></i>Loss</span><span><i style="border-left:1.2px solid var(--navy);width:0;margin-right:5pt"></i>Price today, $86</span></div></div>'; }
+  // 4. The $12,000 example as a waterfall: saved now, paid back later, kept.
+  { const f = byNo(4), rows = rowsOf(f), v = rows.map(r => num(r[1])), s = w => w / v[0] * 64;
+    if (rows.length !== 4 || v[1] + v[2] !== v[0] || v[3] !== v[0]) throw new Error('Exhibit 4 numbers no longer add up; update the chart');
+    const bar = (cls, a, w) => '<i class="bar' + cls + '" style="left:' + s(a) + '%;width:' + s(w) + '%"></i><b class="val" style="left:' + s(a + w) + '%">';
+    f.querySelector('table').outerHTML = '<div class="chart">' + [
+      [rows[0], bar('', 0, v[0])], [rows[1], bar(' hatch', 0, v[1])], [rows[2], bar(' gold', v[1], v[2])], [rows[3], bar(' gold', 0, v[3])]
+    ].map(([[lab, val], b]) => '<div class="row"><div class="lab"><span>' + lab + '</span></div><div class="track">' + b + val + '</b></div></div>').join('') + '</div>'; }
+}
+
 function paginate() {
   const src = [...document.getElementById('src').children];
-  const cut = src.findIndex(e => e.tagName === 'H2' && /^The numbers/.test(e.textContent));
-  const numbers = src.slice(cut);
-  const ck = src.findIndex(e => e.tagName === 'H2' && e.id === 'checklist');
-  if (ck < 0 || ck > cut) throw new Error('checklist section not found');
-  const main = src.slice(0, ck), checklist = src.slice(ck, cut);
-  checklist.filter(e => e.tagName === 'H2').forEach(h => { h.innerHTML = h.innerHTML.replace(/^(\d+)\.\s*/, (m, n) => '<span class="num">' + n.padStart(2, '0') + '</span>'); });
-  checklist.filter(e => e.tagName === 'OL').forEach(o => o.classList.add('two'));
-  // Section heads: "1. Title" becomes a numeral and a small-caps title.
-  main.filter(e => e.tagName === 'H2').forEach(h => { h.innerHTML = h.innerHTML.replace(/^(\d+)\.\s*/, (m, n) => '<span class="num">' + n.padStart(2, '0') + '</span>'); });
-  // Takeaway label on its own line.
-  main.filter(e => e.classList.contains('practice')).forEach(a => { a.querySelector('span').textContent = 'In practice'; });
+  drawExhibits(document.getElementById('src'));
+  const first = src.findIndex(e => e.tagName === 'H2');
+  const cut = src.findIndex(e => e.tagName === 'H2' && e.id === 'numbers');
+  if (first < 0 || cut < 0) throw new Error('sections not found');
+  const intro = src.slice(0, first), flow = src.slice(first, cut), numbers = src.slice(cut);
+
+  // Sections: the heading becomes an opener with its numeral, rule, and takeaway (moved up from the section's end).
+  const takeaways = [], blocks = [];
+  flow.forEach((e, i) => {
+    if (e.tagName === 'H2') {
+      const m = e.textContent.match(/^(\d+)\.\s*(.*)$/);
+      if (!m) throw new Error('unnumbered section: ' + e.textContent);
+      let j = i + 1, pr = null;
+      while (j < flow.length && flow[j].tagName !== 'H2') { if (flow[j].classList.contains('practice')) pr = flow[j]; j++; }
+      e.textContent = m[2];
+      const op = document.createElement('div'); op.className = 'opener';
+      op.innerHTML = '<div class="op-num">' + m[1].padStart(2, '0') + '</div>';
+      op.appendChild(e); op.insertAdjacentHTML('beforeend', '<div class="op-rule"></div>');
+      if (pr) { const t = pr.querySelector('p').innerHTML.replace(/<span>[^<]*<\/span>\s*/, ''); takeaways.push(t); op.insertAdjacentHTML('beforeend', '<p class="op-dek">' + t + '</p>'); }
+      blocks.push(op);
+    } else if (!e.classList.contains('practice')) blocks.push(e);
+  });
+  if (takeaways.length !== 8) throw new Error('expected 8 takeaways, found ' + takeaways.length);
   // One shaded note: the household check in section 3.
-  const chk = main.find(e => e.tagName === 'P' && e.textContent.startsWith('Before any loss sale'));
+  const chk = blocks.find(e => e.tagName === 'P' && e.textContent.startsWith('Before any loss sale'));
   if (!chk) throw new Error('household check paragraph not found');
   const box = document.createElement('div'); box.className = 'callout';
   box.innerHTML = '<b>Before you sell</b><p>' + chk.innerHTML + '</p>';
-  main.splice(main.indexOf(chk), 1, box);
-  // The opening paragraphs are set a little larger.
-  main.slice(0, main.findIndex(e => e.tagName === 'H2')).forEach(e => e.classList.add('lede'));
-  // The takeaway from every section, gathered once more at the end, then the yearly numbers.
-  const takeaways = main.filter(e => e.classList.contains('practice')).map(e => e.querySelector('p').innerHTML.replace(/<span>[^<]*<\/span>\s*/, ''));
-  if (takeaways.length !== 8) throw new Error('expected 8 takeaways, found ' + takeaways.length);
-  const close = document.createElement('div');
-  close.innerHTML = '<div class="close-band"><h2>The guide in brief</h2><p>The whole guide on one sheet, with room for your own numbers.</p></div>' +
-    '<div class="close-grid"><ol class="summary">' + takeaways.map(t => '<li>' + t + '</li>').join('') + '</ol>' +
-    '<div class="sheet"><b>Your worksheet</b>' +
+  blocks.splice(blocks.indexOf(chk), 1, box);
+  // Section 9, the checklist, goes on a page of its own with the worksheet.
+  const cl = blocks.find(e => e.querySelector && e.querySelector('#checklist'));
+  const clList = blocks[blocks.indexOf(cl) + 1];
+  if (clList.tagName !== 'OL' || blocks.indexOf(cl) + 2 !== blocks.length) throw new Error('checklist should end the sections');
+  clList.classList.add('check');
+  blocks.splice(blocks.indexOf(cl), 2);
+
+  // Page 1: the introduction beside the contents, then section 1 begins below.
+  const b1 = newPage(true);
+  const ib = document.createElement('div'); ib.className = 'intro';
+  const lede = document.createElement('div');
+  intro.filter(e => e.tagName === 'P').forEach(p => { p.classList.add('lede'); lede.appendChild(p); });
+  ib.appendChild(lede); ib.appendChild(intro.find(e => e.classList.contains('contents')));
+  b1.parentElement.insertBefore(ib, b1);
+  alignMark(); // sets the hero's final height, and so the room on page 1
+  pour(blocks, b1, '');
+
+  // Tools page: the checklist, then a worksheet with room to write.
+  const tb = newPage(false, 'tools'); tb.classList.add('single');
+  tb.appendChild(cl); tb.appendChild(clList);
+  tb.insertAdjacentHTML('beforeend', '<div class="sheet"><h2>Your worksheet</h2><div class="op-rule"></div><div class="ws">' +
     ['Short-term gains so far this year|$', 'Long-term gains so far this year|$', 'Losses you could harvest|$', 'Carryforward from last year|$', 'Rate the loss would save|%', 'Loss used &times; rate = rough value|$']
-      .map(r => { const [a, b] = r.split('|'); return '<div><span>' + a + '</span><span>' + b + '</span></div>'; }).join('') + '</div></div>';
-  // Align the letterhead before pouring: it sets the hero's final height, and so the room on page 1.
-  const first = newPage(true); alignMark();
-  pour(main, first, '');
-  // Closing sheet, one column: the checklist, the takeaways and worksheet. The yearly numbers get a page of their own.
-  const nb = newPage(false, 'numbers'); nb.classList.add('single');
-  pour([...checklist, ...close.children], nb, 'numbers');
-  const yb = newPage(false, 'numbers'); yb.classList.add('single');
-  pour(numbers, yb, 'numbers');
-  // Pouring left 4px spare at the foot of each page, since the letterhead pass can nudge the hero afterward.
-  document.querySelectorAll('.body.pouring').forEach(b => b.classList.remove('pouring'));
+      .map(r => { const [a, b] = r.split('|'); return '<div><span>' + a + '</span><span>' + b + '</span></div>'; }).join('') + '</div></div>');
+  if (tb.scrollHeight > tb.clientHeight + 1) throw new Error('checklist and worksheet page overflows');
+
+  // The guide in brief: the eight takeaways on one page.
+  const cb = newPage(false, 'closing');
+  const closing = document.createElement('div'); closing.className = 'closing';
+  closing.innerHTML = '<div class="close-band"><h2>The guide in brief</h2><p>The whole guide on one page.</p></div>' +
+    '<ol class="summary">' + takeaways.map(t => '<li>' + t + '</li>').join('') + '</ol>';
+  cb.replaceWith(closing);
+  if (closing.scrollHeight > closing.clientHeight + 1) throw new Error('closing sheet overflows');
+
+  // The yearly numbers, a reference page of their own.
+  const nop = document.createElement('div'); nop.className = 'opener'; nop.appendChild(numbers[0]); nop.insertAdjacentHTML('beforeend', '<div class="op-rule"></div>');
+  numbers[0] = nop;
+  numbers.filter(e => e.tagName === 'UL').forEach(u => u.classList.add('facts'));
+  pour(numbers, newPage(false, 'numbers'), 'numbers');
+
   // Page numbers in the contents.
   const pageOf = el => [...document.querySelectorAll('.page')].indexOf(el.closest('.page')) + 1;
   document.querySelectorAll('#out .contents a').forEach(a => {
@@ -251,6 +338,8 @@ function paginate() {
     if (!t) throw new Error('contents target missing: ' + a.getAttribute('href'));
     a.insertAdjacentHTML('afterend', '<span class="pn">' + pageOf(t) + '</span>');
   });
+  // Pouring left 4px spare at the foot of each page, since the letterhead pass can nudge the hero afterward.
+  document.querySelectorAll('.body.pouring').forEach(b => b.classList.remove('pouring'));
   const last = document.querySelector('.page:last-child .foot');
   last.insertAdjacentHTML('afterbegin', '<div class="line"><p><strong>For educational purposes only.</strong> This guide is general information, not personalized tax, legal, or investment advice, and it is not a recommendation of any security or strategy. It reflects Jordan M. Whitledge&rsquo;s personal views. Tax rules change, and your situation is your own; consult a qualified tax professional before acting. The figures on this page are for the 2026 tax year and are updated each January.</p></div>');
   const pages = [...document.querySelectorAll('.page')];
@@ -269,7 +358,7 @@ function alignMark(){
   cr.style.marginTop=(baseline(top.querySelector('.deck'))-baseline(cr))+'px';
 }
 // Load every face first: the source is hidden, so the browser would otherwise fetch fonts only after layout.
-Promise.all(['400 12px Newsreader','500 12px Newsreader','italic 400 12px Newsreader','400 12px "Source Sans 3"','600 12px "Source Sans 3"']
+Promise.all(['400 12px Newsreader','500 12px Newsreader','italic 400 12px Newsreader','italic 500 12px Newsreader','400 12px "Source Sans 3"','600 12px "Source Sans 3"']
   .map(f => document.fonts.load(f))).then(() => document.fonts.ready).then(() => { paginate(); alignMark(); document.body.dataset.aligned = '1'; });
 </script>
 </body></html>
