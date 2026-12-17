@@ -18,5 +18,5 @@
 ## Open tasks
 - [ ] Jordan to review the preview and say "make it live" (merge `sp500-returns-chart` to `main`).
 - [ ] Compliance review of the page (via DCM), as with the other charts.
-- [ ] `long-view.html` now carries its chart script between `LV:JS` markers; `_build/asset-class-returns/build_page.py` would copy it into that page on its next rebuild. Strip it there the same way `_build/sp500-returns/build_page.py` does before the January update.
+- [x] Fixed: `_build/asset-class-returns/build_page.py` (and this chart's) now strip the Long View's `LV:` script and marker comments; a rebuild of the asset-class page is byte-for-byte identical to the live page.
 - [ ] Next January: add 2026 (see the README).

@@ -99,6 +99,7 @@ chart_css = scope(css) + """
 
 # ---------- site chrome from the Long View page
 head = site[:site.index("<style>")]
+head = re.sub(r"[ \t]*<!-- /?LV:\w+ -->\n?", "", head)   # the Long View's build markers belong to that page
 title = "Stocks Rose in Nearly Three of Every Four Years | Jordan M. Whitledge"
 desc = ("Every calendar year of the S&P 500 since 1928, placed by its return: how often stocks rose, "
         "the average up year and down year, and what followed a down year. A free, sourced chart by Jordan M. Whitledge.")

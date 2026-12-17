@@ -104,6 +104,7 @@ chart_css = scope(css) + """
 
 # ---------- site chrome from the Long View page
 head = site[:site.index("<style>")]
+head = re.sub(r"[ \t]*<!-- /?LV:\w+ -->\n?", "", head)   # the Long View's build markers belong to that page
 title = "A Quarter Century of Winners and Losers | Jordan M. Whitledge"
 desc = ("Eight asset classes and a simple 60/40 portfolio, ranked by calendar-year return over the last 25 years, "
         "with the cost of chasing last year's winner. A free, sourced chart by Jordan M. Whitledge.")
@@ -122,6 +123,9 @@ for pat, val in [
 nav = between(site, '<body class="subpage">', "</nav>", inclusive=True)
 footer = between(site, "<!-- FOOTER -->", '<script src="https://f.convertkit.com', inclusive=False)
 footer = "<!-- FOOTER -->" + footer
+# The Long View's own chart script sits between its markers at the end of the page; it belongs to that page only.
+footer = re.sub(r"<!-- LV:JS -->.*?<!-- /LV:JS -->\s*", "", footer, flags=re.S)
+assert "LV:" not in footer
 
 page = f"""{head}<style>
 {chart_css}
