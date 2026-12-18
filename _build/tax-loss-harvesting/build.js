@@ -52,14 +52,15 @@ if (/[\u2013\u2014]/.test(BODY)) { console.error('An en or em dash is in guide_b
     const mark = document.getElementById('mark'), top = mark.parentElement, cr = mark.querySelector('.cred');
     const cs = getComputedStyle(cr);
     return {
-      name: Math.abs(bl(top.querySelector('h1')) - bl(mark.querySelector('b'))),
+      // The cover title is set on two lines (Jordan's call, Dec 18, 2026): the name sits on its last line's baseline.
+      name: Math.abs((() => { const h = top.querySelector('h1'), m = document.createElement('span'); m.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; h.appendChild(m); const y = m.getBoundingClientRect().top; m.remove(); return y; })() - bl(mark.querySelector('b'))),
       cred: Math.abs(bl(top.querySelector('.deck')) - bl(cr)),
       left: getComputedStyle(mark).textAlign === 'left',
       italicSerif: cs.fontStyle === 'italic' && cs.fontFamily.includes('Newsreader'),
       wording: [...document.querySelectorAll('.mark')].every(m => m.querySelector('b').textContent === 'Jordan M. Whitledge' && m.querySelector('.cred').textContent === 'CFA®, CFP®, Adjunct Professor of Economics'),
       noRule: !document.querySelector('.mark i, .mark hr'),
       everyPage: [...document.querySelectorAll('.page')].every(pg => pg.querySelector('.mark .cred')),
-      headlineOneLine: (() => { const h = document.querySelector('.top h1'); return h.scrollWidth <= h.parentElement.clientWidth + 1; })(),
+      headlineOneLine: (() => { const h = document.querySelector('.top h1'); return h.scrollWidth <= h.parentElement.clientWidth + 1 && h.getClientRects().length && Math.round(h.getBoundingClientRect().height / parseFloat(getComputedStyle(h).lineHeight)) <= 2; })(), // fits, at most the two set lines
       fonts: document.fonts.check('12px Newsreader'),
     };
   });

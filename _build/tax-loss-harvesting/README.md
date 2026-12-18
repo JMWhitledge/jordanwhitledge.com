@@ -51,3 +51,9 @@ Value band (Dec 17, 2026, Jordan approved the wording): "What harvesting can be 
 ($2,780; $3,000 a year; $3,336, kept for good; $0). It sits at the top of guide_body.html, so the web page shows it under
 the subtitle (2 by 2) and the PDF sets it at the foot of page 1, which is now an opening page; section 1 starts page 2.
 No annual tax-alpha percentage on purpose (it would be hypothetical performance). Ten pages.
+
+## Cover header (Dec 18, 2026)
+
+The page-1 header follows the layout Jordan liked in The Finance Guy's guide: tracked caps line at the top ("The Whitledge Brief" / "For the 2026 tax year"), a large two-line semibold title, an italic deck, a thin rule with "JordanWhitledge.com" and the piece count beneath, and two quiet curves on the right. Title and wording are Jordan's own, not theirs.
+
+Two exceptions to the site letterhead standard, both on page 1 only: the title runs on two lines, so the name sits on the title's last-line baseline (`baselineLast()` in `alignMark()`), and the build check allows up to two lines. The tracked caps top line is there at Jordan's request.
