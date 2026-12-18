@@ -39,7 +39,7 @@ body{font-family:var(--heading);color:var(--charcoal);-webkit-font-smoothing:ant
 
 /* ---- the text: two justified columns ---- */
 .body{margin:0.3in var(--side) 0.08in;flex:1;min-height:0;column-count:2;column-gap:0.36in;column-fill:auto;
-  font-size:10.4pt;line-height:1.48;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+  font-size:10.3pt;line-height:1.46;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .body.single{column-count:1}
 .body.pouring{padding-bottom:4px}
 .body p{margin-bottom:7pt;orphans:3;widows:3}
@@ -135,6 +135,12 @@ table.guide-table{width:100%;border-collapse:collapse;margin:8pt 0 16pt;font-siz
 .guide-table td:first-child,.guide-table th:first-child{text-align:left;white-space:normal}
 .body ul.facts{list-style:none;margin:0;border-top:1.2px solid var(--charcoal)}
 .body ul.facts li{display:grid;grid-template-columns:2.4in 1fr;column-gap:0.3in;padding:7pt 0;margin:0;border-bottom:0.75px solid var(--hair);line-height:1.45}
+.numbers-span{column-span:all;margin-top:10pt;padding-top:10pt;border-top:1px solid var(--navy);text-align:left}
+.numbers-span h2{margin-top:0}
+.numbers-span table.guide-table{margin:4pt 0 8pt;font-size:9.4pt}
+.numbers-span .guide-table td{padding:3.6pt 8pt 3.6pt 0}
+.numbers-span ul.facts{columns:2;column-gap:0.36in;border-top:none}
+.numbers-span ul.facts li{display:block;break-inside:avoid;font-size:9.4pt;padding:4pt 0;line-height:1.38}
 
 .foot{flex:none;padding:0 var(--side) 0.3in;font-family:var(--body);font-size:7.3pt;line-height:1.45;color:var(--slate)}
 .foot .line{padding-bottom:6pt}
@@ -296,6 +302,13 @@ function paginate() {
   blocks.splice(s2, 0, worth);
   const lastBody = pour([...lede, contents, ...blocks], newPage(true), '');
 
+  // The yearly numbers: under the last section when they fit (the text above is balanced), else a page of their own.
+  secHead(numbers[0], 0);
+  numbers.filter(e => e.tagName === 'UL').forEach(u => u.classList.add('facts'));
+  const span = document.createElement('div'); span.className = 'numbers-span'; numbers.forEach(e => span.appendChild(e));
+  lastBody.classList.remove('pouring'); lastBody.style.columnFill = 'balance'; lastBody.appendChild(span);
+  if (over(lastBody)) { lastBody.removeChild(span); lastBody.style.columnFill = ''; pour([...span.children], newPage(false, 'numbers'), 'numbers'); }
+
   // The closing sheet: the takeaways, the checklist, and a worksheet.
   const sb = newPage(false, 'closing');
   const sheet = document.createElement('div'); sheet.className = 'sheet';
@@ -309,11 +322,6 @@ function paginate() {
   sheet.querySelector('.cl').append(cl, clList);
   if (sheet.scrollHeight > sheet.clientHeight + 1) throw new Error('closing sheet overflows by ' + (sheet.scrollHeight - sheet.clientHeight));
 
-  // The yearly numbers, a reference page of their own.
-  secHead(numbers[0], 0);
-  numbers.filter(e => e.tagName === 'UL').forEach(u => u.classList.add('facts'));
-  pour(numbers, newPage(false, 'numbers'), 'numbers');
-
   // Page numbers in the contents.
   const pageOf = el => [...document.querySelectorAll('.page')].indexOf(el.closest('.page')) + 1;
   document.querySelectorAll('#out .contents a').forEach(a => {
@@ -323,7 +331,7 @@ function paginate() {
   });
   document.querySelectorAll('.body.pouring').forEach(b => b.classList.remove('pouring'));
   const last = document.querySelector('.page:last-child .foot');
-  last.insertAdjacentHTML('afterbegin', '<div class="line"><p><strong>For educational purposes only.</strong> This guide is general information, not personalized tax, legal, or investment advice, and it is not a recommendation of any security or strategy. It reflects Jordan M. Whitledge&rsquo;s personal views. Tax rules change, and your situation is your own; consult a qualified tax professional before acting. The figures on this page are for the 2026 tax year and are updated each January.</p></div>');
+  last.insertAdjacentHTML('afterbegin', '<div class="line"><p><strong>For educational purposes only.</strong> This guide is general information, not personalized tax, legal, or investment advice, and it is not a recommendation of any security or strategy. It reflects Jordan M. Whitledge&rsquo;s personal views. Tax rules change, and your situation is your own; consult a qualified tax professional before acting. The figures are for the 2026 tax year and are updated each January.</p></div>');
   const pages = [...document.querySelectorAll('.page')];
   pages.forEach((p, i) => { p.querySelector('.n').textContent = (i + 1) + ' / ' + pages.length; });
   pages[pages.length - 1].querySelector('.pg span').textContent = '© 2026 Jordan M. Whitledge · JordanWhitledge.com';

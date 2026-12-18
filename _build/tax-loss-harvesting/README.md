@@ -61,3 +61,5 @@ Exceptions to the site letterhead standard, on this piece only (his call): no na
 ## Eighteen sections (Dec 18, 2026)
 
 At Jordan's request ("go section by section and make it similar") the guide now follows the reference guide's section structure: 18 short numbered sections, each ending in an "In practice" box, with boxed worked examples (`p.formula`), shaded notes (`.aside-note`), more exhibits as tables, "Quick answers" and "Putting it together" at the end, and a closing sheet of the 18 takeaways (short forms come from each aside's `data-short`). The contents groups sections in pairs (`data-n`). Wording is Jordan's earlier approved copy where it applied; the new passages, examples and figures are new and need his approval and DCM compliance review. Cover title and deck are set in white. Twelve pages.
+
+Ten pages (Dec 18, 2026, Jordan: "his is 10, let's shorten it up"): every section tightened, repeated passages cut, body 10.3pt, and the 2026 numbers set under the last section (full width, text above balanced) instead of on a page of their own; they fall back to their own page if they ever don't fit.
