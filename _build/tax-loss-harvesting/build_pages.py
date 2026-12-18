@@ -65,10 +65,14 @@ STYLE = """  .tlh-get { margin:0 0 40px; padding:18px 22px; border-top:2px solid
   .article-body .contents-head { font-family:var(--heading); font-size:1.15rem; color:var(--navy); margin:0 0 8px; }
   .article-body .contents ol { list-style:none; margin:0; padding:0; counter-reset:c; columns:2; column-gap:32px; }
   .article-body .contents li { counter-increment:c; margin:0 0 6px; padding:0; font-size:0.95rem; line-height:1.4; break-inside:avoid; }
-  .article-body .contents li::before { content:counter(c); display:inline-block; min-width:1.4em; font-family:var(--heading); color:var(--gold-hover); }
+  .article-body .contents li::before { content:attr(data-n); display:inline-block; min-width:4.2em; font-style:italic; font-family:var(--heading); color:var(--gold-hover); }
   .article-body .contents a, .article-body .contents-foot a { color:var(--charcoal); text-decoration:none; }
   .article-body .contents a:hover { color:var(--gold-hover); text-decoration:underline; }
   .article-body .contents-foot { margin:8px 0 0; padding-top:8px; border-top:1px solid var(--warm-gray-2); font-size:0.95rem; }
+  .article-body .formula { margin:1.2em 0 1.6em; padding:12px 16px; border:1px solid var(--navy); text-align:center; line-height:1.7; }
+  .article-body .aside-note { margin:1.4em 0 1.8em; padding:14px 18px 15px; background:#ECE2CE; }
+  .article-body .aside-note p { margin:0; font-size:0.97rem; }
+  .article-body .aside-note .note-head { font-family:var(--heading); font-weight:600; font-size:1.02rem; color:var(--navy); margin-bottom:4px; }
   .article-body .practice { margin:1.6em 0 2em; padding:14px 0 15px; border-top:1px solid var(--gold); border-bottom:1px solid var(--gold); }
   .article-body .practice p { margin:0; font-style:italic; color:var(--navy); }
   .article-body .practice span { font-style:normal; font-weight:500; }
@@ -110,7 +114,7 @@ main = f"""<!-- ===================== TAX-LOSS HARVESTING GUIDE ================
   <div class="article-rule"></div>
 
   <div class="tlh-get">
-    <p>Prefer it on paper? The guide is also a nine-page PDF, free for subscribers to The Whitledge Brief.</p>
+    <p>Prefer it on paper? The guide is also a twelve-page PDF, free for subscribers to The Whitledge Brief.</p>
     <a href="#get-the-guide">Get the PDF &rarr;</a>
   </div>
 
@@ -125,7 +129,7 @@ main = f"""<!-- ===================== TAX-LOSS HARVESTING GUIDE ================
     <h2 class="reveal">Get the print-ready guide.</h2>
     <div class="tlh-pdf reveal">
       <img src="/images/tax-loss-harvesting-preview.jpg" width="1632" height="2112" alt="Page one of the guide, Tax-loss harvesting, done carefully, set in two columns under the letterhead." loading="lazy">
-      <p>Subscribe to The Whitledge Brief and download the nine-page PDF right away. One evidence-based email a month on investing, planning, and better financial decisions.</p>
+      <p>Subscribe to The Whitledge Brief and download the twelve-page PDF right away. One evidence-based email a month on investing, planning, and better financial decisions.</p>
     </div>
     <form action="https://app.kit.com/forms/9657065/subscriptions" class="seva-form formkit-form reveal" method="post" data-sv-form="9657065" data-uid="37705c2d1f" data-format="inline" data-version="5" data-options='{{"settings":{{"after_subscribe":{{"action":"redirect","success_message":"You\\u2019re subscribed. Your download is ready at JordanWhitledge.com/{SLUG}-download.","redirect_url":"https://www.jordanwhitledge.com/{SLUG}-download"}},"recaptcha":{{"enabled":false}}}},"version":"5"}}'>
       <ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert"></ul>
@@ -159,7 +163,7 @@ body_dl = f"""<!-- ===================== TAX-LOSS HARVESTING DOWNLOAD ==========
     <div class="btns">
       <a href="{PDF}" class="btn-primary" download>Download the guide (PDF) &rarr;</a>
     </div>
-    <p style="font-size:0.85rem; color:var(--slate); margin-top:12px;">PDF &middot; 9 pages &middot; prints on letter-size paper</p>
+    <p style="font-size:0.85rem; color:var(--slate); margin-top:12px;">PDF &middot; 12 pages &middot; prints on letter-size paper</p>
     <p style="margin-top:28px;">The rules in the guide are written to last. The figures on its last page are for the 2026 tax year and are updated each January.</p>
     <p style="margin-top:18px;"><a href="/{SLUG}">&larr; Back to the guide</a></p>
   </div>

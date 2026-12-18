@@ -104,10 +104,14 @@
   .article-body .contents-head { font-family:var(--heading); font-size:1.15rem; color:var(--navy); margin:0 0 8px; }
   .article-body .contents ol { list-style:none; margin:0; padding:0; counter-reset:c; columns:2; column-gap:32px; }
   .article-body .contents li { counter-increment:c; margin:0 0 6px; padding:0; font-size:0.95rem; line-height:1.4; break-inside:avoid; }
-  .article-body .contents li::before { content:counter(c); display:inline-block; min-width:1.4em; font-family:var(--heading); color:var(--gold-hover); }
+  .article-body .contents li::before { content:attr(data-n); display:inline-block; min-width:4.2em; font-style:italic; font-family:var(--heading); color:var(--gold-hover); }
   .article-body .contents a, .article-body .contents-foot a { color:var(--charcoal); text-decoration:none; }
   .article-body .contents a:hover { color:var(--gold-hover); text-decoration:underline; }
   .article-body .contents-foot { margin:8px 0 0; padding-top:8px; border-top:1px solid var(--warm-gray-2); font-size:0.95rem; }
+  .article-body .formula { margin:1.2em 0 1.6em; padding:12px 16px; border:1px solid var(--navy); text-align:center; line-height:1.7; }
+  .article-body .aside-note { margin:1.4em 0 1.8em; padding:14px 18px 15px; background:#ECE2CE; }
+  .article-body .aside-note p { margin:0; font-size:0.97rem; }
+  .article-body .aside-note .note-head { font-family:var(--heading); font-weight:600; font-size:1.02rem; color:var(--navy); margin-bottom:4px; }
   .article-body .practice { margin:1.6em 0 2em; padding:14px 0 15px; border-top:1px solid var(--gold); border-bottom:1px solid var(--gold); }
   .article-body .practice p { margin:0; font-style:italic; color:var(--navy); }
   .article-body .practice span { font-style:normal; font-weight:500; }
@@ -155,11 +159,11 @@
 <article class="article">
   <h1>Tax-loss harvesting, done carefully</h1>
   <p class="article-standfirst">What a loss is worth, the rules that can take it away, and where harvesting fits in a larger plan.</p>
-  <div class="article-meta">By Jordan M. Whitledge <span class="sep">&middot;</span> Figures for the 2026 tax year <span class="sep">&middot;</span> 16 min read</div>
+  <div class="article-meta">By Jordan M. Whitledge <span class="sep">&middot;</span> Figures for the 2026 tax year <span class="sep">&middot;</span> 23 min read</div>
   <div class="article-rule"></div>
 
   <div class="tlh-get">
-    <p>Prefer it on paper? The guide is also a nine-page PDF, free for subscribers to The Whitledge Brief.</p>
+    <p>Prefer it on paper? The guide is also a twelve-page PDF, free for subscribers to The Whitledge Brief.</p>
     <a href="#get-the-guide">Get the PDF &rarr;</a>
   </div>
 
@@ -180,31 +184,66 @@
 <div class="contents" role="navigation" aria-label="Contents">
 <p class="contents-head">Inside this guide</p>
 <ol>
-<li><a href="#what-it-is">What harvesting is, and what it is not</a></li>
-<li><a href="#what-a-loss-is-worth">What a loss is actually worth</a></li>
-<li><a href="#wash-sale-rule">The wash sale rule</a></li>
-<li><a href="#choosing-shares">Choosing which shares to sell</a></li>
-<li><a href="#traps">Traps most guides leave out</a></li>
-<li><a href="#when-it-pays">When it pays and when it does not</a></li>
-<li><a href="#larger-plan">Harvesting inside a larger plan</a></li>
-<li><a href="#behavior">The behavioral side</a></li>
-<li><a href="#checklist">A short checklist</a></li>
+<li data-n="01"><a href="#s1">A loss counts only when you sell</a></li>
+<li data-n="02, 03"><a href="#s2">Netting, and what a loss is worth</a></li>
+<li data-n="04, 05"><a href="#s4">The wash sale rule and where it hides</a></li>
+<li data-n="06, 07"><a href="#s6">Staying invested, and choosing shares</a></li>
+<li data-n="08, 09"><a href="#s8">Holding periods, and why deferral pays</a></li>
+<li data-n="10, 11"><a href="#s10">Losses all year, and the deadlines</a></li>
+<li data-n="12, 13"><a href="#s12">Gains at 0%, and crypto</a></li>
+<li data-n="14 to 16"><a href="#s14">Fund payouts, lost losses, and giving</a></li>
+<li data-n="17, 18"><a href="#s17">Carryforwards, and whether it pays</a></li>
 </ol>
+<p class="contents-foot"><a href="#checklist">The checklist and worksheet</a></p>
 <p class="contents-foot"><a href="#numbers">The numbers for the 2026 tax year</a></p>
 </div>
-<h2 id="what-it-is">1. What harvesting is, and what it is not</h2>
-<p>A loss on paper does nothing for your taxes. It becomes useful only when you sell, which the tax code calls realizing it. Harvesting means realizing a loss on purpose, at a time you choose, and then reinvesting so you stay in the market.</p>
-<p>Three points frame everything that follows.</p>
+<h2 id="s1">1. A loss counts only when you sell</h2>
+<p>A loss on paper does nothing for your taxes. When a holding falls below what you paid, the tax code ignores it until you sell, which it calls realizing the loss. Gains work the same way: a stock can double and you owe nothing until you sell it.</p>
+<p>What you paid, including any commissions, is your <strong>cost basis</strong>. The sale price minus the basis is your gain or loss.</p>
+<p class="formula"><em>gain or loss = sale price − cost basis</em><br><em>$7,500 − $9,000 = a $1,500 loss</em></p>
+<p>Harvesting means realizing a loss on purpose, at a time you choose, and then reinvesting so you stay in the market. The loss goes on your return. The money stays at work.</p>
 <p><strong>It only works in taxable accounts.</strong> Gains and losses inside an IRA, Roth IRA, 401(k), or HSA are never taxed and never deducted. A fund that is down inside a retirement account has nothing to harvest.</p>
-<p><strong>It usually defers tax rather than forgiving it.</strong> When you sell at a loss and buy a replacement, the replacement starts with a lower cost basis. If you sell it later, that lower basis produces a larger gain. Harvesting often moves tax from this year into a future year, which is still valuable, for reasons section 6 explains. In some cases the tax is never paid at all.</p>
-<p><strong>You don&rsquo;t have to buy anything back.</strong> If you were going to sell a position anyway, selling it while it shows a loss turns a disappointment into a deduction. A harvest is also an inexpensive moment to rebalance, because you can move money toward what you actually want to own without paying tax to do it.</p>
-<aside class="practice"><p><span>In practice.</span> List the taxable accounts in the household before anything else. A loss anywhere else does nothing for your return.</p></aside>
-<h2 id="what-a-loss-is-worth">2. What a loss is actually worth</h2>
-<p>Every sale lands in one of two buckets. Investments held one year or less produce short-term gains and losses, and short-term gains are taxed like wages, at rates up to 37%. Investments held more than one year produce long-term gains, taxed at 0%, 15%, or 20% depending on taxable income. Higher earners also pay the 3.8% net investment income tax on both kinds.</p>
-<p>At tax time the buckets are netted in a fixed order. Short-term losses offset short-term gains first, and long-term losses offset long-term gains first. If one bucket ends the year negative, it offsets what is left in the other. If the total is still a loss, up to $3,000 of it reduces ordinary income such as wages ($1,500 if married filing separately). Anything left carries forward to future years with no expiration, keeping its short-term or long-term character.</p>
-<p>So a $10,000 loss is worth whatever tax it erases, and that varies widely, as Exhibit 1 shows.</p>
+<aside class="practice" data-short="Find the cost basis of every taxable holding."><p><span>In practice.</span> List the taxable accounts in the household and the cost basis of each holding. Anything trading below its basis is a loss you could use.</p></aside>
+
+<h2 id="s2">2. Short-term, long-term, and the netting order</h2>
+<p>Every sale lands in one of two buckets. Investments held one year or less produce <strong>short-term</strong> gains and losses, taxed like wages at rates up to 37%. Investments held more than one year produce <strong>long-term</strong> gains, taxed at 0%, 15%, or 20% depending on taxable income. Higher earners also pay the 3.8% net investment income tax on both kinds.</p>
 <figure class="exhibit">
-<figcaption><span>Exhibit 1</span> What a $10,000 loss is worth depends on what it offsets</figcaption>
+<figcaption><span>Exhibit 1</span> 2026 long-term capital gains rates</figcaption>
+<table>
+<thead><tr><th>Rate</th><th>Single</th><th>Married, joint</th></tr></thead>
+<tbody>
+<tr><td>0%</td><td>Up to $49,450</td><td>Up to $98,900</td></tr>
+<tr><td>15%</td><td>Up to $545,500</td><td>Up to $613,700</td></tr>
+<tr><td>20%</td><td>Above $545,500</td><td>Above $613,700</td></tr>
+</tbody></table>
+<p class="ex-note">Taxable income. Head of household: 0% up to $66,200, 15% up to $579,600.</p>
+</figure>
+<div class="aside-note"><p class="note-head">Count the days</p><p>The holding period starts the day after you buy. Shares bought on March 10, 2026 turn long-term only if sold on March 11, 2027 or later. Sold on March 10, they are still short-term.</p></div>
+<p>At tax time the buckets are netted in a fixed order:</p>
+<ol>
+<li>Short-term losses offset short-term gains.</li>
+<li>Long-term losses offset long-term gains.</li>
+<li>If one bucket ends the year negative, it offsets what is left in the other.</li>
+</ol>
+<p>If the total is still a loss, up to $3,000 of it reduces ordinary income such as wages ($1,500 if married filing separately). Anything left carries forward to future years with no expiration, keeping its short-term or long-term character.</p>
+<figure class="exhibit">
+<figcaption><span>Exhibit 2</span> How the netting works</figcaption>
+<table>
+<thead><tr><th></th><th>Short-term</th><th>Long-term</th></tr></thead>
+<tbody>
+<tr><td>Gains</td><td>+$6,000</td><td>+$9,000</td></tr>
+<tr><td>Losses</td><td>−$10,000</td><td>−$2,000</td></tr>
+<tr><td>Net in each bucket</td><td>−$4,000</td><td>+$7,000</td></tr>
+<tr><td>After step 3</td><td></td><td>+$3,000 long-term gain</td></tr>
+</tbody></table>
+<p class="ex-note">Hypothetical. At 15%, the tax on the $3,000 is $450. Without the $10,000 of short-term losses, the same investor would owe about $2,490 (24% on $6,000, 15% on $7,000).</p>
+</figure>
+<aside class="practice" data-short="Know this year&rsquo;s realized gains first."><p><span>In practice.</span> Start with your realized gains for the year. They tell you what a loss is worth before you sell anything.</p></aside>
+
+<h2 id="s3">3. What a loss is actually worth</h2>
+<p>A loss is worth whatever tax it erases, and that depends on what it cancels. Against short-term gains it saves your full income tax rate. Against long-term gains it saves 15% or 20%. Against wages it saves your income tax rate, but only on $3,000 a year.</p>
+<figure class="exhibit">
+<figcaption><span>Exhibit 3</span> What a $10,000 loss is worth depends on what it offsets</figcaption>
 <table>
 <thead><tr><th>The loss offsets</th><th>Rate</th><th>Tax saved</th></tr></thead>
 <tbody>
@@ -216,21 +255,27 @@
 </tbody></table>
 <p class="ex-note">Federal tax only. Most states add their own.</p>
 </figure>
-<p>The last row is the one most people miss. A loss taken against gains that already fall in the 0% bracket cancels tax that was never going to be owed.</p>
+<p>The last row is the one most people miss. A loss taken against gains that already fall in the 0% bracket cancels tax that was never going to be owed. That is a year to harvest gains instead (section 12).</p>
 <p>The $3,000 limit is easy to misread. Losses offset capital gains with no dollar cap at all. The $3,000 applies only to the net loss left over after every gain has been absorbed, and that figure has been $3,000 since 1978. It isn&rsquo;t indexed for inflation, which is why a large carryforward can take many years to use up against income alone.</p>
-<p>The practical starting point is your realized gains for the year so far. Most brokers show them on a realized gain and loss page. That number, split into short-term and long-term, is what your losses are there to offset.</p>
-<aside class="practice"><p><span>In practice.</span> Start with your realized gains for the year. They tell you what a loss is worth before you sell anything.</p></aside>
-<h2 id="wash-sale-rule">3. The wash sale rule</h2>
-<p>The tax code anticipates the obvious move, which is selling for the loss and buying the same thing back the next morning. The wash sale rule disallows a loss if you buy the same security, or one that is substantially identical, within 30 days before or after the sale. Counting the sale date, the window is 61 days.</p>
+<aside class="practice" data-short="Harvest hardest in high-rate years."><p><span>In practice.</span> Harvest most in years with short-term gains or high income. Those are the years a dollar of loss is worth the most.</p></aside>
+
+<h2 id="s4">4. The wash sale rule</h2>
+<p>The tax code anticipates the obvious move, which is selling for the loss and buying the same thing back the next morning. The <strong>wash sale rule</strong> disallows a loss if you buy the same security, or one that is substantially identical, within 30 days before or after the sale. Counting the sale date, the window is 61 days.</p>
 <figure class="exhibit">
-<figcaption><span>Exhibit 2</span> The 61-day window</figcaption>
+<figcaption><span>Exhibit 4</span> The 61-day window</figcaption>
 <div class="window" role="img" aria-label="A purchase in the 30 days before the sale, on the sale day, or in the 30 days after it disallows the loss. Day 31 after the sale is the first clean day to buy back.">
 <div class="w-bar"><div class="w-before">30 days before</div><div class="w-sale">Sale</div><div class="w-after">30 days after</div><div class="w-clear">Day 31</div></div>
 <div class="w-key"><span>A purchase anywhere in the shaded span disallows the loss.</span><span>Day 31 is the first clean day to buy back.</span></div>
 </div>
 <p class="ex-note">Sell on December 31 and the first clean day is January 31.</p>
 </figure>
-<p>In an ordinary taxable account, a wash sale postpones the loss rather than destroying it. The disallowed loss is added to the cost basis of the shares you bought, and their holding period carries over from the shares you sold. You recover the loss when you eventually sell the replacement shares. The rule also applies share by share: buying back 30 shares after selling 100 disallows the loss on 30.</p>
+<p>In an ordinary taxable account, a wash sale postpones the loss rather than destroying it. The disallowed loss is added to the cost basis of the shares you bought, and their holding period carries over from the shares you sold. You recover the loss when you eventually sell the replacement shares.</p>
+<p class="formula"><em>Buy 200 shares at $30 = $6,000</em><br><em>Sell at $25 = $5,000, a $1,000 loss</em><br><em>Buy back 12 days later at $26 = $5,200</em><br><em>Loss disallowed. New basis: $5,200 + $1,000 = $6,200</em><br><em>Later sell at $29 = $5,800: a $400 loss counts then</em></p>
+<p>The math holds. You paid $11,200 in all and got back $10,800, and the $400 you finally deduct is exactly what you lost. The rule only moved the loss to a later year.</p>
+<p>Three details matter. The rule blocks only <strong>losses</strong>, never gains. It applies share by share: buying back 50 shares after selling 200 disallows the loss on 50. And it reaches back 30 days as well as forward, which section 5 explains.</p>
+<aside class="practice" data-short="Mark day 31 the day you sell."><p><span>In practice.</span> The day you sell at a loss, mark day 31 on your calendar, and don&rsquo;t buy the same thing back before it.</p></aside>
+
+<h2 id="s5">5. Where wash sales hide</h2>
 <p>Brokers track wash sales only within a single account and only for the identical security. Everything else is the investor&rsquo;s job, and these are the places it most often goes wrong:</p>
 <ul>
 <li><strong>A purchase in an IRA.</strong> If you sell at a loss in a taxable account and the same fund is bought in your IRA or Roth IRA inside the window, IRS Revenue Ruling 2008-5 disallows the loss and gives no basis adjustment. The loss is gone for good. Automatic monthly contributions into the same fund are enough to trigger it. The ruling addresses IRAs; employer plans such as a 401(k) haven&rsquo;t been addressed directly, and the careful course is to treat them the same way.</li>
@@ -239,17 +284,45 @@
 <li><strong>Shares you added recently.</strong> Buying more of a position and then selling the older, higher-cost shares at a loss within 30 days washes part of that loss with the shares you just bought.</li>
 <li><strong>Options.</strong> Buying a call option on the same stock inside the window counts as a purchase.</li>
 </ul>
-<p>Before any loss sale, look at every account in the household, retirement accounts and a spouse&rsquo;s included, for purchases in the 30 days behind you and any scheduled for the 30 days ahead. Turn off dividend reinvestment on positions you plan to sell, and pause automatic purchases of the same fund elsewhere.</p>
-<h3>What counts as substantially identical</h3>
-<p>The IRS has never published a list. A few cases are clear: the same stock or the same fund is identical, and a different company&rsquo;s stock is not, even in the same industry. Different share classes of one fund, and the mutual fund and ETF versions of the same portfolio, should be treated as identical.</p>
-<p>Funds that track different indexes are generally considered different by practitioners, though that is convention rather than a ruling. Two funds from different companies tracking the same index sit in a gray area the IRS has not addressed. The conservative approach is to swap into a fund built on a different index with similar exposure: a total market fund for an S&amp;P 500 fund, for example, or a broad developed-markets fund for one that also holds emerging markets. The two will not move in perfect step, and that small difference in performance over the following month is the real cost of staying invested. Pick the replacement before you sell, so the money spends no time on the sidelines.</p>
-<aside class="practice"><p><span>In practice.</span> Before any loss sale, check every household account for purchases 30 days back and 30 days ahead, and choose the replacement first.</p></aside>
-<h2 id="choosing-shares">4. Choosing which shares to sell</h2>
-<p>If you bought a position at different times, you own several lots, each with its own cost. When you sell part of a position, most brokers default to selling the oldest lot first. Older lots are usually the cheapest, which means that default tends to realize the largest gains.</p>
-<p>You can instead tell the broker which lots to sell, a method called specific identification. The choice has to be made no later than when the trade settles; in practice, choose when you place the order. It cannot be changed at tax time.</p>
+<figure class="exhibit">
+<figcaption><span>Exhibit 5</span> Where you buy it back matters</figcaption>
+<table>
+<thead><tr><th></th><th>Same taxable account</th><th>Your IRA</th></tr></thead>
+<tbody>
+<tr><td>Loss this year</td><td>Disallowed</td><td>Disallowed</td></tr>
+<tr><td>Added to the new shares&rsquo; basis</td><td>Yes</td><td>No</td></tr>
+<tr><td>When you get it back</td><td>On selling the new shares</td><td>Never</td></tr>
+</tbody></table>
+<p class="ex-note">Based on IRS Publication 550 and Revenue Ruling 2008-5.</p>
+</figure>
+<p><strong>Already tripped one?</strong> Within a single account, your Form 1099-B usually reports the disallowed amount and the new shares&rsquo; basis already includes it. Across accounts, or with a spouse, the broker can&rsquo;t see it, so the adjustment is made on Form 8949 with code W.</p>
+<aside class="practice" data-short="Check every household account; turn off reinvesting."><p><span>In practice.</span> Before any loss sale, check every household account for purchases 30 days back and 30 days ahead, and turn off reinvesting on what you plan to sell.</p></aside>
+
+<h2 id="s6">6. Substantially identical, and staying invested</h2>
+<p>The IRS has never published a list of what counts as substantially identical. A few cases are clear: the same stock or the same fund is identical, and a different company&rsquo;s stock is not, even in the same industry. Funds that track <strong>different indexes</strong> are generally considered different by practitioners, though that is convention rather than a ruling.</p>
+<p>That convention is how you harvest without sitting in cash. Sell the fund that is down, buy a close relative built on a different index the same day, and your exposure barely changes. After 31 days you can switch back, or simply keep the new one.</p>
+<figure class="exhibit">
+<figcaption><span>Exhibit 6</span> Swaps people commonly use</figcaption>
+<table class="wide">
+<thead><tr><th>Sell at a loss</th><th>Hold for 31+ days instead</th><th>How it differs</th></tr></thead>
+<tbody>
+<tr><td>S&amp;P 500 fund</td><td>Total US market fund</td><td>Adds mid and small companies</td></tr>
+<tr><td>Total international fund</td><td>Developed markets fund</td><td>Leaves out emerging markets</td></tr>
+<tr><td>Large-cap value fund</td><td>Dividend-focused fund</td><td>Different index and rules</td></tr>
+<tr><td>A single bank stock</td><td>Financials sector fund</td><td>A basket, not one company</td></tr>
+</tbody></table>
+<p class="ex-note">Illustrations of the approach, not recommendations. Two funds from different companies tracking the same index sit in a gray area the IRS has not addressed.</p>
+</figure>
+<p>The two holdings will not move in perfect step, and that small difference over the following month is the real cost of staying invested. A single stock swapped for a sector fund is a much looser match: the company you sold can jump on its own news while the sector barely moves.</p>
+<div class="aside-note"><p class="note-head">Treat these as identical</p><p>Different share classes of one fund, and the mutual fund and ETF versions of the same portfolio. Swapping between them invites a wash sale.</p></div>
+<aside class="practice" data-short="Pick the replacement before you sell."><p><span>In practice.</span> Choose the replacement before you sell, so the money spends no time on the sidelines.</p></aside>
+
+<h2 id="s7">7. Choosing which shares to sell</h2>
+<p>If you bought a position at different times, you own several <strong>lots</strong>, each with its own cost. When you sell part of a position, most brokers default to selling the oldest lot first. Older lots are usually the cheapest, which means that default tends to realize the largest gains.</p>
+<p>You can instead tell the broker which lots to sell, a method called <strong>specific identification</strong>. The choice has to be made no later than when the trade settles; in practice, choose when you place the order. It cannot be changed at tax time.</p>
 <p>A position that is up overall can still hold lots that are down. Suppose you own 300 shares bought in three lots at $48, $112, and $91, and the stock now trades at $86. Selling 100 shares from the $48 lot realizes a $3,800 gain. Selling 100 from the $112 lot realizes a $2,600 loss. It is the same stock, sold the same day at the same price, and the two choices are $6,400 apart on the tax return.</p>
 <figure class="exhibit">
-<figcaption><span>Exhibit 3</span> One stock, three lots, sold at $86</figcaption>
+<figcaption><span>Exhibit 7</span> One stock, three lots, sold at $86</figcaption>
 <table>
 <thead><tr><th>Lot</th><th>Cost a share</th><th>Selling 100 shares</th></tr></thead>
 <tbody>
@@ -259,25 +332,24 @@
 </tbody></table>
 <p class="ex-note">Hypothetical. The position as a whole cost $25,100 and is worth $25,800.</p>
 </figure>
-<p>"Highest cost first" is a reasonable default, but it is not always the best choice. If you have short-term gains to offset, a smaller short-term loss can be worth more than a larger long-term one, because it cancels tax at the higher rate. Many brokers offer a tax-aware method that reflects this. Mutual funds often default to average cost, which blends every lot into one price and hides the expensive ones; you can change the method for future sales.</p>
-<aside class="practice"><p><span>In practice.</span> Set your account to specific identification now, before you need it, and choose lots with the tax rate in mind.</p></aside>
-<h2 id="traps">5. Traps most guides leave out</h2>
-<p><strong>The six-month rule for funds.</strong> If you hold mutual fund or ETF shares for six months or less, receive a capital gain distribution, and then sell at a loss, the loss is treated as long-term to the extent of that distribution. This catches investors who buy a fund in the fall, receive its December distribution, and harvest it expecting a short-term loss to offset short-term gains.</p>
-<p><strong>Buying a fund just before its distribution.</strong> Mutual funds pass realized gains through to shareholders, usually once a year in December. Buy shortly before the ex-dividend date and part of your own money comes back to you as a taxable distribution, while the share price drops by the same amount. Fund companies publish estimates, often in November. ETFs rarely distribute capital gains, which is one reason they are a common replacement when harvesting a mutual fund.</p>
-<p><strong>Harvesting gains restarts the clock.</strong> In a year when your long-term gains fall in the 0% bracket, you can sell appreciated shares, owe no federal tax, and buy them right back, since the wash sale rule applies only to losses. Your basis resets higher. The new shares also start a new holding period, so they are short-term for the next year. The added income can also affect ACA premium credits, Medicare premiums, college aid, and state income tax, so fill only the room you have.</p>
-<p><strong>Losses that cannot be used.</strong> Several losses never reach the tax return:</p>
-<ul>
-<li>Losses inside retirement accounts.</li>
-<li>Losses on personal-use property, such as a home or car.</li>
-<li>Sales to close relatives or to a company you control, which section 267 of the tax code disallows.</li>
-<li>A losing stock given as a gift. The recipient generally takes the lower market value as their basis for measuring a loss, so the loss disappears. Selling first, taking the loss, and giving the cash preserves it.</li>
-</ul>
-<p><strong>Losses at death.</strong> Unrealized losses vanish at death, because basis resets to market value in both directions. Unused carryforwards expire with the final return. For a married couple filing jointly, the survivor keeps only the portion of the carryforward that belonged to them. When a family member&rsquo;s health is failing, realizing losses while they can still be used is worth a conversation with the family&rsquo;s tax advisor.</p>
-<p><strong>State tax.</strong> Most states start from federal income, but not all follow the federal rules. Pennsylvania and New Jersey, for example, do not allow capital loss carryforwards. Check your state before counting on a state tax saving.</p>
-<p><strong>Crypto.</strong> The wash sale rule applies to stocks and securities. Coins held directly are treated as property, which under current law leaves them outside the rule, although Congress has repeatedly proposed changing that. Spot crypto ETFs are securities and are already covered. Any trade of one coin for another, including a stablecoin, is a sale for tax purposes.</p>
-<aside class="practice"><p><span>In practice.</span> Ask two questions of any fund you harvest: how long have I owned it, and when does it pay its distribution?</p></aside>
-<h2 id="when-it-pays">6. When it pays and when it does not</h2>
-<p>Since harvesting usually defers tax rather than eliminating it, the fair question is where the benefit comes from. There are four sources.</p>
+<p>"Highest cost first" is a reasonable default, but it is not always the best choice. If you have short-term gains to offset, a smaller short-term loss can be worth more than a larger long-term one, because it cancels tax at the higher rate. Mutual funds often default to <strong>average cost</strong>, which blends every lot into one price and hides the expensive ones; you can change the method for future sales.</p>
+<p>At most brokers it works like this:</p>
+<ol>
+<li>Start an ordinary sell order.</li>
+<li>Look for "cost basis method," "lot selection," or "specific lots" before you submit.</li>
+<li>Choose the lots, with the tax rate in mind.</li>
+<li>Check the trade confirmation. It should list the lots you chose.</li>
+</ol>
+<aside class="practice" data-short="Switch to specific identification."><p><span>In practice.</span> Set your account to specific identification now, before you need it, and choose lots with the tax rate in mind.</p></aside>
+
+<h2 id="s8">8. Use short-term losses before they age</h2>
+<p>A loss on something held one year or less is short-term, so it cancels short-term gains first, the ones taxed at your full income rate. Hold the same losing position past its one-year mark and the loss turns long-term. Now it cancels long-term gains first, taxed at 15% or 20%.</p>
+<p>If you have short-term gains this year, look first at losing positions bought in the last 12 months. A few weeks can change what the same loss is worth.</p>
+<p>The clock matters after a swap, too. The replacement starts its own holding period, so if it rises and you sell it within a year, the gain is short-term. (If the purchase triggered a wash sale, the old holding period carries over instead.)</p>
+<aside class="practice" data-short="Harvest short-term losses before they age."><p><span>In practice.</span> Sort losing positions by purchase date. If one is near its one-year mark and you have short-term gains, harvest it first.</p></aside>
+
+<h2 id="s9">9. Why deferring tax still pays</h2>
+<p>Every harvest lowers your cost basis. When you sell at a loss and buy a replacement, the replacement starts with a lower basis, and selling it later produces a larger gain. Harvesting often moves tax from this year into a future one. The benefit comes from four places:</p>
 <p><strong>The rate gap.</strong> A loss taken against short-term gains or wages saves tax at ordinary rates now. The tax paid back later on the lower basis is usually at long-term rates. The difference is kept.</p>
 <p><strong>Time.</strong> Tax not paid this year stays invested, and deferral is worth more the longer it lasts.</p>
 <p><strong>The $3,000 against income.</strong> Losses used against wages save at the full income tax rate.</p>
@@ -285,7 +357,7 @@
 <p>A worked example puts dollars on it. A married couple with taxable income near $300,000 is in the 24% bracket and pays the 3.8% net investment income tax. Earlier in the year they sold a fund they had owned for eight months, realizing a $15,000 short-term gain. An international fund they bought in the spring is now down $12,000. They sell it, buy a fund that tracks a different international index the same day, and stay invested.</p>
 <p>The harvested loss offsets $12,000 of the short-term gain at 27.8%, saving about $3,336 this year. Their replacement fund now carries a basis $12,000 lower. If they sell it years from now at long-term rates plus the 3.8% tax, 18.8% in all, they pay back about $2,256, so the rate gap alone keeps about $1,080, before counting anything the $3,336 earns in the meantime. If they hold the replacement for life, or give it to charity, they keep the full $3,336.</p>
 <figure class="exhibit">
-<figcaption><span>Exhibit 4</span> Harvesting a $12,000 loss against short-term gains</figcaption>
+<figcaption><span>Exhibit 8</span> Harvesting a $12,000 loss against short-term gains</figcaption>
 <table>
 <thead><tr><th>For the couple in the example</th><th>Amount</th></tr></thead>
 <tbody>
@@ -296,23 +368,141 @@
 </tbody></table>
 <p class="ex-note">Hypothetical, federal tax only, before any growth on the tax saved.</p>
 </figure>
-<p>It can also work against you. A loss harvested against long-term gains at 15% and paid back later at 20% plus the net investment income tax costs money. A loss that only offsets gains already in the 0% bracket saves nothing now and leaves a lower basis behind. Small losses can be eaten by trading costs and by the drift between the fund you sold and the one you bought.</p>
-<p>A quick test before any trade: the loss you can use, multiplied by the rate it actually saves, is roughly what the trade is worth. If the answer is small, staying put is a perfectly good decision.</p>
-<aside class="practice"><p><span>In practice.</span> Multiply the loss you can use by the rate it actually saves. If the answer is small, leave the position alone.</p></aside>
-<h2 id="larger-plan">7. Harvesting inside a larger plan</h2>
-<p>Harvesting on its own is a technique. Its larger value shows up when it is coordinated with the rest of a family&rsquo;s plan.</p>
-<p><strong>Giving.</strong> If you give to charity, give appreciated shares you have held more than a year and sell your losing positions yourself. Donated shares avoid the capital gain entirely, and itemizers generally deduct their full market value, within income limits. The losses you realize stay on your own return. A donor-advised fund works the same way and lets you choose charities later.</p>
+<p>It can also work against you. A loss harvested against long-term gains at 15% and paid back later at 20% plus the net investment income tax costs money. A loss that only offsets gains already in the 0% bracket saves nothing now and leaves a lower basis behind.</p>
+<aside class="practice" data-short="Harvest when the rate gap favors you."><p><span>In practice.</span> Harvest when the loss cancels tax at a higher rate than you expect to pay later, or tax you may never pay back.</p></aside>
+
+<h2 id="s10">10. Losses appear all year</h2>
+<p>Most people look for losses in December. Markets don&rsquo;t wait for December. A decline in the spring can open a window that closes by summer, and a loss that existed in April may be gone by the fall.</p>
+<p>Many investors use a trigger instead of a date: they look whenever a position falls more than a set percentage, or whenever the loss exceeds an amount worth the effort. Robo-advisors check every day.</p>
+<p>Falling markets also create a strong urge to do something, and most of what people do in that moment works against them. Harvesting is one of the few useful responses. It turns a decline into a tax asset while leaving the portfolio&rsquo;s exposure where the plan put it.</p>
+<p>That only holds if the replacement keeps the allocation intact. A harvest that becomes an excuse to sit in cash until things "settle down" has traded a known tax benefit for an unknown market cost. Decide on the replacement while you are calm, then make the sale.</p>
+<aside class="practice" data-short="Look for losses after every sharp drop."><p><span>In practice.</span> Look for losses after any sharp decline, not once a year. A harvest window can open and close within weeks.</p></aside>
+
+<h2 id="s11">11. Deadlines and timing</h2>
+<ul>
+<li><strong>The trade date counts.</strong> A sale on or before December 31, 2026 counts for 2026, even though it settles in January. December 31 is a Thursday and a normal trading day.</li>
+<li><strong>Don&rsquo;t wait for the last day.</strong> Prices move, orders fail, and if the wrong lot is sold there is no time to fix it.</li>
+<li><strong>The window runs into next year.</strong> Sell on December 31 and the first day to buy the same security back is January 31, 2027.</li>
+<li><strong>Doubling up takes 31 days.</strong> Some investors buy the same amount again, wait 31 days, then sell the original high-cost lot at a loss and never leave the position. For 2026, the second purchase had to happen by November 30. It also doubles the exposure for a month.</li>
+</ul>
+<figure class="exhibit">
+<figcaption><span>Exhibit 9</span> The rest of the 2026 tax year</figcaption>
+<table class="wide">
+<thead><tr><th>Date</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><td>Fri, Dec 25</td><td>Markets closed</td></tr>
+<tr><td>Thu, Dec 31</td><td>Last trading day that counts for 2026</td></tr>
+<tr><td>Fri, Jan 1, 2027</td><td>Markets closed</td></tr>
+<tr><td>Sun, Jan 31, 2027</td><td>Day 31 for a December 31 sale</td></tr>
+<tr><td>Mid-February</td><td>Forms 1099-B arrive; corrections can follow</td></tr>
+<tr><td>Thu, Apr 15, 2027</td><td>Deadline to file 2026 returns</td></tr>
+</tbody></table>
+<p class="ex-note">Exchange holiday calendar and IRS filing deadline.</p>
+</figure>
+<div class="aside-note"><p class="note-head">Keep your own record</p><p>Brokers&rsquo; tax forms are often corrected in March. If you trade in late December, note what you sold, which lots, and what you bought, so you can check their numbers.</p></div>
+<aside class="practice" data-short="Finish by mid-December and keep a log."><p><span>In practice.</span> Do year-end harvesting in the first half of December, and keep a simple log of every loss sale and every purchase.</p></aside>
+
+<h2 id="s12">12. The other side: harvesting gains at 0%</h2>
+<p>For 2026, long-term gains and qualified dividends are taxed at 0% while taxable income stays at or below $49,450 if single, $98,900 if married filing jointly, or $66,200 as head of household. Taxable income is what remains after deductions, so the room is larger than it first looks.</p>
+<p>In a year with room, you can sell appreciated shares held over a year, owe no federal tax on the gain, and buy them right back, since the wash sale rule applies only to losses. Your basis resets higher, so future gains are smaller. The new shares start a new holding period.</p>
+<figure class="exhibit">
+<figcaption><span>Exhibit 10</span> Finding the 0% room</figcaption>
+<table class="wide">
+<thead><tr><th>Married couple filing jointly, 2026</th><th>Amount</th></tr></thead>
+<tbody>
+<tr><td>Income</td><td>$110,000</td></tr>
+<tr><td>Less the standard deduction</td><td>−$32,200</td></tr>
+<tr><td>Taxable income</td><td>$77,800</td></tr>
+<tr><td>Room left under the 0% limit of $98,900</td><td>$21,100</td></tr>
+</tbody></table>
+<p class="ex-note">Hypothetical, with no other deductions. Realizing $21,100 of long-term gains costs no federal tax now and would save about $3,165 later at 15%.</p>
+</figure>
+<p>The gain itself counts toward the limit, so fill only the room you have. The added income can also affect ACA premium credits, Medicare premiums, college aid, and state income tax. The years between retirement and the start of Social Security and required minimum distributions often leave this kind of room, which is the mirror image of harvesting losses.</p>
+<aside class="practice" data-short="Fill the 0% bracket in low-income years."><p><span>In practice.</span> In a low-income year, fill the 0% bracket with long-term gains and buy the shares straight back.</p></aside>
+
+<h2 id="s13">13. Crypto has its own rules, for now</h2>
+<p>The wash sale rule applies to stocks and securities. Coins held directly are treated as property, which under current law leaves them outside the rule, although Congress has repeatedly proposed changing that. A loss on a coin sold and bought back the same day still counts today.</p>
+<p>Spot crypto ETFs are a gray area. Many are structured as trusts that hold the coins, and the IRS has not said how the rule applies to them. The careful course is to treat them as covered.</p>
+<p>Any trade of one coin for another, including a stablecoin, is a sale for tax purposes, and so is paying for something with crypto. Brokers now send Form 1099-DA. For coins bought from 2026 on and kept at one broker, it reports cost basis. For anything bought earlier or moved between wallets, keeping the basis is your job.</p>
+<aside class="practice" data-short="Keep your own crypto cost records."><p><span>In practice.</span> Keep your own cost records for any coin bought before 2026 or moved between wallets.</p></aside>
+
+<h2 id="s14">14. Funds and the December payout</h2>
+<p>Mutual funds pass realized gains through to shareholders, usually once a year in December. Buy shortly before the <strong>ex-dividend date</strong> and part of your own money comes back to you as a taxable distribution, while the share price drops by the same amount. You are no richer, only taxed. Fund companies publish estimates, often in November.</p>
+<p><strong>The six-month rule.</strong> If you hold mutual fund or ETF shares for six months or less, receive a capital gain distribution, and then sell at a loss, the loss is treated as long-term to the extent of that distribution. This catches investors who buy a fund in the fall, receive its December distribution, and harvest it expecting a short-term loss to offset short-term gains.</p>
+<p>ETFs rarely distribute capital gains, which is one reason they are a common replacement when harvesting a mutual fund.</p>
+<aside class="practice" data-short="Check fund payout dates before buying."><p><span>In practice.</span> Ask two questions of any fund you harvest: how long have I owned it, and when does it pay its distribution?</p></aside>
+
+<h2 id="s15">15. Losses that never reach your return</h2>
+<ul>
+<li><strong>Inside retirement accounts.</strong> Losses in an IRA, Roth IRA, 401(k), or HSA are not deductible.</li>
+<li><strong>Personal-use property.</strong> A loss on a home or a car gives no deduction.</li>
+<li><strong>Sales to family.</strong> A loss on a sale to close relatives, or to a company you control, is disallowed under section 267 of the tax code.</li>
+<li><strong>A losing stock given as a gift.</strong> The recipient generally takes the lower market value as their basis for measuring a loss, so the loss disappears. Selling first, taking the loss, and giving the cash preserves it.</li>
+<li><strong>Losses at death.</strong> Unrealized losses vanish at death, because basis resets to market value in both directions. Unused carryforwards expire with the final return. For a married couple filing jointly, the survivor keeps only the portion of the carryforward that belonged to them. When a family member&rsquo;s health is failing, realizing losses while they can still be used is worth a conversation with the family&rsquo;s tax advisor.</li>
+<li><strong>Worthless securities.</strong> A stock that goes to zero is treated as sold on the last day of the year it became worthless. You have up to seven years to amend a return to claim it.</li>
+</ul>
+<aside class="practice" data-short="Sell losers before giving them away."><p><span>In practice.</span> Never give away a stock that is down. Sell it, take the loss, and give the cash.</p></aside>
+
+<h2 id="s16">16. Pairing harvesting with giving</h2>
+<p>If you give to charity, give appreciated shares you have held more than a year and sell your losing positions yourself. Donated shares avoid the capital gain entirely, and itemizers generally deduct their full market value, within income limits. The losses you realize stay on your own return. A donor-advised fund works the same way and lets you choose charities later.</p>
+<figure class="exhibit">
+<figcaption><span>Exhibit 11</span> Giving $20,000 of stock that cost $8,000</figcaption>
+<table>
+<thead><tr><th></th><th>Sell, give cash</th><th>Give the shares</th></tr></thead>
+<tbody>
+<tr><td>Capital gains tax at 15%</td><td>$1,800</td><td>$0</td></tr>
+<tr><td>The charity receives</td><td>$18,200</td><td>$20,000</td></tr>
+</tbody></table>
+<p class="ex-note">Hypothetical. Shares held more than a year; federal tax only, before any deduction.</p>
+</figure>
+<p>New for 2026, people who don&rsquo;t itemize may deduct up to $1,000 of cash gifts ($2,000 married filing jointly) to qualified charities, though not to donor-advised funds. Itemizers may deduct only the part of their gifts above 0.5% of AGI.</p>
+<aside class="practice" data-short="Give winners, sell losers."><p><span>In practice.</span> Give appreciated shares you have held over a year instead of cash, and sell your losers yourself.</p></aside>
+
+<h2 id="s17">17. Carryforwards and state rules</h2>
+<p>Unused losses carry forward with no time limit and keep their short-term or long-term label. Each year they first cancel that year&rsquo;s gains, then up to $3,000 of other income.</p>
+<p>A large carryforward is a reserve. It lets you rebalance, diversify a concentrated position, or sell something you no longer want to own without a tax bill, up to the size of the carryforward.</p>
+<figure class="exhibit">
+<figcaption><span>Exhibit 12</span> Using up a $30,000 net loss</figcaption>
+<table class="wide">
+<thead><tr><th>If you</th><th>Used up in</th></tr></thead>
+<tbody>
+<tr><td>Realize no gains, use $3,000 a year</td><td>10 tax years</td></tr>
+<tr><td>Realize $12,000 of gains a year</td><td>2 tax years</td></tr>
+<tr><td>Realize $27,000 of gains this year</td><td>1 tax year</td></tr>
+</tbody></table>
+<p class="ex-note">Hypothetical. Losses first cancel gains, then up to $3,000 of income.</p>
+</figure>
+<div class="aside-note"><p class="note-head">Watch for this</p><p>After a change of tax software or preparer, confirm that last year&rsquo;s carryforward made it onto this year&rsquo;s return. It is easy to drop, and nobody flags it.</p></div>
+<p><strong>State tax.</strong> Most states start from federal income, but not all follow the federal rules. Pennsylvania and New Jersey, for example, do not allow capital loss carryforwards. Check your state before counting on a state tax saving.</p>
 <p><strong>Estate planning.</strong> Because of the basis reset at death, a family may reasonably choose not to realize gains on shares likely to be inherited, while harvesting losses before they disappear. Those decisions sit alongside the estate plan, not apart from it.</p>
-<p><strong>Low-income years.</strong> The years between retirement and the start of Social Security and required minimum distributions often leave room in the 0% long-term bracket. Realizing gains in those years can raise basis at no federal cost, which is the mirror image of harvesting losses.</p>
-<p><strong>Carryforwards as a tool.</strong> A large carryforward is a reserve. It lets you rebalance, diversify a concentrated position, or sell something you no longer want to own without a tax bill, up to the size of the carryforward. It is also easy to lose: after a change of tax software or preparer, confirm that last year&rsquo;s carryforward made it onto this year&rsquo;s return.</p>
-<p><strong>Automated harvesting.</strong> Robo-advisors and direct indexing accounts check for losses daily across many positions, and they do it well. They also charge for it, and the opportunity tends to shrink over time as a portfolio&rsquo;s basis falls. Compare the fee with what harvesting is realistically likely to save in your situation.</p>
-<aside class="practice"><p><span>In practice.</span> Plan the harvest alongside your giving, your estate plan, and your low-income years, not after them.</p></aside>
-<h2 id="behavior">8. The behavioral side</h2>
-<p>Falling markets create a strong urge to do something, and most of what people do in that moment works against them. Harvesting is one of the few useful responses. It turns a decline into a tax asset while leaving the portfolio&rsquo;s exposure where the plan put it.</p>
-<p>That only holds if the replacement keeps the allocation intact. A harvest that becomes an excuse to sit in cash until things "settle down" has traded a known tax benefit for an unknown market cost. The pause before acting is where that distinction gets made: decide on the replacement first, then make the sale.</p>
-<p>Losses also appear throughout the year, not just in December. A decline in the spring can open a window that closes by summer. Many investors look whenever a position falls more than a set percentage, or whenever the loss exceeds an amount worth the effort.</p>
-<aside class="practice"><p><span>In practice.</span> Decide on the replacement while you are calm, then make the sale.</p></aside>
-<h2 id="checklist">9. A short checklist</h2>
+<aside class="practice" data-short="Put old carryforwards to work."><p><span>In practice.</span> Find last year&rsquo;s Schedule D. If it shows a carryforward, plan this year&rsquo;s gains around it.</p></aside>
+
+<h2 id="s18">18. Is it worth doing for you?</h2>
+<p>A quick test before any trade: <strong>the loss you can use, multiplied by the rate it actually saves</strong>, is roughly what the trade is worth. A $500 loss at 12% is $60. A $30,000 loss against short-term gains at 32% is $9,600.</p>
+<p>Robo-advisors and direct indexing accounts check for losses daily across many positions, and they do it well. They also charge for it, and the opportunity tends to shrink over time as a portfolio&rsquo;s basis falls. Compare the fee with what harvesting is realistically likely to save in your situation.</p>
+<aside class="practice" data-short="Loss times rate. Skip it if it is small."><p><span>In practice.</span> Multiply the loss you can use by the rate it actually saves. If the answer is small, leave the position alone.</p></aside>
+
+<h3>Quick answers</h3>
+<p><strong><em>Do married couples each get $3,000?</em></strong> No. It is $3,000 per joint return, or $1,500 each when filing separately.</p>
+<p><strong><em>Do I have to buy something back?</em></strong> No. Selling a position you no longer want is harvesting too, and a harvest is an inexpensive moment to rebalance.</p>
+<p><strong><em>Can I harvest the same fund twice?</em></strong> Yes. Each time it falls below your new, lower basis, there is a new loss to take.</p>
+<p><strong><em>My 1099-B shows a wash sale. What now?</em></strong> Within one account, the disallowed loss is already added to the new shares&rsquo; basis, so you report it as shown.</p>
+<h3>Putting it together</h3>
+<p>Ellen is single, earns $150,000, and pays 24% on her top dollars. Earlier in 2026 she sold a stock for an $8,000 short-term gain. Two positions are down: a fund she bought in August (a $5,000 short-term loss) and a stock she has owned since 2023 (a $9,000 long-term loss).</p>
+<figure class="exhibit">
+<figcaption><span>Exhibit 13</span> Ellen&rsquo;s year</figcaption>
+<table class="wide">
+<thead><tr><th>Step</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Short-term: $8,000 gain less $5,000 loss</td><td>+$3,000</td></tr>
+<tr><td>Long-term: $9,000 loss</td><td>−$9,000</td></tr>
+<tr><td>Net for the year</td><td>−$6,000</td></tr>
+<tr><td>Against her salary / carried to 2027</td><td>$3,000 / $3,000</td></tr>
+</tbody></table>
+<p class="ex-note">Hypothetical, federal tax only.</p>
+</figure>
+<p>Tax on the $8,000 gain would have been $1,920. She now owes nothing on it and saves $720 on her salary, about $2,640 this year, with $3,000 carried into 2027. She buys replacements the same day and stays invested.</p>
+<h2 id="checklist">A short checklist</h2>
 <ol>
 <li>Pull your realized gains for the year, short-term and long-term.</li>
 <li>List every position trading below cost, with purchase dates.</li>
@@ -386,7 +576,7 @@
     <h2 class="reveal">Get the print-ready guide.</h2>
     <div class="tlh-pdf reveal">
       <img src="/images/tax-loss-harvesting-preview.jpg" width="1632" height="2112" alt="Page one of the guide, Tax-loss harvesting, done carefully, set in two columns under the letterhead." loading="lazy">
-      <p>Subscribe to The Whitledge Brief and download the nine-page PDF right away. One evidence-based email a month on investing, planning, and better financial decisions.</p>
+      <p>Subscribe to The Whitledge Brief and download the twelve-page PDF right away. One evidence-based email a month on investing, planning, and better financial decisions.</p>
     </div>
     <form action="https://app.kit.com/forms/9657065/subscriptions" class="seva-form formkit-form reveal" method="post" data-sv-form="9657065" data-uid="37705c2d1f" data-format="inline" data-version="5" data-options='{"settings":{"after_subscribe":{"action":"redirect","success_message":"You\u2019re subscribed. Your download is ready at JordanWhitledge.com/tax-loss-harvesting-download.","redirect_url":"https://www.jordanwhitledge.com/tax-loss-harvesting-download"},"recaptcha":{"enabled":false}},"version":"5"}'>
       <ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert"></ul>
