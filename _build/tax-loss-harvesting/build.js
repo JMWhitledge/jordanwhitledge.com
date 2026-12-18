@@ -67,7 +67,7 @@ if (/[\u2013\u2014]/.test(BODY)) { console.error('An en or em dash is in guide_b
   await p.pdf({ path: PDF, width: '8.5in', height: '11in', printBackground: true, preferCSSPageSize: true });
   const { PDFDocument } = require('pdf-lib');
   const doc = await PDFDocument.load(fs.readFileSync(PDF));
-  doc.setTitle('Tax-Loss Harvesting, Done Carefully | Jordan M. Whitledge');
+  doc.setTitle('The Tax-Loss Harvesting Guide | Jordan M. Whitledge');
   doc.setAuthor('Jordan M. Whitledge');
   doc.setSubject('What a loss is worth, the rules that can take it away, and where harvesting fits in a larger plan.');
   fs.writeFileSync(PDF, await doc.save());
