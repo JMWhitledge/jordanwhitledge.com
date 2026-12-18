@@ -63,3 +63,10 @@ Exceptions to the site letterhead standard, on this piece only (his call): no na
 At Jordan's request ("go section by section and make it similar") the guide now follows the reference guide's section structure: 18 short numbered sections, each ending in an "In practice" box, with boxed worked examples (`p.formula`), shaded notes (`.aside-note`), more exhibits as tables, "Quick answers" and "Putting it together" at the end, and a closing sheet of the 18 takeaways (short forms come from each aside's `data-short`). The contents groups sections in pairs (`data-n`). Wording is Jordan's earlier approved copy where it applied; the new passages, examples and figures are new and need his approval and DCM compliance review. Cover title and deck are set in white. Twelve pages.
 
 Ten pages (Dec 18, 2026, Jordan: "his is 10, let's shorten it up"): every section tightened, repeated passages cut, body 10.3pt, and the 2026 numbers set under the last section (full width, text above balanced) instead of on a page of their own; they fall back to their own page if they ever don't fit.
+
+## Drawn exhibits and closed gaps (Dec 18, 2026)
+
+- Exhibits 2, 4, 8 and 10 are drawn as diagrams in the PDF (`drawExhibits` in guide.html). The tables in guide_body.html stay as the source and the web page still shows them. Each drawing checks its own arithmetic and the build stops if a number disagrees.
+- No CSS gradients or transparent colors anywhere in the PDF. Some PDF viewers paint them pink. Hatching is drawn as plain SVG lines.
+- Page 1 ends with section 1 and the contents; the "worth" box opens page 2.
+- The back page adds "How the numbers were made" and "Sources" (wording awaiting Jordan's approval).
