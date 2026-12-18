@@ -3,7 +3,7 @@
 // Reads guide_body.html (the wording, shared with the web page) and guide.html (the print layout). Writes:
 //   downloads/tlh-4e9b72c15a/tax-loss-harvesting-done-carefully.pdf   (gated download, US Letter)
 //   images/tax-loss-harvesting-preview.jpg   (page 1, shown beside the signup form)
-// Fails if the letterhead drifts from the site standard, a page overflows, wording goes missing, or a dash slips in.
+// Fails if the byline drifts, a page overflows, wording goes missing, or a dash slips in.
 const path = require('path');
 const fs = require('fs');
 const os = require('os');
@@ -30,7 +30,7 @@ if (/[\u2013\u2014]/.test(BODY)) { console.error('An en or em dash is in guide_b
   if (errors.length) { console.error('Page errors:', errors); process.exit(1); }
 
   const report = await p.evaluate(() => [...document.querySelectorAll('.page')].map((pg, i) => {
-    const body = pg.querySelector('.body, .closing');
+    const body = pg.querySelector('.body, .sheet');
     if (!body) { const o = pg.scrollHeight > pg.clientHeight + 1 ? 1 : 0; return { page: i + 1, overflowX: 0, overflowY: o * 99, room: 0, blocks: 0, endsOnHeading: false }; }
     const r = body.getBoundingClientRect(), boxes = [...body.children].flatMap(e => [...e.getClientRects()]);
     return { page: i + 1, overflowX: Math.round(Math.max(0, ...boxes.map(x => x.right - r.right))), overflowY: Math.round(Math.max(0, ...boxes.map(x => x.bottom - r.bottom))),
@@ -42,30 +42,24 @@ if (/[\u2013\u2014]/.test(BODY)) { console.error('An en or em dash is in guide_b
   // Every paragraph, heading, and list item in the source must appear in the PDF, once.
   const text = s => s.replace(/<[^>]+>/g, '').replace(/&rsquo;/g, '\u2019').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
   const pieces = [...BODY.matchAll(/<(p|h2|h3|li|td)>([\s\S]*?)<\/\1>/g)].map(m => text(m[2]).replace(/^In practice\.\s*/, '')).filter(Boolean);
-  const printed = await p.evaluate(() => [...document.querySelectorAll('#out .intro, #out .worth, #out .body, #out .closing')].map(e => e.innerText).join(' ').replace(/\s+/g, ' '));
+  const printed = await p.evaluate(() => [...document.querySelectorAll('#out .body, #out .sheet')].map(e => e.innerText).join(' ').replace(/\s+/g, ' ').replace(/ ([,.])/g, '$1'));
   const missing = pieces.filter(s => !printed.includes(s.replace(/\s+/g, ' ')));
   if (missing.length) { console.error('Missing from the PDF:', missing.slice(0, 5)); process.exit(1); }
 
-  // Letterhead check (the site standard; same test as the advice checklist build).
+  // Byline check. This piece follows the layout of the guide Jordan picked (Dec 18, 2026, his call): no letterhead
+  // stack; his name and "CFA®, CFP®" (no teaching title) in the cover's top line, and the site on every later page.
   const lh = await p.evaluate(() => {
-    const bl = el => { const m = document.createElement('span'); m.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; el.insertBefore(m, el.firstChild); const y = m.getBoundingClientRect().top; m.remove(); return y; };
-    const mark = document.getElementById('mark'), top = mark.parentElement, cr = mark.querySelector('.cred');
-    const cs = getComputedStyle(cr);
+    const by = document.getElementById('byline'), pages = [...document.querySelectorAll('.page')];
     return {
-      // The cover title is set on two lines (Jordan's call, Dec 18, 2026): the name sits on its last line's baseline.
-      name: Math.abs((() => { const h = top.querySelector('h1'), m = document.createElement('span'); m.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'; h.appendChild(m); const y = m.getBoundingClientRect().top; m.remove(); return y; })() - bl(mark.querySelector('b'))),
-      cred: Math.abs(bl(top.querySelector('.deck')) - bl(cr)),
-      left: getComputedStyle(mark).textAlign === 'left',
-      italicSerif: cs.fontStyle === 'italic' && cs.fontFamily.includes('Newsreader'),
-      wording: [...document.querySelectorAll('.mark')].every(m => m.querySelector('b').textContent === 'Jordan M. Whitledge' && m.querySelector('.cred').textContent === 'CFA®, CFP®, Adjunct Professor of Economics'),
-      noRule: !document.querySelector('.mark i, .mark hr'),
-      everyPage: [...document.querySelectorAll('.page')].every(pg => pg.querySelector('.mark .cred')),
-      headlineOneLine: (() => { const h = document.querySelector('.top h1'); return h.scrollWidth <= h.parentElement.clientWidth + 1 && h.getClientRects().length && Math.round(h.getBoundingClientRect().height / parseFloat(getComputedStyle(h).lineHeight)) <= 2; })(), // fits, at most the two set lines
-      fonts: document.fonts.check('12px Newsreader'),
+      wording: by && by.textContent === 'Jordan M. Whitledge, CFA®, CFP®',
+      noTeachingTitle: !document.getElementById('out').textContent.includes('Adjunct'),
+      runningHead: pages.slice(1).every(pg => pg.querySelector('.runhead i')?.textContent === 'JordanWhitledge.com'),
+      titleTwoLines: (() => { const h = document.querySelector('.cover h1'); return Math.round(h.getBoundingClientRect().height / parseFloat(getComputedStyle(h).lineHeight)) === 2 && h.scrollWidth <= h.clientWidth + 1; })(),
+      fonts: document.fonts.check('12px Newsreader') && document.fonts.check('italic 600 12px Newsreader'),
     };
   });
-  console.log('letterhead', lh);
-  if (lh.name > 1 || lh.cred > 1 || !lh.left || !lh.italicSerif || !lh.wording || !lh.noRule || !lh.everyPage || !lh.headlineOneLine) { console.error('Letterhead does not match the site standard.'); process.exit(1); }
+  console.log('byline', lh);
+  if (!lh.wording || !lh.noTeachingTitle || !lh.runningHead || !lh.titleTwoLines) { console.error('Byline or cover does not match.'); process.exit(1); }
   if (!lh.fonts) { console.error('Newsreader did not load.'); process.exit(1); }
   if (report.some(r => r.overflowX > 1 || r.overflowY > 1)) { console.error('Content overflows a page.'); process.exit(1); }
   if (report.some(r => r.endsOnHeading)) { console.error('A page ends on a heading.'); process.exit(1); }

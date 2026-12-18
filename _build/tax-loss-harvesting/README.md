@@ -52,8 +52,8 @@ Value band (Dec 17, 2026, Jordan approved the wording): "What harvesting can be 
 the subtitle (2 by 2) and the PDF sets it at the foot of page 1, which is now an opening page; section 1 starts page 2.
 No annual tax-alpha percentage on purpose (it would be hypothetical performance). Ten pages.
 
-## Cover header (Dec 18, 2026)
+## Layout copied from the guide Jordan picked (Dec 18, 2026)
 
-The page-1 header follows the layout Jordan liked in The Finance Guy's guide: tracked caps line at the top ("The Whitledge Brief" / "For the 2026 tax year"), a large two-line semibold title, an italic deck, a thin rule with "JordanWhitledge.com" and the piece count beneath, and two quiet curves on the right. Title and wording are Jordan's own, not theirs.
+At Jordan's request the PDF now follows the layout of the third-party guide he liked, page for page, in his navy and gold, with his own wording throughout (nothing of theirs is copied but the design): a navy cover band with tracked caps lines, a two-line title, an italic deck, a rule and a site line; a running head on later pages; two justified columns; numbered small-caps section heads; each "In practice" line in a box between double rules; exhibits as tables; a closing sheet with the takeaways, the checklist and a "Your numbers" box; the 2026 numbers last. Nine pages.
 
-Two exceptions to the site letterhead standard, both on page 1 only: the title runs on two lines, so the name sits on the title's last-line baseline (`baselineLast()` in `alignMark()`), and the build check allows up to two lines. The tracked caps top line is there at Jordan's request.
+Exceptions to the site letterhead standard, on this piece only (his call): no name-and-credentials stack. His name appears once, in the cover's top line, as "Jordan M. Whitledge, CFA®, CFP®", without the teaching title. Later pages carry a running head with JordanWhitledge.com. `build.js` checks this byline instead of the letterhead.

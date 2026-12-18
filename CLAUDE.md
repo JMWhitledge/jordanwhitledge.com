@@ -44,6 +44,7 @@ Jordan set this standard and should never have to ask for it again. It applies t
 - **Baselines:** the name sits on the headline's baseline and the credentials on the subtitle's first-line baseline. Align them in code (see `alignMark()` in `_build/asset-class-returns/index.html` and `_build/advice-checklist/checklist.html`), not by eye. Keep the headline on one line so the stack stays compact.
 - **Reference implementations:** the site nav (`.nav-name` / `.nav-creds` in `styles.css`), the Long View poster (`.pt-mark` in `long-view-src/poster.html`), the advice checklist. Copy from these; do not restyle.
 - **Builds enforce it:** `_build/advice-checklist/build.js` fails if the letterhead drifts. Add the same check to any new build script.
+- **One exception (Dec 18, 2026, Jordan's call):** the tax-loss harvesting guide PDF copies the layout of a guide he liked, with no letterhead stack: "Jordan M. Whitledge, CFA®, CFP®" (no teaching title) in the cover's top line, JordanWhitledge.com in a running head. Leave it that way; see `_build/tax-loss-harvesting/README.md`.
 
 ## Charts on the site
 
