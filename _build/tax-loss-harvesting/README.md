@@ -70,3 +70,8 @@ Ten pages (Dec 18, 2026, Jordan: "his is 10, let's shorten it up"): every sectio
 - No CSS gradients or transparent colors anywhere in the PDF. Some PDF viewers paint them pink. Hatching is drawn as plain SVG lines.
 - Page 1 ends with section 1 and the contents; the "worth" box opens page 2.
 - The back page adds "How the numbers were made" and "Sources" (wording awaiting Jordan's approval).
+
+## Eight pages (Dec 18, 2026)
+
+- The PDF now ends with section 18, Quick answers and Ellen's year. The closing sheet (takeaways, checklist, worksheet, notes) and the yearly numbers table are left out of the PDF; the web page still has the checklist and the numbers. build.js checks only the text before `<h2 id="checklist">` against the PDF.
+- Headings, captions and table rows were shortened so each fits on one line. Three-column tables don't wrap.

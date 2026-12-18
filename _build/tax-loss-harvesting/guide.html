@@ -76,10 +76,15 @@ body{font-family:var(--heading);color:var(--charcoal);-webkit-font-smoothing:ant
 .aside-note .note-head{font-weight:600;font-size:7.8pt;letter-spacing:.2em;text-transform:uppercase;color:var(--navy);margin-bottom:3pt !important}
 .aside-note p{margin:0 !important;font-size:9.9pt;line-height:1.45}
 .body h3{font-weight:600;font-size:13pt;font-variant:small-caps;letter-spacing:.01em;color:var(--charcoal);margin:14pt 0 6pt;break-after:avoid;text-align:left}
-.exhibit table.wide th,.exhibit table.wide td{text-align:left !important;white-space:normal !important}
+.exhibit table.wide th,.exhibit table.wide td{text-align:left !important;white-space:nowrap !important}
 .exhibit table.wide td:last-child,.exhibit table.wide th:last-child{text-align:right !important}
 .exhibit table.wide:has(td:nth-child(3)) td:last-child,.exhibit table.wide:has(td:nth-child(3)) th:last-child,.exhibit table.two td:last-child,.exhibit table.two th:last-child{text-align:left !important}
 .exhibit table.two td{width:50%}
+.exhibit table.wide:has(td:nth-child(3)){font-size:9.1pt}
+.exhibit table.wide:has(td:nth-child(3)) td,.exhibit table.wide:has(td:nth-child(3)) th{padding-left:3pt !important;padding-right:3pt !important}
+.exhibit table.wide:has(td:nth-child(3)) td:first-child,.exhibit table.wide:has(td:nth-child(3)) th:first-child{padding-left:0 !important}
+.exhibit table.wide:has(td:nth-child(3)) td:last-child,.exhibit table.wide:has(td:nth-child(3)) th:last-child{padding-right:0 !important}
+.exhibit table.wide:has(td:nth-child(3)) th{font-size:9.4pt}
 
 /* drawn exhibits (lines only: no gradients or transparency, which some PDF viewers tint) */
 .net{font-size:9.6pt;margin-top:2pt}
@@ -91,7 +96,7 @@ body{font-family:var(--heading);color:var(--charcoal);-webkit-font-smoothing:ant
 .net-link{position:relative;width:52%;margin:0 auto;height:15pt;border:1.2px solid var(--navy);border-top:none}
 .net-link span{position:absolute;left:50%;bottom:-6pt;transform:translateX(-50%);background:var(--paper);padding:0 5pt;white-space:nowrap;font-style:italic;font-size:8.2pt;color:var(--slate)}
 .net-arrow{display:block;margin:5pt auto 0;width:14px;height:12px}
-.net-res{width:66%;margin:1pt auto 0;border:1.2px solid var(--navy);background:var(--warm);text-align:center;padding:6pt 8pt 7pt}
+.net-res{width:84%;margin:1pt auto 0;border:1.2px solid var(--navy);background:var(--warm);text-align:center;padding:6pt 8pt 7pt}
 .net-res b{display:block;font-weight:600;font-size:11.4pt;color:var(--navy)}
 .net-res span{font-size:9.6pt}
 .drawn svg{display:block;width:100%;height:auto;overflow:visible}
@@ -408,29 +413,10 @@ function paginate() {
   const ch = contents.querySelector('.contents-head'); ch.outerHTML = '<span class="caps">' + ch.textContent + '</span>';
   const s2 = blocks.findIndex(e => e.id === 's2');
   blocks.splice(s2, 0, contents, worth);
-  const lastBody = pour([...lede, ...blocks], newPage(true), '');
+  pour([...lede, ...blocks], newPage(true), '');
 
-  // The yearly numbers: under the last section when they fit (the text above is balanced), else a page of their own.
-  secHead(numbers[0], 0);
-  numbers.filter(e => e.tagName === 'UL').forEach(u => u.classList.add('facts'));
-  const span = document.createElement('div'); span.className = 'numbers-span'; numbers.forEach(e => span.appendChild(e));
-  lastBody.classList.remove('pouring'); lastBody.style.columnFill = 'balance'; lastBody.appendChild(span);
-  if (over(lastBody)) { lastBody.removeChild(span); lastBody.style.columnFill = ''; pour([...span.children], newPage(false, 'numbers'), 'numbers'); }
-
-  // The closing sheet: the takeaways, the checklist, and a worksheet.
-  const sb = newPage(false, 'closing');
-  const sheet = document.createElement('div'); sheet.className = 'sheet';
-  sheet.innerHTML = '<div class="sheet-band"><h2>The 18 takeaways</h2><p>The whole guide on one sheet.</p></div>' +
-    '<ol class="summary">' + takeaways.map(t => '<li>' + t + '</li>').join('') + '</ol><div class="lower"><div class="cl"></div>' +
-    '<div class="ws"><span class="caps">Your numbers</span>' +
-    ['Short-term gains so far this year|$', 'Long-term gains so far this year|$', 'Losses you could harvest|$', 'Carryforward from last year|$', 'Rate the loss would save|%', 'Loss used &times; rate = rough value|$']
-      .map(r => { const [a, b] = r.split('|'); return '<div><span>' + a + '</span><span>' + b + '</span></div>'; }).join('') + '</div></div>' +
-    '<div class="sheet-notes"><p><b>How the numbers were made</b>Tax figures use the 2026 federal brackets, rates, and standard deduction. Examples are hypothetical and simplified: one tax rate per case, federal tax only, no trading costs, and no growth on tax saved unless stated.</p>' +
-    '<p><b>Sources</b>IRS Publication 550; IRS Topic 409; Revenue Ruling 2008-5; the IRS inflation adjustments for 2026; instructions for Forms 1099-B, 1099-DA, and 8949; Internal Revenue Code sections 267, 852(b)(4), 1091, and 6511(d).</p></div>';
-  sb.replaceWith(sheet);
-  cl.textContent = cl.textContent.replace(/^\d+\.?\s*/, ''); cl.className = 'caps'; clList.className = 'check';
-  sheet.querySelector('.cl').append(cl, clList);
-  if (sheet.scrollHeight > sheet.clientHeight + 1) throw new Error('closing sheet overflows by ' + (sheet.scrollHeight - sheet.clientHeight));
+  // The PDF stops at the last section: the checklist, the yearly numbers and the closing sheet stay on the web page.
+  document.querySelectorAll('#out .contents-foot').forEach(e => e.remove());
 
   // Page numbers in the contents.
   const pageOf = el => [...document.querySelectorAll('.page')].indexOf(el.closest('.page')) + 1;
